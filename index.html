@@ -27,14 +27,6 @@
 html{scroll-behavior:smooth;scroll-padding-top:40px}
 body{margin:0;text-transform:lowercase;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 h1,.C,.eq,.eqx,h2 i,.vcap{text-transform:none}
-.eq span[data-x]{cursor:help;transition:color .2s;border-bottom:1px dotted transparent}
-.eq span[data-x]:hover,.eq span.on{color:#f2f2f2;border-bottom-color:#555}
-.eqx{font:12px/1.6 'JetBrains Mono',monospace;color:#8a8a8a;min-height:20px;margin-top:2px}
-.sec{margin:18px 0 0;cursor:pointer}
-.sec .vcap{font-size:11px}
-.glyphs{margin-top:72px;overflow:hidden;white-space:nowrap;font:14px 'JetBrains Mono',monospace;color:#333;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);text-transform:none}
-.glyphs div{display:inline-block;animation:gl 60s linear infinite;letter-spacing:.6em}
-@keyframes gl{to{transform:translateX(-50%)}}
 footer{margin-top:24px!important}
 
 ::selection{background:#fff;color:#000}
@@ -51,7 +43,6 @@ h1{font-size:32px;font-weight:500;letter-spacing:-.03em;margin:0;line-height:1.1
 
 h2{font-size:13px;font-weight:400;color:var(--mute);margin:56px 0 10px;letter-spacing:.01em;display:flex;gap:10px;align-items:baseline}
 h2 i{font:normal 14px "JetBrains Mono",monospace;color:var(--ink);width:14px}
-.walk{display:block;width:100%;height:56px;margin-top:26px}
 .eq{font:12px/1.9 "JetBrains Mono",monospace;color:#555;margin-top:8px;display:flex;flex-wrap:wrap;gap:0 18px}
 .eq b{color:#9a9a9a;font-weight:400}
 ul{list-style:none;margin:0;padding:0}
@@ -156,23 +147,15 @@ canvas.pc:hover{border-color:#333}
 .reel.land{transform:translateY(3px)}
 @media (max-width:520px){.reel .rw{font-size:18px}}
 .lesson{font:12px/1.6 'JetBrains Mono',monospace;color:#8a8a8a;border-left:1px solid #333;padding-left:10px;margin:2px 0 14px;text-transform:none}
-.casino p{margin:0 0 10px;color:#cfcfcf}
-.kt{display:flex;align-items:center;gap:18px;margin-bottom:10px}
-.coin{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid #f2f2f2;display:grid;place-items:center;font:500 20px Inter,sans-serif;color:#000;background:#f2f2f2;text-transform:none}
-.coin.t{background:#000;color:#f2f2f2}
-.coin.spin{animation:flip .45s ease-out}
-@keyframes flip{0%{transform:rotateY(0) translateY(0)}50%{transform:rotateY(540deg) translateY(-14px)}100%{transform:rotateY(1080deg) translateY(0)}}
-.kn{display:flex;gap:18px;flex-wrap:wrap;font:12px 'JetBrains Mono',monospace;color:#8a8a8a;text-transform:none}
-.kn b{color:#f2f2f2;font-weight:400;font-size:15px}
-#kelly{margin-right:0}
+.hero{margin-top:22px}
+.hero .vcap{min-height:38px}
+.hero .vb{min-width:84px;justify-content:center}
 </style>
 </head>
 <body>
 <main>
   <h1 id="name" title="click me">Aya Tursyn</h1>
-  <svg class="walk" id="walk" aria-hidden="true"></svg>
-  <div class="eq" id="eq"><span data-x="expected return: what you earn on average">E[r] = μ</span><span data-x="geometric brownian motion, the textbook price path">dS = μS dt + σS dW</span><span data-x="black scholes: the pde every option price solves">∂V/∂t + ½σ²S²∂²V/∂S² = rV</span><span data-x="brier score: how wrong a probability was">BS = (p − o)²</span><span data-x="sharpe ratio: return per unit of risk">SR = μ / σ</span><span data-x="kelly fraction: how much to bet">f* = μ / σ²</span><span data-x="information coefficient: does the signal rank the future">IC = ρ(ŷ, y)</span><span data-x="bayes: update the prior on new data">ℙ(A | B) = ℙ(B | A)ℙ(A) / ℙ(B)</span><span data-x="eigendecomposition of the covariance matrix">Σ = QΛQᵀ</span><span data-x="value at risk at 99%, if the world were normal">VaR₉₉ = μ − 2.33σ</span><span id="tick">Δp = +0.00</span></div>
-  <div class="eqx" id="eqx" aria-live="polite">hover a formula</div>
+  <div class="viz hero" id="hero"></div>
   <a class="hi" href="#hi">Say hi ↓</a>
 
   <div class="intro">
@@ -187,7 +170,6 @@ canvas.pc:hover{border-color:#333}
     <li><button aria-expanded="false"><span class="n">Forecast-skill paper</span><span class="d"><span class="sep">·</span> measuring macroeconomic forecasting skill</span><span class="y">2026</span><span class="p">+</span></button>
       <div class="more"><div><p>How to tell skill from luck in macro forecasts. <span data-research></span></p><div class="viz" data-v="cal"></div></div></div></li>
   </ul>
-  <div class="viz sec" data-s="dist" aria-hidden="true"></div>
 
   <h2><i>Δ</i>Experience</h2>
   <ul>
@@ -198,16 +180,14 @@ canvas.pc:hover{border-color:#333}
     <li><button aria-expanded="false"><span class="n">New York Academy of Sciences</span><span class="d"><span class="sep">·</span> junior researcher</span><span class="y">2023</span><span class="p">+</span></button>
       <div class="more"><div><p>Sep 2023 to Feb 2024. Hypothesis, data, model, repeat.</p><div class="viz" data-v="net"></div></div></div></li>
   </ul>
-  <div class="viz sec" data-s="candles" aria-hidden="true"></div>
 
-  <h2><i>Σ</i>Things <span class="C">I</span>’ve built</h2>
+  <h2><i>Σ</i><span>Things <span class="C">I</span>’ve built</span></h2>
   <ul>
     <li><button aria-expanded="false"><span class="n">Veridian Matrix AI</span><span class="d"><span class="sep">·</span> AI market-data analyzer, built solo</span><span class="y">2023-25</span><span class="p">+</span></button>
       <div class="more"><div><p>Built solo at 17. AI that reads market data and flags risk.</p><div class="viz" data-v="nn"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">vionnet ledger</span><span class="d"><span class="sep">·</span> append-only, hash-anchored forecasts</span><span class="y">2026</span><span class="p">+</span></button>
       <div class="more"><div><p>Every forecast hashed. Edit the past and the chain breaks.</p><div class="viz" data-v="chain"></div></div></div></li>
   </ul>
-  <div class="viz sec" data-s="corr" aria-hidden="true"></div>
 
   <h2><i>σ</i>Research</h2>
   <ul>
@@ -216,14 +196,7 @@ canvas.pc:hover{border-color:#333}
     <li><button aria-expanded="false"><span class="n">Prediction markets vs consensus</span><span class="d"><span class="sep">·</span> where the baseline is hard to beat</span><span class="y">2026</span><span class="p">+</span></button>
       <div class="more"><div><p>Kalshi beat Bloomberg consensus on CPI by 22% (Fed, 2026). So who still beats the market?</p><div class="viz" data-v="mae"></div></div></div></li>
   </ul>
-  <div class="viz sec" data-s="fan" aria-hidden="true"></div>
 
-  <h2 id="casino"><i>♠</i>Casino</h2>
-  <div class="casino">
-    <p>A biased coin, $100, and one question: how much do you bet?</p>
-    <div class="lesson">kelly criterion: bet the fraction f* = 2p − 1 of your bankroll to grow fastest. bet more and you go broke, even with an edge.</div>
-    <div class="viz" id="kelly"></div>
-  </div>
   <h2><i>∞</i>Also</h2>
   <ul>
     <li><button aria-expanded="false"><span class="n">Art</span><span class="d"><span class="sep">·</span> award-winning artist, paintings for sale</span><span class="p">+</span></button>
@@ -232,10 +205,9 @@ canvas.pc:hover{border-color:#333}
       <div class="more"><div><p>Kyokushin green belt. BJJ blue belt.</p><div class="viz" data-v="belts"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">Ballet</span><span class="d"><span class="sep">·</span> former ballet dancer</span><span class="p">+</span></button>
       <div class="more"><div><p>Years of classical training. Balance, discipline, clean lines.</p><div class="viz" data-v="ballet"></div></div></div></li>
-    <li><button aria-expanded="false"><span class="n">Languages</span><span class="d"><span class="sep">·</span> English, Russian, Kazakh, French, Chinese, Turkish</span><span class="p">+</span></button>
+    <li><button aria-expanded="false"><span class="n">Languages</span><span class="d"><span class="sep">·</span> Kazakh, Russian, English, French, Chinese, Turkish</span><span class="p">+</span></button>
       <div class="more"><div><p>Six of them. Spin to say hi.</p><div class="viz" data-v="lang"></div></div></div></li>
   </ul>
-  <div class="viz sec" data-s="lorenz" aria-hidden="true"></div>
 
   <h2 id="hi"><i>→</i>Say hi</h2>
   <div class="contact">
@@ -244,8 +216,7 @@ canvas.pc:hover{border-color:#333}
     <div class="links" id="links"></div>
   </div>
 
-  <div class="glyphs" aria-hidden="true"><div>∑ ∫ ∂ ∇ μ σ ρ β Δ Γ Θ ν λ 𝔼 ℙ ∞ ≈ ≥ ∝ √ ∏ φ ε τ ξ Ω ∑ ∫ ∂ ∇ μ σ ρ β Δ Γ Θ ν λ 𝔼 ℙ ∞ ≈ ≥ ∝ √ ∏ φ ε τ ξ Ω </div></div>
-  <footer><span>© 2026 <span class="C">Aya Tursyn</span></span><span id="score">p = 0.50</span></footer>
+  <footer><span>© 2026 <span class="C">Aya Tursyn</span></span></footer>
 </main>
 
 <script>
@@ -277,21 +248,6 @@ const LINKS = [
   const h=document.getElementById('name');
   h.addEventListener('click',()=>{i=(i+1)%(names.length-1);h.textContent=names[i];});
 
-  /* live random walk (GBM-ish) */
-  {
-    const sv=document.getElementById('walk'),tk=document.getElementById('tick');const N=120;let pts=[0];
-    for(let k=1;k<N;k++)pts.push(pts[k-1]+(Math.random()-0.49));
-    const draw=()=>{const W=sv.clientWidth,H=sv.clientHeight;const mn=Math.min(...pts),mx=Math.max(...pts),rg=(mx-mn)||1;
-      const d=pts.map((v,k)=>`${(k/(N-1)*W).toFixed(1)},${(H-4-(v-mn)/rg*(H-8)).toFixed(1)}`).join(' ');
-      const last=d.split(' ').pop().split(',');
-      sv.innerHTML=`<polyline fill="none" stroke="#f2f2f2" stroke-width="1" points="${d}"/><circle cx="${last[0]}" cy="${last[1]}" r="2.5" fill="#fff"/>`;};
-    const ro=new ResizeObserver(draw);ro.observe(sv);
-    const step=()=>{const dv=Math.random()-0.49;pts.push(pts[pts.length-1]+dv);pts.shift();draw();tk.textContent=`Δp = ${dv>=0?'+':'−'}${Math.abs(dv/10).toFixed(2)}`;};
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(step,700);
-  }
-  /* footer: a live coin that keeps its own Brier score */
-  const s=document.getElementById('score');let n=0,sum=0;
-  setInterval(()=>{const p=Math.round((0.35+Math.random()*0.3)*100)/100,o=Math.random()<0.5?1:0;n++;sum+=(p-o)**2;s.textContent=`p = ${p.toFixed(2)} · brier ${(sum/n).toFixed(3)} · n = ${n}`;},2400);
 }
 </script>
 <script>
@@ -311,201 +267,244 @@ const sgn=v=>(v>=0?'+':'−')+Math.abs(v);
 const bar=(p,label,cls)=>{const r=H('div','hb',p);H('span','',r,label);const t=H('div','tr',r);const f=H('div','fl'+(cls?' '+cls:''),t);const v=H('span','v',r,'');return {f,v};};
 
 const V={
-/* vionnet: the four-step pipeline, then score your own call against the market */
+/* vionnet: five events, you vs a calibrated market */
 vio(host){
   const s=S('svg',{class:'vs',height:52},host);const steps=['log','benchmark','resolve','score'];let X=null,pl;
   resize(s,w=>{s.innerHTML='';X=steps.map((_,i)=>6+i*(w-12)/3);S('line',{x1:X[0],x2:X[3],y1:16,y2:16,class:'ln'},s);
     X.forEach((x,i)=>{S('circle',{cx:x,cy:16,r:4,class:'nd'},s);const t=S('text',{x,y:42,'text-anchor':i?i==3?'end':'middle':'start'},s);t.textContent=steps[i];});
     pl=S('circle',{cx:X[0],cy:16,r:2.5,fill:'#f2f2f2'},s);});
-  loop(host,t=>{if(!X)return;const u=(t/3200)%1;pl.setAttribute('cx',X[0]+(X[3]-X[0])*u);
-    s.querySelectorAll('.nd').forEach((c,i)=>c.classList.toggle('hot',Math.abs(u*3-i)<.12));});
-  const g=H('div','grp',host);H('div','',g,'FOMC Dec · will the Fed hold?');
-  const r=H('label','vrow',g);H('span','',r,'your p');const inp=H('input','',r);Object.assign(inp,{type:'range',min:1,max:99,value:60});inp.setAttribute('aria-label','your probability');const pv=H('span','vv',r,'0.60');
-  const a=bar(g,'you'),m=bar(g,'market','g');const res=cap(g,'market says 0.57. pick what happened.');let o=null;
-  const bt=H('div','vbtns',g);const b1=B(bt,'it held',b=>{o=1;sel(b)}),b2=B(bt,'it cut',b=>{o=0;sel(b)});
-  function sel(b){[b1,b2].forEach(x=>x.classList.toggle('on',x===b));up();}
-  function up(){const p=inp.value/100;pv.textContent=p.toFixed(2);if(o==null){a.f.style.width=p*100+'%';m.f.style.width='57%';a.v.textContent=p.toFixed(2);m.v.textContent='0.57';return;}
-    const bs=(p-o)**2,bm=(.57-o)**2,mx=Math.max(bs,bm,.01),k=1-bs/bm;a.f.style.width=bs/mx*100+'%';m.f.style.width=bm/mx*100+'%';a.v.textContent=bs.toFixed(3);m.v.textContent=bm.toFixed(3);
-    res.innerHTML='';res.append('brier, lower is better. your skill vs market: ');H('b','',res,sgn((k*100).toFixed(1))+'%');}
-  inp.addEventListener('input',up);up();
+  const E=[['the Fed holds rates',.57],['CPI comes in at 3.0% or more',.42],['payrolls beat 100K',.64],['core CPI rises 0.3% or more',.35],['unemployment hits 4.5%',.22]];
+  let r=0,su=0,sm=0,stage=0;
+  const g=H('div','grp',host);const q=H('div','',g);q.style.color='#f2f2f2';const mk=H('div','',g);
+  const row=H('label','vrow',g);H('span','',row,'your p');const inp=H('input','',row);Object.assign(inp,{type:'range',min:1,max:99,value:50});inp.setAttribute('aria-label','your probability');const pv=H('span','vv',row,'0.50');
+  const a=bar(g,'you'),m=bar(g,'market','g');const res=cap(g,'');const bt=H('div','vbtns',g);
+  const lock=B(bt,'lock in →',play),again=B(bt,'play again',reset);
+  function ask(){q.textContent=`round ${r+1} of 5 · will ${E[r][0]}?`;mk.textContent=`market price: ${E[r][1].toFixed(2)}. drag your probability, then lock in.`;}
+  function play(){if(r>=5)return;const p=inp.value/100,pm=E[r][1],o=Math.random()<pm?1:0;su+=(p-o)**2;sm+=(pm-o)**2;stage=(stage+1);
+    if(X)pl.setAttribute('cx',X[3]);r++;const n=r,bu=su/n,bm=sm/n,mx=Math.max(bu,bm,.01);a.f.style.width=bu/mx*100+'%';m.f.style.width=bm/mx*100+'%';a.v.textContent=bu.toFixed(3);m.v.textContent=bm.toFixed(3);
+    res.innerHTML='';res.append(o?'it happened. ':'it did not happen. ');res.append('average brier, lower wins. ');
+    if(r<5){ask();return;}const k=1-su/sm;H('b','',res,`skill ${(k>=0?'+':'−')+Math.abs(k*100).toFixed(0)}%`);
+    const v=H('div','',res,k>0?'you beat the market this time. play again: was it skill or luck?':'the market won. outcomes here follow the market price exactly, so in the long run nobody beats it. that is what calibrated means.');v.style.color='#f2f2f2';
+    q.textContent='game over';mk.textContent='';lock.style.display='none';again.style.display='';}
+  function reset(){r=0;su=0;sm=0;a.f.style.width='0';m.f.style.width='0';a.v.textContent='';m.v.textContent='';res.textContent='skill = 1 − BS(you) ÷ BS(market). positive means you beat the market.';lock.style.display='';again.style.display='none';ask();}
+  inp.addEventListener('input',()=>pv.textContent=(inp.value/100).toFixed(2));
+  loop(host,t=>{if(!X)return;const u=(t/3200)%1;pl.setAttribute('cx',X[0]+(X[3]-X[0])*u);});reset();
 },
-/* paper: a reliability diagram; more resolved calls, tighter bands */
+/* paper: skill or luck? a forecaster's record against pure chance */
 cal(host){
-  const s=S('svg',{class:'vs',height:200},host);let n=200,obs=[],W=0;const P=[.1,.2,.3,.4,.5,.6,.7,.8,.9];const G=[];
-  const sx=p=>34+p*(W-44),sy=q=>170-q*156;
-  function sample(){obs=P.map(p=>{const se=Math.sqrt(p*(1-p)/(n/9));return {q:Math.min(.98,Math.max(.02,p+gauss()*se)),e:1.96*se};});place();}
-  function place(){if(!W)return;G.forEach((g,i)=>{g.style.transform=`translate(${sx(P[i])}px,${sy(obs[i].q)}px)`;g.firstChild.style.transform=`scale(1,${obs[i].e*156})`;});
-    const err=obs.reduce((a,o,i)=>a+Math.abs(o.q-P[i]),0)/9;c.innerHTML='';c.append(`n = ${n} calls · mean calibration gap `);H('b','',c,err.toFixed(3));}
-  resize(s,w=>{W=w;s.innerHTML='';G.length=0;
-    S('line',{x1:sx(0),y1:sy(0),x2:sx(1),y2:sy(1),class:'ln','stroke-dasharray':'3 4'},s);
-    S('line',{x1:sx(0),y1:sy(0),x2:sx(1),y2:sy(0),class:'ln'},s);S('line',{x1:sx(0),y1:sy(0),x2:sx(0),y2:sy(1),class:'ln'},s);
-    [['0',sx(0),186,'middle'],['1',sx(1),186,'middle'],['forecast p',sx(.5),186,'middle'],['observed',sx(0)+6,sy(1)+4,'start']].forEach(([t,x,y,a])=>{const e=S('text',{x,y,'text-anchor':a},s);e.textContent=t;});
-    P.forEach(()=>{const g=S('g',{class:'g'},s);S('line',{x1:0,x2:0,y1:-1,y2:1,stroke:'#555','vector-effect':'non-scaling-stroke',style:'transition:transform .7s cubic-bezier(.2,.7,.2,1)'},g);S('circle',{r:3.5,class:'nd'},g);G.push(g);});
-    if(!obs.length)sample();else place();});
-  s.style.cursor='pointer';s.addEventListener('click',sample);
-  const c=cap(host,'');const bt=H('div','vbtns',host);
-  const bs=[50,200,1000].map(v=>B(bt,'n = '+v,b=>{n=v;bs.forEach(x=>x.classList.toggle('on',x===b));sample();}));bs[1].classList.add('on');B(bt,'resample',sample);
+  const s=S('svg',{class:'vs',height:150},host);const c=cap(host,'');const bt=H('div','vbtns',host);let W=0,n,h,skilled,ok=0,tot=0,shown=false;
+  const N=[10,30,100,300];
+  function round(){n=N[Math.floor(Math.random()*4)];skilled=Math.random()<.5;const p=skilled?.56:.5;h=0;for(let i=0;i<n;i++)if(Math.random()<p)h++;shown=false;draw();
+    c.innerHTML='';c.append(`a forecaster called ${n} coin-flip-hard events and got `);H('b','',c,`${h} right (${Math.round(h/n*100)}%)`);c.append('. skill or luck?');sk.style.display=lk.style.display='';nx.style.display='none';}
+  function pmf(n){const P=[Math.pow(.5,n)];for(let k=0;k<n;k++)P.push(P[k]*(n-k)/(k+1));return P;}
+  function draw(){if(!W||n==null)return;s.innerHTML='';const P=pmf(n),mx=Math.max(...P),bw=(W-8)/(n+1);
+    P.forEach((v,k)=>S('rect',{x:4+k*bw,width:Math.max(1,bw-(n>60?0:1)),y:120-v/mx*100,height:v/mx*100,fill:k>=h?'#555':'#262626'},s));
+    const x=4+(h+.5)*bw;S('line',{x1:x,x2:x,y1:8,y2:124,stroke:'#f2f2f2','stroke-width':1.2},s);const t=S('text',{x:Math.min(x+4,W-60),y:16},s);t.textContent='observed';
+    const t2=S('text',{x:4,y:140},s);t2.textContent=`what pure luck (50%) produces over ${n} calls`;}
+  function guess(g){if(shown)return;shown=true;tot++;const P=pmf(n);let pv=0;for(let k=h;k<=n;k++)pv+=P[k];const right=(g==='skill')===skilled;if(right)ok++;
+    c.innerHTML='';c.append(right?'correct. ':'wrong. ');c.append(`truth: ${skilled?'skilled (56% hit rate)':'pure luck (50%)'}. chance of doing this well by luck: `);H('b','',c,`p = ${pv<.001?'<0.001':pv.toFixed(3)}`);
+    const v=H('div','',c,n<=30?`with only ${n} calls, luck and skill look the same. you need hundreds.`:pv<.05?'that is rare for luck, so the record is evidence of skill.':'luck produces this often, so the record proves nothing yet.');v.style.color='#f2f2f2';
+    H('div','',c,`score ${ok} / ${tot}`);sk.style.display=lk.style.display='none';nx.style.display='';}
+  const sk=B(bt,'skill',()=>guess('skill')),lk=B(bt,'luck',()=>guess('luck')),nx=B(bt,'next forecaster →',round);
+  resize(s,w=>{W=w;draw();});round();
 },
-/* SIG: a live order book; tap a level to trade against it */
+/* SIG: make a market. pick a spread and survive the informed traders */
 book(host){
-  const w=H('div','book',host);let mid=100;const rows=[];const tick=.01;
-  for(let i=0;i<5;i++)rows.push(mk('a'));const md=H('div','mid',w);const ml=H('span','',md,''),ms=H('span','',md,'');for(let i=0;i<5;i++)rows.push(mk('b'));
-  function mk(side){const r=H('div','bk '+side,w);const p=H('span','',r,'');const t=H('div','tr',r);const f=H('div','fl',t);const q=H('span','',r,'');r.addEventListener('click',()=>{trade(side,r)});return {r,p,f,q,side};}
-  function px(){rows.forEach((o,i)=>{const lvl=o.side==='a'?5-i:i-4;o.p.textContent=(mid+(o.side==='a'?lvl:-lvl)*tick).toFixed(2);});ml.textContent='mid '+mid.toFixed(3);ms.textContent='spread '+(2*tick).toFixed(2);}
-  function qty(){rows.forEach(o=>{const v=Math.round(20+Math.random()*180);o.q.textContent=v;o.f.style.width=v/2+'%';});}
-  function trade(side,r){r.classList.add('fill');setTimeout(()=>r.classList.remove('fill'),260);mid+=side==='a'?tick:-tick;px();c.innerHTML='';c.append(side==='a'?'you lifted the offer. mid ':'you hit the bid. mid ');H('b','',c,side==='a'?'up':'down');}
-  px();qty();every(host,1100,qty);const c=cap(host,'tap a level to buy or sell into it');
+  const s=S('svg',{class:'vs',height:130},host);const c=cap(host,'');const bt=H('div','vbtns',host);let W=0,run=null,rec={};
+  const SP={tight:.02,medium:.10,wide:.40};
+  function go(name){if(run)return;const sp=SP[name];let V=100,mid=100,pnl=0;const T=[],steps=80;let i=0;
+    const tick=()=>{V+=gauss()*.08;const bid=mid-sp/2,ask=mid+sp/2;let tr=0;
+      if(Math.random()<.3){if(V>ask){pnl+=ask-V;tr=-1;}else if(V<bid){pnl+=V-bid;tr=-1;}}
+      else if(Math.random()<Math.exp(-sp/.12)){if(Math.random()<.5)pnl+=ask-V;else pnl+=V-bid;tr=1;}
+      T.push({V,bid,ask,pnl,tr});mid=V;i++;draw(T,steps);
+      if(i<steps)run=setTimeout(tick,RM?0:45);else{run=null;(rec[name]=rec[name]||[]).push(pnl);fin(name,pnl);}};
+    c.textContent=`quoting ${name} (${sp.toFixed(2)} wide)…`;tick();}
+  function draw(T,steps){if(!W)return;s.innerHTML='';const vs=T.flatMap(t=>[t.bid,t.ask,t.V]),lo=Math.min(...vs),hi=Math.max(...vs);const x=i=>i/(steps-1)*W,y=v=>6+(hi-v)/(hi-lo||1)*70;
+    S('path',{d:'M'+T.map((t,i)=>x(i)+','+y(t.ask)).join('L')+'L'+[...T].reverse().map((t,j)=>x(T.length-1-j)+','+y(t.bid)).join('L')+'Z',fill:'#f2f2f2','fill-opacity':.1},s);
+    S('polyline',{points:T.map((t,i)=>x(i)+','+y(t.V)).join(' '),fill:'none',stroke:'#f2f2f2','stroke-width':1},s);
+    T.forEach((t,i)=>{if(t.tr)S('circle',{cx:x(i),cy:y(t.V),r:2.2,fill:t.tr>0?'#f2f2f2':'none',stroke:t.tr>0?'none':'#8a8a8a'},s);});
+    const ps=T.map(t=>t.pnl),pl=Math.min(0,...ps),ph=Math.max(0,...ps),py=v=>86+(ph-v)/(ph-pl||1)*34;
+    S('line',{x1:0,x2:W,y1:py(0),y2:py(0),class:'ln','stroke-dasharray':'2 3'},s);S('polyline',{points:ps.map((v,i)=>x(i)+','+py(v)).join(' '),fill:'none',stroke:'#bdbdbd'},s);
+    const t1=S('text',{x:2,y:14},s);t1.textContent='true value · your quotes';const t2=S('text',{x:2,y:126},s);t2.textContent='your p&l';}
+  function fin(name,p){c.innerHTML='';c.append(`${name} spread: p&l `);H('b','',c,(p>=0?'+':'−')+Math.abs(p).toFixed(2));
+    const avg=Object.entries(rec).map(([k,v])=>`${k} ${(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2)}`).join(' · ');H('div','',c,'average so far: '+avg);
+    const v=H('div','',c,name==='tight'?'too tight: informed traders only hit you when they know you are wrong. filled dot = earned the spread, hollow = picked off.':name==='wide'?'too wide: you are safe, but almost nobody trades with you.':'medium: enough trades to earn the spread, wide enough to survive informed flow. that balance is market making.');v.style.color='#f2f2f2';}
+  Object.keys(SP).forEach(k=>B(bt,k,()=>go(k)));c.textContent='you are the market maker. pick a spread. 30% of traders know the true value.';
+  resize(s,w=>{W=w;});
 },
-/* Point72: a simulated strategy, drawn as it runs */
+/* Point72: the overfitting trap. choose the best backtest, then see the future */
 bt(host){
-  const s=S('svg',{class:'vs',height:120},host);let W=0,R=[];
-  function gen(){R=Array.from({length:180},()=>.0007+gauss()*.011);draw();}
-  function draw(){if(!W)return;s.innerHTML='';let e=1,pk=1,mdd=0;const E=[1],D=[];R.forEach(r=>{e*=1+r;pk=Math.max(pk,e);mdd=Math.min(mdd,e/pk-1);E.push(e);D.push(pk);});
-    const lo=Math.min(...E),hi=Math.max(...D,...E),x=i=>i/(E.length-1)*W,y=v=>8+(hi-v)/(hi-lo||1)*96;
-    S('line',{x1:0,x2:W,y1:y(1),y2:y(1),class:'ln','stroke-dasharray':'2 4'},s);
-    S('path',{d:'M'+E.map((v,i)=>`${x(i)},${y(v)}`).join('L')+'L'+[...D].reverse().map((v,i)=>`${x(D.length-i)},${y(v)}`).join('L')+'Z',fill:'#121212'},s);
-    const pl=S('polyline',{points:E.map((v,i)=>`${x(i)},${y(v)}`).join(' '),fill:'none',stroke:'#f2f2f2','stroke-width':1},s);
-    if(!RM){const L=pl.getTotalLength();pl.style.strokeDasharray=L;pl.style.strokeDashoffset=L;pl.getBoundingClientRect();pl.style.transition='stroke-dashoffset 1.8s cubic-bezier(.3,.6,.2,1)';pl.style.strokeDashoffset=0;}
-    const m=R.reduce((a,b)=>a+b,0)/R.length,sd=Math.sqrt(R.reduce((a,b)=>a+(b-m)**2,0)/R.length);
-    c.innerHTML='';c.append('simulated path · return ');H('b','',c,sgn(((e-1)*100).toFixed(1))+'%');c.append(' · sharpe ');H('b','',c,(m/sd*Math.sqrt(252)).toFixed(2));c.append(' · max dd ');H('b','',c,(mdd*100).toFixed(1)+'%');}
-  resize(s,w=>{W=w;R.length?draw():gen();});s.style.cursor='pointer';s.addEventListener('click',gen);
-  const c=cap(host,'');H('div','vbtns',host).append(B(document.createDocumentFragment(),'run again',gen));
+  const ps=S('svg',{class:'vs',height:70},host);const bs=S('svg',{class:'vs',height:110},host);const c=cap(host,'');const bt=H('div','vbtns',host);
+  const WIN=[5,10,15,20,30,40,60,80];let P=[],ins=[],oos=[],pick=null,Wd=0;const SPLIT=260,LEN=400;
+  function sharpe(w,a,b){const r=[];for(let i=Math.max(a,w+1);i<b;i++){let ma=0;for(let j=i-w;j<i;j++)ma+=P[j];ma/=w;const pos=P[i-1]>ma?1:0;r.push(pos*(P[i]/P[i-1]-1));}
+    const m=r.reduce((x,y)=>x+y,0)/r.length,sd=Math.sqrt(r.reduce((x,y)=>x+(y-m)**2,0)/r.length)||1;return m/sd*Math.sqrt(252);}
+  function gen(){P=[100];for(let i=1;i<LEN;i++)P.push(P[i-1]*Math.exp(gauss()*.012));ins=WIN.map(w=>sharpe(w,0,SPLIT));oos=WIN.map(w=>sharpe(w,SPLIT,LEN));pick=null;draw();
+    c.textContent='strategy: buy when price is above its moving average. tap the window with the best past sharpe.';}
+  function draw(){const W=bs.clientWidth;if(!W)return;Wd=W;ps.innerHTML='';const lo=Math.min(...P),hi=Math.max(...P),x=i=>i/(LEN-1)*W,y=v=>4+(hi-v)/(hi-lo)*58;
+    S('rect',{x:x(SPLIT),y:0,width:W-x(SPLIT),height:66,fill:'#f2f2f2','fill-opacity':pick==null?.0:.05},ps);
+    S('polyline',{points:P.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#bdbdbd','stroke-width':1},ps);
+    S('line',{x1:x(SPLIT),x2:x(SPLIT),y1:0,y2:66,class:'ln','stroke-dasharray':'2 3'},ps);
+    const ta=S('text',{x:2,y:12},ps);ta.textContent='past (backtest)';const tb=S('text',{x:x(SPLIT)+4,y:12},ps);tb.textContent=pick==null?'future: hidden':'future';
+    bs.innerHTML='';const all=[...ins,...(pick==null?[]:oos),0],mx=Math.max(...all.map(Math.abs),.5),bw=W/WIN.length,y0=55,sc=45/mx;
+    S('line',{x1:0,x2:W,y1:y0,y2:y0,class:'ln'},bs);
+    WIN.forEach((w,i)=>{const cx=i*bw+bw/2,hv=ins[i]*sc;const r=S('rect',{x:cx-bw*.32,width:bw*.3,y:hv>=0?y0-hv:y0,height:Math.abs(hv),fill:i===pick?'#f2f2f2':'#8a8a8a',style:'cursor:pointer'},bs);
+      r.addEventListener('click',()=>choose(i));const hit=S('rect',{x:i*bw,width:bw,y:0,height:100,fill:'transparent',style:'cursor:pointer'},bs);hit.addEventListener('click',()=>choose(i));
+      if(pick!=null){const ho=oos[i]*sc;S('rect',{x:cx+bw*.02,width:bw*.3,y:ho>=0?y0-ho:y0,height:Math.abs(ho),fill:'none',stroke:i===pick?'#f2f2f2':'#555'},bs);}
+      const t=S('text',{x:cx,y:106,'text-anchor':'middle'},bs);t.textContent=w+'d';});}
+  function choose(i){if(pick!=null)return;pick=i;draw();const best=ins.indexOf(Math.max(...ins));c.innerHTML='';c.append(`you picked ${WIN[i]}d: past sharpe `);H('b','',c,ins[i].toFixed(2));c.append(' → future sharpe ');H('b','',c,oos[i].toFixed(2));
+    const v=H('div','',c,'this price is pure random noise, so no window has a real edge. the best backtest was just the luckiest one. filled = past, outline = future. that gap is overfitting.');v.style.color='#f2f2f2';}
+  B(bt,'new market',gen);new ResizeObserver(draw).observe(bs);gen();
 },
-/* NYAS: the research loop; a hypothesis, data, and a fit you can push around */
+/* NYAS: guess the correlation */
 net(host){
-  const s=S('svg',{class:'vs',height:170},host);const c=cap(host);let D=[],W=0;
-  const seed=()=>{D=[...Array(18)].map(()=>{const x=Math.random();return [x,.2+.55*x+gauss()*.09];});};seed();
-  const X=x=>28+x*(W-40),Y=y=>150-y*140;
-  function fit(){const n=D.length,mx=D.reduce((a,d)=>a+d[0],0)/n,my=D.reduce((a,d)=>a+d[1],0)/n;let sxy=0,sxx=0,syy=0;D.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;syy+=(y-my)**2;});
-    const b=sxy/sxx,a=my-b*mx,res=D.reduce((s2,[x,y])=>s2+(y-a-b*x)**2,0),se=Math.sqrt(res/(n-2)),r2=1-res/syy;return {a,b,se,r2,mx,sxx,n};}
-  function draw(){if(!W)return;s.innerHTML='';const f=fit();
-    S('line',{x1:X(0),x2:X(1),y1:150.5,y2:150.5,class:'ln'},s);S('line',{x1:X(0)-.5,x2:X(0)-.5,y1:8,y2:150,class:'ln'},s);
-    let up='',dn='';for(let i=0;i<=40;i++){const x=i/40,h=1.96*f.se*Math.sqrt(1/f.n+(x-f.mx)**2/f.sxx),y=f.a+f.b*x;up+=(i?'L':'M')+X(x)+','+Y(y+h);dn='L'+X(x)+','+Y(y-h)+dn;}
-    S('path',{d:up+dn+'Z',fill:'#f2f2f2','fill-opacity':.08},s);
-    S('line',{x1:X(0),y1:Y(f.a),x2:X(1),y2:Y(f.a+f.b),stroke:'#f2f2f2','stroke-width':1.2},s);
-    D.forEach(([x,y],i)=>S('circle',{cx:X(x),cy:Y(y),r:i===D.length-1&&D.added?4:3,class:'nd'},s));
-    const t1=S('text',{x:X(0)+6,y:16},s);t1.textContent='outcome';const t2=S('text',{x:X(1),y:166,'text-anchor':'end'},s);t2.textContent='variable';
-    c.innerHTML='';c.append('y = α + βx · β ');H('b','',c,f.b.toFixed(2));c.append(' · R² ');H('b','',c,f.r2.toFixed(2));c.append(` · n = ${f.n} · tap to add a data point`);}
-  resize(s,w=>{W=w;draw();});
-  s.style.cursor='crosshair';s.addEventListener('click',e=>{const r=s.getBoundingClientRect();const x=Math.min(1,Math.max(0,(e.clientX-r.left-28)/(W-40))),y=Math.min(1,Math.max(0,(150-(e.clientY-r.top))/140));D.push([x,y]);D.added=true;draw();});
-  B(H('div','vbtns',host),'new experiment',()=>{seed();draw();});
+  const s=S('svg',{class:'vs',height:170},host);const c=cap(host,'');let D=[],r=0,W=0,shown=false,tot=0,pts=0;
+  const row=H('label','vrow',host);H('span','',row,'your guess r');const inp=H('input','',row);Object.assign(inp,{type:'range',min:0,max:100,value:50});inp.setAttribute('aria-label','your guess for the correlation');const gv=H('span','vv',row,'0.50');
+  const bt=H('div','vbtns',host);const chk=B(bt,'check',check),nx=B(bt,'next dataset →',gen);
+  function gen(){const tr=Math.random()*.95;D=[...Array(40)].map(()=>{const x=gauss();return [x,tr*x+Math.sqrt(1-tr*tr)*gauss()];});
+    const n=D.length,mx=D.reduce((a,d)=>a+d[0],0)/n,my=D.reduce((a,d)=>a+d[1],0)/n;let sxy=0,sxx=0,syy=0;D.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;syy+=(y-my)**2;});
+    r=sxy/Math.sqrt(sxx*syy);D.fit={b:sxy/sxx,a:my-sxy/sxx*mx};shown=false;chk.style.display='';nx.style.display='none';draw();c.textContent='how tightly do the points hug a line? 0 = cloud, 1 = perfect line.';}
+  function draw(){if(!W)return;s.innerHTML='';const xs=D.map(d=>d[0]),ys=D.map(d=>d[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const X=x=>20+(x-x0)/(x1-x0)*(W-30),Y=y=>150-(y-y0)/(y1-y0)*138;
+    S('line',{x1:20,x2:W-10,y1:154.5,y2:154.5,class:'ln'},s);S('line',{x1:16.5,x2:16.5,y1:8,y2:154,class:'ln'},s);
+    if(shown)S('line',{x1:X(x0),y1:Y(D.fit.a+D.fit.b*x0),x2:X(x1),y2:Y(D.fit.a+D.fit.b*x1),stroke:'#f2f2f2','stroke-width':1.2},s);
+    D.forEach(([x,y])=>S('circle',{cx:X(x),cy:Y(y),r:2.8,class:'nd'},s));}
+  function check(){if(shown)return;shown=true;tot++;const g=inp.value/100,e=Math.abs(g-r),sc=Math.max(0,Math.round(100-e*200));pts+=sc;draw();
+    c.innerHTML='';c.append('true r = ');H('b','',c,r.toFixed(2));c.append(` · you said ${g.toFixed(2)} · +${sc} points · total ${pts} in ${tot} rounds`);
+    const v=H('div','',c,r<.3?'weak: below 0.3 the eye sees patterns that barely exist.':r<.7?'moderate: a real trend, but lots of scatter around it.':'strong: x tells you a lot about y.');v.style.color='#f2f2f2';chk.style.display='none';nx.style.display='';}
+  inp.addEventListener('input',()=>gv.textContent=(inp.value/100).toFixed(2));resize(s,w=>{W=w;draw();});gen();
 },
-/* Veridian: data flows through a small network into a signal and a risk reading */
+/* Veridian: a model learns live. try to break it */
 nn(host){
-  const s=S('svg',{class:'vs',height:150},host);const L=[4,6,6,2];let P=[],pulses=[],W=0;
-  resize(s,w=>{W=w;s.innerHTML='';P=L.map((n,l)=>Array.from({length:n},(_,i)=>({x:10+l*(w-70)/3,y:12+(i+.5)*126/n})));
-    P.slice(0,-1).forEach((ly,l)=>ly.forEach(a=>P[l+1].forEach(b=>S('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,class:'ln','stroke-opacity':.55},s))));
-    P.forEach(ly=>ly.forEach(p=>p.el=S('circle',{cx:p.x,cy:p.y,r:3,class:'nd'},s)));
-    ['signal','risk'].forEach((t,i)=>{const e=S('text',{x:P[3][i].x+10,y:P[3][i].y+3},s);e.textContent=t;});pulses.forEach(p=>p.el=S('circle',{r:2,fill:'#f2f2f2'},s));});
-  const spawn=()=>{if(!P.length)return;const path=L.map(n=>Math.floor(Math.random()*n));pulses.push({path,t:0,el:S('circle',{r:2,fill:'#f2f2f2'},s)});};
-  let last=0,risk=.35,target=.35;
-  loop(host,t=>{if(t-last>420){spawn();last=t;}pulses=pulses.filter(p=>{p.t+=.016;const seg=Math.min(2,Math.floor(p.t)),f=Math.min(1,p.t-seg);const a=P[seg][p.path[seg]],b=P[seg+1][p.path[seg+1]];
-      p.el.setAttribute('cx',a.x+(b.x-a.x)*f);p.el.setAttribute('cy',a.y+(b.y-a.y)*f);if(p.t>=3){const o=P[3][p.path[3]];o.el.classList.add('hot');setTimeout(()=>o.el.classList.remove('hot'),180);if(p.path[3]===1)target=.15+Math.random()*.7;p.el.remove();return false;}return true;});
-    risk+=(target-risk)*.04;g.f.style.width=risk*100+'%';g.v.textContent=risk.toFixed(2);});
-  s.style.cursor='pointer';s.addEventListener('click',()=>{for(let i=0;i<8;i++)setTimeout(spawn,i*60);});
-  const g=bar(host,'risk index');g.f.style.transition='none';cap(host,'tap the network to push a burst of data through it');
+  const s=S('svg',{class:'vs',height:180},host);s.style.cursor='crosshair';const c=cap(host,'');const bt=H('div','vbtns',host);
+  let D=[],w=[0,0,0],W=0,cls=1,ep=0,cells=[],broke=false;const GX=24,GY=12;
+  const bu=B(bt,'add up day ●',()=>{cls=1;mark();}),bd=B(bt,'add down day ○',()=>{cls=0;mark();});B(bt,'reset',reset);const mark=()=>{bu.classList.toggle('on',cls===1);bd.classList.toggle('on',cls===0);};
+  function reset(){D=[...Array(30)].map(()=>{const x=Math.random(),y=Math.random();return [x,y,(x*1.2-y*.6+gauss()*.12)>.3?1:0];});w=[0,0,0];ep=0;broke=false;mark();}
+  const sig=z=>1/(1+Math.exp(-z));const pr=(x,y)=>sig(w[0]+w[1]*(x-.5)*6+w[2]*(y-.5)*6);
+  function build(){s.innerHTML='';cells=[];for(let j=0;j<GY;j++)for(let i=0;i<GX;i++)cells.push(S('rect',{x:i*W/GX,y:j*170/GY,width:W/GX+.5,height:170/GY+.5,fill:'#f2f2f2','fill-opacity':0},s));s.g=S('g',{},s);
+    const a=S('text',{x:4,y:178},s);a.textContent='momentum →';const b=S('text',{x:W-4,y:12,'text-anchor':'end'},s);b.textContent='↑ volatility';}
+  function step(){for(let k=0;k<20;k++){const g=[0,0,0];D.forEach(([x,y,l])=>{const e=pr(x,y)-l;g[0]+=e;g[1]+=e*(x-.5)*6;g[2]+=e*(y-.5)*6;});w=w.map((v,i)=>v-.4*g[i]/D.length);ep++;}}
+  function draw(){if(!W)return;cells.forEach((r,k)=>{const i=k%GX,j=Math.floor(k/GX);r.setAttribute('fill-opacity',(pr((i+.5)/GX,1-(j+.5)/GY)*.22).toFixed(3));});
+    s.g.innerHTML='';D.forEach(([x,y,l])=>S('circle',{cx:x*W,cy:(1-y)*170,r:3.2,fill:l?'#f2f2f2':'#000',stroke:'#f2f2f2'},s.g));
+    const acc=D.filter(([x,y,l])=>(pr(x,y)>.5?1:0)===l).length/D.length;
+    c.innerHTML='';c.append(`logistic model · trained ${ep} steps · accuracy `);H('b','',c,Math.round(acc*100)+'%');
+    if(acc<.7&&D.length>32)broke=true;const v=H('div','',c,broke?'you broke it. the data no longer splits along one straight line, so a linear model fails. that is why real systems stack layers: a neural network can bend the boundary.':'brighter = model says up. tap the chart to add days. goal: push accuracy below 70%.');v.style.color='#f2f2f2';}
+  s.addEventListener('click',e=>{const r=s.getBoundingClientRect();D.push([(e.clientX-r.left)/W,1-(e.clientY-r.top)/170,cls]);});
+  resize(s,x=>{W=x;build();draw();});reset();let lt=0;loop(host,t=>{if(!W)return;step();if(t-lt>120||RM){lt=t;draw();}});
 },
-/* ledger: hash-linked blocks; tamper with one and every link after it breaks */
+/* ledger: try to rewrite history without getting caught */
 chain(host){
   const fnv=x=>{let h=2166136261;for(const ch of x){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h.toString(16).padStart(8,'0');};
-  const base=['genesis','FOMC hold 0.60','CPI ≥3.0 0.42','NFP >100K 0.55','core ≥0.3 0.61'];let data,prev;
+  const base=['genesis','FOMC hold 0.60','CPI ≥3.0 0.42','NFP >100K 0.55','core ≥0.3 0.61'];let data,prev,caught=0;
   const row=H('div','chain',host);const c=cap(host,'');const bt=H('div','vbtns',host);B(bt,'reset',reset);
   function reset(){data=[...base];prev=[''];for(let i=1;i<data.length;i++)prev.push(fnv(data[i-1]+prev[i-1]));draw();}
   function draw(){row.innerHTML='';let ed=-1;const cur=[];data.forEach((d,i)=>{cur.push(fnv(d+(i?prev[i]:'')));if(ed<0&&d!==base[i])ed=i;});
     data.forEach((d,i)=>{const br=ed>=0&&i>=ed;if(i)H('div','lnk'+(ed>=0&&i>ed?' bad':''),row);
       const b=H('div','blk'+(br?' bad':''),row);H('b','',b,'#'+i+(i===ed?' edited':br?' broken':''));H('div','',b,d);H('div','',b,'prev '+(i?prev[i].slice(0,6):'000000'));H('div','h',b,'hash '+cur[i].slice(0,6));
-      b.title='tap to tamper';b.addEventListener('click',()=>{const m=/0\.\d\d$/.exec(data[i]);data[i]=m?data[i].replace(/0\.\d\d$/,(Math.min(.99,+m[0]+.05)).toFixed(2)):data[i]+' *';draw();});});
-    c.innerHTML='';if(ed<0){c.append('chain ');H('b','',c,'valid');c.append(' · tap a block to edit a past forecast');}else{c.append('edit detected at ');H('b','',c,'#'+ed);c.append(ed<data.length-1?' · every later link fails':' · its hash no longer matches the record');}}
+      b.title='tap to change this forecast';b.addEventListener('click',()=>{const m=/0\.\d\d$/.exec(data[i]);data[i]=m?data[i].replace(/0\.\d\d$/,(Math.min(.99,+m[0]+.05)).toFixed(2)):data[i]+' *';caught++;draw();});});
+    c.innerHTML='';if(ed<0){c.append('mission: change a past forecast without anyone noticing. tap any block.');}
+    else{c.append('caught. edit at ');H('b','',c,'#'+ed);c.append(ed<data.length-1?': its hash changed, so the next block\'s "prev" no longer matches.':': its hash no longer matches the published record.');H('div','',c,`attempts caught: ${caught}. that is why a hashed ledger makes backdating impossible to hide.`);}}
   reset();
 },
-/* banking crises: contagion through interbank exposures */
+/* banking crises: a shock hits. you have two bailouts */
 bank(host){
-  const s=S('svg',{class:'vs',height:170},host);const N=12;let nodes=[],edges=[],W=0,dead=new Set(),timer=[];
+  const s=S('svg',{class:'vs',height:170},host);const c=cap(host,'');const bt=H('div','vbtns',host);const N=12;let nodes=[],W=0,dead=new Set(),safe=new Set(),timer=[],live=false,best=null;
   const E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,0],[11,0],[11,3],[11,6],[11,8],[1,5],[2,9],[4,7]];
   function build(){s.innerHTML='';nodes=[...Array(N)].map((_,i)=>i===11?{x:W/2,y:85}:{x:W/2+Math.cos(i/11*6.283-1.57)*Math.min(W/2-14,150),y:85+Math.sin(i/11*6.283-1.57)*70});
-    edges=E.map(([a,b])=>({a,b,el:S('line',{x1:nodes[a].x,y1:nodes[a].y,x2:nodes[b].x,y2:nodes[b].y,class:'ln'},s)}));
-    nodes.forEach((n,i)=>{n.el=S('circle',{cx:n.x,cy:n.y,r:i===11?6:4.5,class:'nd'},s);n.el.addEventListener('click',()=>shock(i));});paint();}
-  function paint(){nodes.forEach((n,i)=>n.el.classList.toggle('dead',dead.has(i)));edges.forEach(e=>e.el.classList.toggle('hot',dead.has(e.a)!==dead.has(e.b)));
-    c.innerHTML='';if(!dead.size){c.textContent='tap a bank to let it fail';}else{c.append('failed ');H('b','',c,dead.size+' / '+N);c.append(dead.size>6?' · systemic':' · contained so far');}}
-  function shock(i){if(dead.has(i))return;dead.add(i);paint();let front=[i];
-    const step=()=>{const nx=[];front.forEach(f=>E.forEach(([a,b])=>{const o=a===f?b:b===f?a:-1;if(o>=0&&!dead.has(o)&&Math.random()<.42){dead.add(o);nx.push(o);}}));paint();if(nx.length){front=nx;timer.push(setTimeout(step,RM?0:520));}};
-    timer.push(setTimeout(step,RM?0:520));}
-  function reset(){timer.forEach(clearTimeout);timer=[];dead.clear();paint();}
-  resize(s,w=>{W=w;build();});const c=cap(host,'');B(H('div','vbtns',host),'reset',reset);
+    E.forEach(([a,b])=>{const l=S('line',{x1:nodes[a].x,y1:nodes[a].y,x2:nodes[b].x,y2:nodes[b].y,class:'ln'},s);l.e=[a,b];});
+    nodes.forEach((n,i)=>{n.el=S('circle',{cx:n.x,cy:n.y,r:i===11?6:4.5,class:'nd'},s);n.el.addEventListener('click',()=>bail(i));});paint();}
+  function paint(){nodes.forEach((n,i)=>{n.el.classList.toggle('dead',dead.has(i));n.el.style.strokeWidth=safe.has(i)?3:1;n.el.style.fill=safe.has(i)?'#f2f2f2':'';});
+    s.querySelectorAll('line').forEach(l=>l.classList.toggle('hot',!!l.e&&dead.has(l.e[0])!==dead.has(l.e[1])));}
+  function bail(i){if(!live||dead.has(i)||safe.has(i)||safe.size>=2)return;safe.add(i);paint();say();}
+  function say(){c.innerHTML='';c.append(`failed ${dead.size} · bailouts left ${2-safe.size} · `);H('b','',c,live?'tap healthy banks to bail them out':'');}
+  function shock(){reset();live=true;const i=Math.floor(Math.random()*11);dead.add(i);paint();say();let front=[i];
+    const step=()=>{const nx=[];front.forEach(f=>E.forEach(([a,b])=>{const o=a===f?b:b===f?a:-1;if(o>=0&&!dead.has(o)&&!safe.has(o)&&Math.random()<.55){dead.add(o);nx.push(o);}}));paint();say();
+      if(nx.length){front=nx;timer.push(setTimeout(step,RM?0:900));}else end();};timer.push(setTimeout(step,RM?0:1200));}
+  function end(){live=false;const saved=N-dead.size;best=Math.max(best||0,saved);c.innerHTML='';c.append('crisis over. banks standing ');H('b','',c,`${saved} / ${N}`);c.append(` · best ${best}`);
+    const v=H('div','',c,safe.has(11)?'you saved the hub. the central bank connects to 4 others, so protecting it cuts most paths for contagion.':'tip: bail out the center bank. it links to 4 others, so it is where contagion spreads fastest. regulators call this systemically important.');v.style.color='#f2f2f2';}
+  function reset(){timer.forEach(clearTimeout);timer=[];dead.clear();safe.clear();live=false;paint();c.textContent='a bank is about to fail. press shock, then spend 2 bailouts to stop the spread.';}
+  B(bt,'shock ⚡',shock);resize(s,w=>{W=w;build();});reset();
 },
-/* markets vs consensus: release-day error, FEDS 2026-010 */
+/* markets vs consensus: quiz on the Fed's numbers */
 mae(host){
-  const D=[['headline CPI',.081,.063],['core CPI',.070,.080],['unemployment',.109,.107]];const all=[];
-  D.forEach(([k,a,b])=>{const g=H('div','grp',host);H('div','',g,k);const x=bar(g,'consensus','g'),y=bar(g,'Kalshi');all.push([x,a],[y,b]);});
-  const go=()=>all.forEach(([o,v],i)=>{o.f.style.width='0';o.v.textContent=v.toFixed(3);setTimeout(()=>o.f.style.width=v/.12*100+'%',60+i*90);});
-  host.addEventListener('click',go);go();cap(host,'mean absolute error, lower is better · tap to replay');
+  const D=[['headline CPI',.081,.063,'kalshi','kalshi was 22% more accurate, and the gap was statistically significant.'],['core CPI',.070,.080,'consensus','here consensus was closer, though the gap was not significant.'],['unemployment',.109,.107,'kalshi','kalshi edged it, but it is basically a tie.']];
+  let q=0,ok=0;const box=H('div','',host);const c=cap(host,'');const bt=H('div','vbtns',host);
+  const b1=B(bt,'consensus',()=>ans('consensus')),b2=B(bt,'kalshi',()=>ans('kalshi')),nx=B(bt,'next →',next);
+  const vis=(a,b)=>{b1.style.display=b2.style.display=a?'':'none';nx.style.display=b?'':'none';};
+  function show(){box.innerHTML='';const d=D[q];const t=H('div','',box,`${q+1} of 3 · ${d[0]}: who was closer on release day?`);t.style.color='#f2f2f2';vis(true,false);c.textContent='bloomberg consensus (economists) vs kalshi (a prediction market). data: Fed study FEDS 2026-010.';}
+  function ans(a){const d=D[q];const x=bar(box,'consensus','g'),y=bar(box,'kalshi');x.v.textContent=d[1].toFixed(3);y.v.textContent=d[2].toFixed(3);setTimeout(()=>{x.f.style.width=d[1]/.12*100+'%';y.f.style.width=d[2]/.12*100+'%';},30);
+    const right=a===d[3];if(right)ok++;c.innerHTML='';c.append(right?'correct. ':'not quite. ');c.append(d[4]+' bars = mean absolute error, shorter is better.');nx.textContent=q<2?'next →':'see score';vis(false,true);}
+  function next(){if(q===3){q=0;ok=0;show();return;}if(q<2){q++;show();return;}q=3;box.innerHTML='';const t=H('div','',box,`score ${ok} / 3`);t.style.color='#f2f2f2';
+    c.textContent='takeaway: the market beat the experts on the headline number, not everywhere. measuring exactly where is what vionnet does.';nx.textContent='play again';vis(false,true);}
+  show();
 },
-/* art: a canvas that paints by itself until you take the brush */
+/* art: match the colour, the way a painter mixes */
 paint(host){
-  const cv=H('canvas','pc',host);const x=cv.getContext('2d');let dpr=1,user=false,down=false,lp=null,ready=false;const br=[0,1,2].map(i=>({x:60+i*120,y:60+i*30,a:i}));
-  function size(){dpr=Math.min(2,devicePixelRatio||1);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0);x.lineCap='round';ready=true;}
-  resize(cv,size);
-  loop(host,t=>{if(user||!ready)return;const w=cv.clientWidth;br.forEach((q,i)=>{const f=Math.sin(q.x*.011+t*.0003+i)*1.7+Math.cos(q.y*.019-i)*1.3;q.a+=(f-q.a)*.07;
-    const nx=q.x+Math.cos(q.a)*1.5,ny=q.y+Math.sin(q.a)*1.5;x.strokeStyle=`rgba(242,242,242,${.18+i*.08})`;x.lineWidth=.6+Math.abs(Math.sin(t*.0015+i))*(1.6-i*.4);x.beginPath();x.moveTo(q.x,q.y);x.lineTo(nx,ny);x.stroke();
-    q.x=nx;q.y=ny;if(q.x<4||q.x>w-4||q.y<4||q.y>176){q.x=20+Math.random()*(w-40);q.y=20+Math.random()*140;}});});
-  const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,performance.now()];};
-  cv.addEventListener('pointerdown',e=>{if(!user){user=true;x.clearRect(0,0,cv.width,cv.height);c.textContent='your turn. it is yours to keep, briefly.';}down=true;lp=pt(e);cv.setPointerCapture(e.pointerId);});
-  cv.addEventListener('pointermove',e=>{if(!down)return;const p=pt(e);const v=Math.hypot(p[0]-lp[0],p[1]-lp[1])/Math.max(1,p[2]-lp[2]);x.strokeStyle='rgba(242,242,242,.9)';x.lineWidth=Math.max(.6,4-v*2.5);x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(p[0],p[1]);x.stroke();lp=p;});
-  ['pointerup','pointercancel'].forEach(k=>cv.addEventListener(k,()=>down=false));
-  const c=cap(host,'it paints on its own. draw to take the brush.');B(H('div','vbtns',host),'clear',()=>{x.clearRect(0,0,cv.width,cv.height);user=true;});
+  const sw=H('div','',host);sw.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px';const T=H('div','',sw),Y=H('div','',sw);[T,Y].forEach(e=>e.style.cssText='height:80px;border:1px solid #262626;position:relative');
+  const tl=H('span','',T,'target'),yl=H('span','',Y,'your mix');[tl,yl].forEach(e=>e.style.cssText='position:absolute;left:8px;bottom:6px;font:10px "JetBrains Mono",monospace;color:#fff;mix-blend-mode:difference');
+  const sl={};[['hue',0,360],['saturation',0,100],['lightness',0,100]].forEach(([k,a,b])=>{const r=H('label','vrow',host);H('span','',r,k);const i=H('input','',r);Object.assign(i,{type:'range',min:a,max:b,value:k==='hue'?180:50});i.setAttribute('aria-label',k);const v=H('span','vv',r,'');sl[k]=[i,v];i.addEventListener('input',up);});
+  const c=cap(host,'');const bt=H('div','vbtns',host);let tg,round=0,total=0,done=false;B(bt,'check',check);B(bt,'new colour →',nw);
+  const rgb=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [f(0)*255,f(8)*255,f(4)*255];};
+  function nw(){tg=[Math.floor(Math.random()*360),30+Math.floor(Math.random()*60),25+Math.floor(Math.random()*50)];T.style.background=`hsl(${tg[0]},${tg[1]}%,${tg[2]}%)`;done=false;up();c.textContent='mix hue first, then saturation, then lightness. painters call lightness "value": the eye reads it first.';}
+  function up(){const h=+sl.hue[0].value,s=+sl.saturation[0].value,l=+sl.lightness[0].value;sl.hue[1].textContent=h+'°';sl.saturation[1].textContent=s+'%';sl.lightness[1].textContent=l+'%';Y.style.background=`hsl(${h},${s}%,${l}%)`;}
+  function check(){if(done)return;done=true;const a=rgb(...tg),b=rgb(+sl.hue[0].value,+sl.saturation[0].value,+sl.lightness[0].value);const d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);const sc=Math.max(0,Math.round(100-d/2.2));round++;total+=sc;
+    c.innerHTML='';c.append('match ');H('b','',c,sc+'%');c.append(` · target was hsl(${tg[0]}°, ${tg[1]}%, ${tg[2]}%) · average ${Math.round(total/round)}% over ${round}`);
+    const v=H('div','',c,sc>=90?'painter eye.':Math.abs(+sl.lightness[0].value-tg[2])>12?'the value (lightness) is off. fix that first, it matters most.':'close. the hue is the hardest part to judge on a screen.');v.style.color='#f2f2f2';}
+  nw();
 },
-/* martial arts: the two belt ladders, where I stand on each */
+/* martial arts: put the belts in order */
 belts(host){
   const K=[['white','#ececec'],['orange','#e5782c'],['blue','#2f5fd0'],['yellow','#e7c63b'],['green','#2f9b5c'],['brown','#7a4a26'],['black','#1c1c1c']];
   const J=[['white','#ececec'],['blue','#2f5fd0'],['purple','#6b3fa0'],['brown','#7a4a26'],['black','#1c1c1c']];
-  [['Kyokushin',K,4],['Brazilian jiu-jitsu',J,1]].forEach(([n,arr,cur])=>{const g=H('div','grp',host);const l=H('div','',g,'');const def=()=>{l.innerHTML='';l.append(n+' · ');H('b','',l,arr[cur][0]+' belt');l.querySelector('b').style.cssText='color:#f2f2f2;font-weight:400';};def();
-    const r=H('div','belts',g);arr.forEach(([nm,col],i)=>{const b=H('div','belt'+(i>cur?' fut':i===cur?' cur':''),r);b.style.background=col;if(nm==='black')b.style.border='1px solid #444';b.title=nm;
-      b.addEventListener('pointerenter',()=>{l.textContent=n+' · '+nm+(i<cur?' · earned':i===cur?' · now':' · ahead');});b.addEventListener('pointerleave',def);b.addEventListener('click',()=>{l.textContent=n+' · '+nm+(i<cur?' · earned':i===cur?' · now':' · ahead');});});});
+  const L=[['kyokushin',K,4],['brazilian jiu-jitsu',J,1]];let lv=0,next=0,miss=0;const t=H('div','',host);t.style.color='#f2f2f2';const pool=H('div','belts',host);const lad=H('div','belts',host);lad.style.marginTop='10px';
+  const c=cap(host,'');const bt=H('div','vbtns',host);const again=B(bt,'restart',()=>{lv=0;start();});
+  function start(){const [n,arr]=L[lv];next=0;miss=0;t.textContent=`${n}: tap the belts from first to highest`;pool.innerHTML='';lad.innerHTML='';
+    const sh=arr.map((b,i)=>[b,i]).sort(()=>Math.random()-.5);sh.forEach(([[nm,col],i])=>{const b=H('div','belt',pool);b.style.background=col;if(nm==='black')b.style.border='1px solid #444';b.title=nm;b.addEventListener('click',()=>tap(b,i,nm,col));});
+    c.textContent=`${miss} mistakes`;}
+  function tap(b,i,nm,col){const [n,arr,cur]=L[lv];if(i!==next){miss++;b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});c.textContent=`not ${nm} yet · ${miss} mistakes`;return;}
+    b.style.visibility='hidden';const d=H('div','belt'+(i===cur?' cur':''),lad);d.style.background=col;if(nm==='black')d.style.border='1px solid #444';next++;c.textContent=`${nm} ✓ · ${miss} mistakes`;
+    if(next===arr.length){c.innerHTML='';c.append(`${n} done with ${miss} mistakes. aya is at `);H('b','',c,arr[cur][0]+' belt');c.append(` (${cur+1} of ${arr.length}).`);
+      if(lv===0){lv=1;setTimeout(start,1600);}else H('div','',c,'kyokushin is full-contact karate. bjj is grappling on the ground. one teaches you to strike, the other to escape.').style.color='#f2f2f2';}}
+  start();
 },
-/* ballet: the positions, drawn as a dancer moves between them */
+/* ballet: name the position */
 ballet(host){
   const P={
     'première':{note:'heels together, toes turned out, arms low',dy:0,n:[0,-50],h:[0,-62],le:[-16,-26],lh:[-5,-4],re:[16,-26],rh:[5,-4],lk:[-3,28],lf:[-9,56],rk:[3,28],rf:[9,56]},
     'seconde':{note:'feet apart, arms open to the side',dy:0,n:[0,-50],h:[0,-62],le:[-27,-46],lh:[-46,-40],re:[27,-46],rh:[46,-40],lk:[-10,28],lf:[-20,56],rk:[10,28],rf:[20,56]},
-    'plié':{note:'knees bend over the toes, back stays straight',dy:12,n:[0,-50],h:[0,-62],le:[-27,-46],lh:[-46,-40],re:[27,-46],rh:[46,-40],lk:[-24,20],lf:[-20,44],rk:[24,20],rf:[20,44]},
+    'plié':{note:'knees bend out over the toes, back stays straight',dy:12,n:[0,-50],h:[0,-62],le:[-27,-46],lh:[-46,-40],re:[27,-46],rh:[46,-40],lk:[-24,20],lf:[-20,44],rk:[24,20],rf:[20,44]},
     'cinquième':{note:'feet crossed heel to toe, arms rounded overhead',dy:0,n:[0,-50],h:[0,-62],le:[-19,-70],lh:[-5,-86],re:[19,-70],rh:[5,-86],lk:[-2,28],lf:[4,56],rk:[2,28],rf:[-4,56]},
     'passé':{note:'one foot drawn up to the knee, balance on the other',dy:0,n:[0,-50],h:[0,-62],le:[-19,-70],lh:[-5,-86],re:[19,-70],rh:[5,-86],lk:[-26,20],lf:[-2,28],rk:[0,28],rf:[0,56]},
-    'arabesque':{note:'one leg extended behind, one line from fingers to toes',dy:0,n:[-8,-48],h:[-13,-60],le:[-32,-56],lh:[-58,-64],re:[12,-50],rh:[34,-44],lk:[0,28],lf:[0,56],rk:[27,-4],rf:[56,-10]}
-  };
-  const K=Object.keys(P);let cur=JSON.parse(JSON.stringify(P[K[0]])),from=null,to=P[K[0]],t0=0,idx=0,auto=true,W=0;
-  const s=S('svg',{class:'vs',height:180},host);const c=cap(host);const bt=H('div','vbtns',host);
-  const bs=K.map((k,i)=>B(bt,k,()=>{auto=false;go(i);}));
-  function go(i){idx=i;from=JSON.parse(JSON.stringify(cur));to=P[K[i]];t0=performance.now();bs.forEach((b,j)=>b.classList.toggle('on',j===i));
-    c.innerHTML='';H('b','',c,K[i]);c.append(' · '+P[K[i]].note);}
+    'arabesque':{note:'one leg extended behind, one line from fingers to toes',dy:0,n:[-8,-48],h:[-13,-60],le:[-32,-56],lh:[-58,-64],re:[12,-50],rh:[34,-44],lk:[0,28],lf:[0,56],rk:[27,-4],rf:[56,-10]}};
+  const K=Object.keys(P);let cur=JSON.parse(JSON.stringify(P[K[0]])),from=null,to=P[K[0]],t0=0,W=0,ans,ok=0,tot=0,locked=false;
+  const s=S('svg',{class:'vs',height:180},host);const c=cap(host,'');const bt=H('div','vbtns',host);
   const g=S('g',{},s);const fl=S('line',{class:'ln'},s);
-  const L=['n-hip','n-le','le-lh','n-re','re-rh','hip-lk','lk-lf','hip-rk','rk-rf'].map(()=>S('line',{stroke:'#f2f2f2','stroke-width':1.6,'stroke-linecap':'round'},g));
-  const head=S('circle',{r:7,fill:'#000',stroke:'#f2f2f2','stroke-width':1.6},g);
-  const draw=()=>{if(!W)return;const ox=W/2,oy=92+cur.dy;const p=k=>k==='hip'?[ox,oy]:[ox+cur[k][0],oy+cur[k][1]];const sh=s=>[ox+cur.n[0]+s*6,oy+cur.n[1]+3];
+  const Ls=[0,1,2,3,4,5,6,7,8].map(()=>S('line',{stroke:'#f2f2f2','stroke-width':1.6,'stroke-linecap':'round'},g));const head=S('circle',{r:7,fill:'#000',stroke:'#f2f2f2','stroke-width':1.6},g);
+  function pose(k){from=JSON.parse(JSON.stringify(cur));to=P[k];t0=performance.now();}
+  function q(){ans=K[Math.floor(Math.random()*K.length)];pose(ans);locked=false;bt.innerHTML='';const opts=[ans,...K.filter(k=>k!==ans).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+    opts.forEach(o=>B(bt,o,b=>pick(o,b)));c.innerHTML='';c.append('which position is this? ');H('b','',c,`score ${ok} / ${tot}`);}
+  function pick(o,b){if(locked)return;locked=true;tot++;const right=o===ans;if(right)ok++;b.classList.add('on');c.innerHTML='';c.append(right?'yes: ':`no, that is `);H('b','',c,ans);c.append(' · '+P[ans].note+` · score ${ok} / ${tot}`);B(bt,'next →',q);}
+  const draw=()=>{if(!W)return;const ox=W/2,oy=92+cur.dy;const p=k=>k==='hip'?[ox,oy]:[ox+cur[k][0],oy+cur[k][1]];const sh=d=>[ox+cur.n[0]+d*6,oy+cur.n[1]+3];
     const seg=[[p('n'),p('hip')],[sh(-1),p('le')],[p('le'),p('lh')],[sh(1),p('re')],[p('re'),p('rh')],[p('hip'),p('lk')],[p('lk'),p('lf')],[p('hip'),p('rk')],[p('rk'),p('rf')]];
-    seg.forEach(([a,b],i)=>{L[i].setAttribute('x1',a[0]);L[i].setAttribute('y1',a[1]);L[i].setAttribute('x2',b[0]);L[i].setAttribute('y2',b[1]);});
-    const h=p('h');head.setAttribute('cx',h[0]);head.setAttribute('cy',h[1]);
-    fl.setAttribute('x1',ox-110);fl.setAttribute('x2',ox+110);fl.setAttribute('y1',148.5);fl.setAttribute('y2',148.5);};
-  resize(s,w=>{W=w;draw();});
-  const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
-  loop(host,t=>{if(from){const u=Math.min(1,(performance.now()-t0)/(RM?1:700)),e=ease(u);for(const k in to){if(k==='note')continue;cur[k]=Array.isArray(to[k])?to[k].map((v,i)=>from[k][i]+(v-from[k][i])*e):from[k]+(to[k]-from[k])*e;}if(u>=1)from=null;}draw();});
-  if(!RM)every(host,2400,()=>{if(auto)go((idx+1)%K.length);});
-  s.style.cursor='pointer';s.addEventListener('click',()=>{auto=false;go((idx+1)%K.length);});go(0);
+    seg.forEach(([a,b],i)=>{Ls[i].setAttribute('x1',a[0]);Ls[i].setAttribute('y1',a[1]);Ls[i].setAttribute('x2',b[0]);Ls[i].setAttribute('y2',b[1]);});
+    const h=p('h');head.setAttribute('cx',h[0]);head.setAttribute('cy',h[1]);fl.setAttribute('x1',ox-110);fl.setAttribute('x2',ox+110);fl.setAttribute('y1',148.5);fl.setAttribute('y2',148.5);};
+  const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;resize(s,w=>{W=w;draw();});
+  loop(host,()=>{if(from){const u=Math.min(1,(performance.now()-t0)/(RM?1:700)),e=ease(u);for(const k in to){if(k==='note')continue;cur[k]=Array.isArray(to[k])?to[k].map((v,i)=>from[k][i]+(v-from[k][i])*e):from[k]+(to[k]-from[k])*e;}if(u>=1)from=null;}draw();});
+  q();
 },
-/* languages: a greeting slot machine; three of a kind means you picked one language */
+/* languages: a greeting slot machine */
 lang(host){
-  const W=[['EN','hello'],['RU','привет'],['KZ','сәлем'],['FR','bonjour'],['ZH','你好'],['TR','merhaba']];const N=W.length;
+  const W=[['KZ','сәлем','sälem'],['RU','привет','privet'],['EN','hello','hello'],['FR','bonjour','bon-zhoor'],['ZH','你好','nǐ hǎo'],['TR','merhaba','mer-ha-ba']];const N=W.length;
   const box=H('div','slots',host);const R=[0,1,2].map(i=>{const r=H('div','reel',box);const w=H('div','rw',r,W[i][1]);const c=H('div','rc',r,W[i][0]);return {r,w,c,v:i};});
-  const c=cap(host,'');const bt=H('div','vbtns',host);let spins=0,jack=0,busy=false;
-  const spinB=B(bt,'spin ↻',spin);
-  const odds=()=>{c.innerHTML='';c.append(`p(three of a kind) = 1/${N*N} ≈ ${(100/(N*N)).toFixed(1)}% · jackpots `);H('b','',c,`${jack} / ${spins}`);};
+  const c=cap(host,'');const bt=H('div','vbtns',host);let spins=0,jack=0,busy=false;B(bt,'spin ↻',spin);
   function show(o,v){o.v=v;o.w.textContent=W[v][1];o.c.textContent=W[v][0];}
   function spin(){if(busy)return;busy=true;spins++;const fin=R.map(()=>Math.floor(Math.random()*N));R.forEach(o=>o.r.classList.add('go'));
     R.forEach((o,i)=>{let n=0;const stop=RM?0:8+i*6;const tick=()=>{if(n>=stop){show(o,fin[i]);o.r.classList.remove('go');o.r.classList.add('land');setTimeout(()=>o.r.classList.remove('land'),300);if(i===2)done(fin);return;}show(o,(o.v+1)%N);n++;setTimeout(tick,40+n*6);};tick();});}
-  function done(f){busy=false;const u=new Set(f).size;if(u===1)jack++;odds();const m=u===1?`jackpot. all ${W[f[0]][0]}. finally, one language`:u===2?'almost bilingual':'six languages, zero consistency';
-    const t=H('div','',c);t.style.color='#f2f2f2';t.textContent=m;}
-  odds();box.addEventListener('click',spin);
+  function done(f){busy=false;const u=new Set(f).size;if(u===1)jack++;c.innerHTML='';c.append(u===1?`jackpot: all ${W[f[0]][0]}. `:u===2?'almost bilingual. ':'six languages, zero consistency. ');H('b','',c,`jackpots ${jack} / ${spins}`);
+    H('div','',c,'say it: '+[...new Set(f)].map(i=>`${W[i][1]} (${W[i][2]})`).join(' · '));H('div','',c,`odds of three of a kind: 6 × (1/6)³ = 1/36 ≈ 2.8%. expect one jackpot every ~36 spins.`);}
+  c.textContent='spin until all three reels say hi in the same language.';box.addEventListener('click',spin);
 }
 };
+
 
 /* contact: a signal you can answer */
 const ping=document.getElementById('ping');
@@ -523,97 +522,6 @@ const first=document.getElementById('vionnet');first.classList.add('open');first
 }
 </script>
 <script>
-{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const NS='http://www.w3.org/2000/svg';
-const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e;};
-const H=(t,c,p,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e;};
-const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
-const seen=new WeakMap();const io=new IntersectionObserver(es=>es.forEach(e=>seen.set(e.target,e.isIntersecting)),{rootMargin:'80px'});
-const run=(host,fn)=>{io.observe(host);if(RM){fn(0);return;}const f=t=>{if(seen.get(host)&&!document.hidden)fn(t);requestAnimationFrame(f);};requestAnimationFrame(f);};
-const resize=(el,f)=>{let w=0;new ResizeObserver(()=>{if(el.clientWidth&&el.clientWidth!==w){w=el.clientWidth;f(w);}}).observe(el);};
-const cap=(p)=>H('div','vcap',p,'');
-const say=(c,a,b,z)=>{c.innerHTML='';c.append(a);if(b!=null){const e=H('b','',c,b);}if(z)c.append(z);};
-
-const F={
-/* now: the bell curve builds itself, one sample at a time */
-dist(host){
-  const s=S('svg',{class:'vs',height:90},host);const c=cap(host);const B=31;let bins=new Array(B).fill(0),n=0,W=0,R=[],balls=[];
-  resize(s,w=>{W=w;s.innerHTML='';R=bins.map((_,i)=>S('rect',{x:i*w/B+1,width:w/B-2,y:84,height:0,fill:'#bdbdbd'},s));
-    const cv=S('path',{fill:'none',stroke:'#f2f2f2','stroke-width':1,'stroke-dasharray':'2 3'},s);let d='';for(let i=0;i<=120;i++){const z=(i/120*2-1)*3.1;d+=(i?'L':'M')+(i/120*w)+','+(84-Math.exp(-z*z/2)*70);}cv.setAttribute('d',d);
-    S('line',{x1:0,x2:w,y1:84.5,y2:84.5,class:'ln'},s);});
-  const add=()=>{const z=gauss();const k=Math.round((z/3.1+1)/2*(B-1));if(k<0||k>=B)return;bins[k]++;n++;};
-  const draw=()=>{const mx=Math.max(...bins,1);R.forEach((r,i)=>{const h=bins[i]/mx*70;r.setAttribute('height',h);r.setAttribute('y',84-h);});
-    say(c,'x ~ N(μ, σ²) · ','n = '+n,n>=600?' · close enough. tap to resample':' · each sample lands in its bin');};
-  run(host,t=>{if(!W)return;if(RM){for(let i=0;i<600;i++)add();draw();return;}if(n<600){add();add();}draw();});
-  host.addEventListener('click',()=>{bins.fill(0);n=0;draw();});
-},
-/* experience: a market that keeps trading while you read */
-candles(host){
-  const s=S('svg',{class:'vs',height:96},host);const c=cap(host);const N=44;let C=[],W=0,last=100;
-  const mk=()=>{const o=last,cl=o*Math.exp(.0004+gauss()*.012),h=Math.max(o,cl)*(1+Math.abs(gauss())*.005),l=Math.min(o,cl)*(1-Math.abs(gauss())*.005);last=cl;return {o,c:cl,h,l};};
-  for(let i=0;i<N;i++)C.push(mk());
-  const draw=()=>{if(!W)return;s.innerHTML='';const hi=Math.max(...C.map(k=>k.h)),lo=Math.min(...C.map(k=>k.l)),y=v=>6+(hi-v)/(hi-lo)*84,cw=W/N;
-    C.forEach((k,i)=>{const x=i*cw+cw/2,up=k.c>=k.o;S('line',{x1:x,x2:x,y1:y(k.h),y2:y(k.l),stroke:up?'#bdbdbd':'#555'},s);
-      S('rect',{x:x-cw*.32,width:cw*.64,y:y(Math.max(k.o,k.c)),height:Math.max(1,Math.abs(y(k.o)-y(k.c))),fill:up?'#000':'#555',stroke:up?'#f2f2f2':'#555','stroke-width':1},s);});
-    const r=C.slice(1).map((k,i)=>Math.log(k.c/C[i].c)),m=r.reduce((a,b)=>a+b,0)/r.length,sd=Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/r.length);
-    say(c,'ohlc · last ',last.toFixed(2),` · realised σ ${(sd*100).toFixed(2)}% per bar · simulated`);};
-  resize(s,w=>{W=w;draw();});let lt=0;run(host,t=>{if(t-lt>900||RM){lt=t;if(!RM){C.shift();C.push(mk());}draw();}});
-},
-/* built: a correlation matrix that drifts; hover a cell for ρ */
-corr(host){
-  const wrap=H('div','',host);wrap.style.cssText='display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap';
-  const s=S('svg',{class:'vs',height:120,width:120},wrap);s.style.width='120px';const sp=S('svg',{class:'vs',height:120},wrap);sp.style.flex='1';sp.style.minWidth='140px';
-  const c=cap(host);const K=8;let L=[...Array(K)].map(()=>[...Array(3)].map(gauss));const cells=[];
-  for(let i=0;i<K;i++)for(let j=0;j<K;j++){const r=S('rect',{x:j*15,y:i*15,width:14,height:14,fill:'#f2f2f2',style:'transition:fill-opacity .8s'},s);r.addEventListener('pointerenter',()=>hov=[i,j]);r.addEventListener('click',()=>hov=[i,j]);cells.push([i,j,r]);}
-  s.addEventListener('pointerleave',()=>hov=null);let hov=null,M=[];
-  const comp=()=>{const n=L.map(v=>Math.hypot(...v));M=L.map((a,i)=>L.map((b,j)=>a.reduce((x,_,k)=>x+a[k]*b[k],0)/n[i]/n[j]));};
-  const ev=()=>{let A=M.map(r=>[...r]),vals=[];for(let e=0;e<4;e++){let v=Array(K).fill(1);for(let it=0;it<40;it++){const w=A.map(r=>r.reduce((x,y,k)=>x+y*v[k],0));const nm=Math.hypot(...w)||1;v=w.map(x=>x/nm);}
-      const lam=v.reduce((x,vi,i)=>x+vi*A[i].reduce((y,a,k)=>y+a*v[k],0),0);vals.push(Math.max(0,lam));A=A.map((r,i)=>r.map((a,k)=>a-lam*v[i]*v[k]));}return vals;};
-  const draw=()=>{comp();cells.forEach(([i,j,r])=>{r.setAttribute('fill-opacity',(.06+Math.abs(M[i][j])*.9).toFixed(2));r.setAttribute('fill',M[i][j]>=0?'#f2f2f2':'#7a7a7a');});
-    const v=ev(),W=sp.clientWidth;sp.innerHTML='';v.forEach((x,i)=>{const w=x/K*(W-60);S('rect',{x:46,y:8+i*26,width:Math.max(1,w),height:10,fill:i?'#555':'#f2f2f2',style:'transition:width .8s'},sp);const t=S('text',{x:0,y:17+i*26},sp);t.textContent='λ'+(i+1)+' '+x.toFixed(2);});
-    if(hov){const [i,j]=hov;say(c,`ρ(asset ${i+1}, asset ${j+1}) = `,(M[i][j]>=0?'+':'−')+Math.abs(M[i][j]).toFixed(2),' · bright = positive, grey = negative');}
-    else say(c,'Σ, 8 assets, 3 hidden factors · λ1 explains ',(v[0]/K*100).toFixed(0)+'%',' of variance · hover a cell');};
-  let lt=0;run(host,t=>{if(t-lt>140||RM){lt=t;if(!RM)L=L.map(v=>v.map(x=>x*.985+gauss()*.06));draw();}});
-},
-/* research: a forecast fan; the future is a distribution, not a line */
-fan(host){
-  const s=S('svg',{class:'vs',height:110},host);const c=cap(host);let P=[],W=0,step=0;const HN=40,FN=24;
-  const reset=()=>{P=[0];for(let i=1;i<HN;i++)P.push(P[i-1]+gauss()*.6);step=0;};reset();
-  const draw=()=>{if(!W)return;s.innerHTML='';const all=P.slice(),sig=.6,last=P[P.length-1];const q=[1.645,1.28,.674];
-    const lo=Math.min(...all,last-1.645*sig*Math.sqrt(FN))-.5,hi=Math.max(...all,last+1.645*sig*Math.sqrt(FN))+.5;const x=i=>i/(HN+FN-1)*W,y=v=>6+(hi-v)/(hi-lo)*96,T=HN-1;
-    q.forEach((z,k)=>{let up='',dn='';const fm=Math.min(FN,step);for(let h=0;h<=fm;h++){up+=(h?'L':'M')+x(T+h)+','+y(last+z*sig*Math.sqrt(h));}for(let h=fm;h>=0;h--)dn+='L'+x(T+h)+','+y(last-z*sig*Math.sqrt(h));
-      S('path',{d:up+dn+'Z',fill:'#f2f2f2','fill-opacity':[.06,.08,.12][k]},s);});
-    S('line',{x1:x(T),x2:x(T),y1:4,y2:106,class:'ln','stroke-dasharray':'2 3'},s);
-    S('polyline',{points:P.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#f2f2f2','stroke-width':1},s);
-    const t=S('text',{x:x(T)+6,y:14},s);t.textContent='now';
-    say(c,'p5 to p95, p10 to p90, p25 to p75 · width grows like ','σ√h',' · tap to redraw history');};
-  resize(s,w=>{W=w;draw();});let lt=0;run(host,t=>{if(RM){step=FN;draw();return;}if(t-lt>60){lt=t;if(step<FN){step++;draw();}}});
-  host.addEventListener('click',()=>{reset();draw();});
-},
-/* also: the Lorenz system; deterministic, still unpredictable */
-lorenz(host){
-  const cv=H('canvas','',host);cv.style.cssText='display:block;width:100%;height:150px';const c=cap(host);const g=cv.getContext('2d');
-  let p=[.1,0,0],q=[.1+1e-6,0,0],dpr=1,W=0,ang=0,n=0;
-  resize(cv,w=>{W=w;dpr=Math.min(2,devicePixelRatio||1);cv.width=w*dpr;cv.height=150*dpr;g.setTransform(dpr,0,0,dpr,0,0);});
-  const f=([x,y,z])=>[10*(y-x),x*(28-z)-y,x*y-8/3*z];const st=v=>{const h=.006,a=f(v);return v.map((x,i)=>x+a[i]*h);};
-  const pr=([x,y,z])=>{const ca=Math.cos(ang),sa=Math.sin(ang);return [W/2+(x*ca-y*sa)*Math.min(4.6,W/100),146-z*2.7];};
-  run(host,t=>{if(!W)return;g.fillStyle='rgba(0,0,0,.012)';g.fillRect(0,0,W,150);ang+=.0012;
-    for(let k=0;k<(RM?3000:14);k++){const a=pr(p),b=pr(q);p=st(p);q=st(q);n++;const a2=pr(p),b2=pr(q);
-      g.strokeStyle='rgba(242,242,242,.7)';g.lineWidth=.7;g.beginPath();g.moveTo(...a);g.lineTo(...a2);g.stroke();
-      g.strokeStyle='rgba(120,120,120,.8)';g.beginPath();g.moveTo(...b);g.lineTo(...b2);g.stroke();}
-    const d=Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);say(c,'dx/dt = σ(y − x) · two paths start 10⁻⁶ apart · gap now ',d<1e-3?d.toExponential(1):d.toFixed(2),d>1?' · that is why we forecast in probabilities':'');});
-  host.addEventListener('click',()=>{p=[.1,0,0];q=[.1+1e-6,0,0];g.clearRect(0,0,W,150);});
-}
-};
-document.querySelectorAll('.sec[data-s]').forEach(h=>F[h.dataset.s]&&F[h.dataset.s](h));
-
-/* formulas in the header: tap one to read it */
-const eq=document.getElementById('eq'),ex=document.getElementById('eqx');
-if(eq&&ex){eq.querySelectorAll('[data-x]').forEach(sp=>{const show=()=>{eq.querySelectorAll('[data-x]').forEach(o=>o.classList.toggle('on',o===sp));ex.textContent=sp.dataset.x;};sp.addEventListener('pointerenter',show);sp.addEventListener('click',show);sp.tabIndex=0;sp.addEventListener('focus',show);});
-  eq.addEventListener('pointerleave',()=>{eq.querySelectorAll('[data-x]').forEach(o=>o.classList.remove('on'));ex.textContent='hover a formula';});}
-}
-</script>
-<script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const NS='http://www.w3.org/2000/svg';
 const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e;};
@@ -622,46 +530,48 @@ const B=(p,l,f)=>{const b=H('button','vb',p,l);b.type='button';b.addEventListene
 
 /* one short line under every figure: what you are looking at */
 const LESSON={
-vio:'skill = 1 − BS(you) ÷ BS(market). above zero means you beat the market on the same event.',
-cal:'calibration: of all calls made at 70%, about 70% should come true. on the dashed line = honest forecaster. more calls, tighter bars.',
-book:'order book: sellers above, buyers below. the gap is the spread, and market makers earn it.',
-bt:'backtest: run a strategy on past returns. sharpe = mean ÷ volatility × √252. shaded = drawdown from the peak.',
-net:'regression: fit a line through data. β = effect of x on y, R² = share of y explained, band = 95% confidence.',
-nn:'neural network: each layer is a weighted sum of the last one. data flows left to right into a signal and a risk score.',
-chain:'hash chain: every block stores the hash of the block before it. change one past block and every later link fails.',
-bank:'contagion: banks lend to each other, so when one fails its lenders take the loss and may fail too.',
-mae:'release-day mean absolute error, Federal Reserve study FEDS 2026-010. shorter bar = more accurate.',
-paint:'generative art: a brush steered by a flow field until you take over.',
-belts:'belt order runs white to black. bright = earned, dim = still ahead.',
-ballet:'the basic ballet positions, plus passé and arabesque. tap the dancer to move on.',
+vio:'brier score = (p − o)², where o is 1 if it happened. lower is better. skill = 1 − yours ÷ market\'s.',
+cal:'a p-value is the chance luck alone does this well. below 0.05, people start calling it skill.',
+book:'a market maker quotes a bid and an ask and earns the gap, unless the trader knows more than they do.',
+bt:'overfitting: try enough settings on old data and one will look great by chance. the future does not care.',
+net:'correlation r runs from 0 (no link) to 1 (a perfect line). it measures linear relationship, not cause.',
+nn:'logistic regression draws one straight boundary and learns it by gradient descent, step by step.',
+chain:'every block stores the hash of the block before it. change one past block and every later link fails.',
+bank:'contagion: banks lend to each other, so one failure becomes losses for its lenders.',
+mae:'mean absolute error: the average size of the miss, ignoring direction.',
+paint:'hue is the colour, saturation its intensity, lightness (value) how light or dark it is.',
+belts:'belt order runs white to black. each colour is a grade earned in testing.',
+ballet:'ballet positions are the base every step starts and ends in. there are five for the feet.',
 lang:'three independent reels, six words each: p(all match) = 6 × (1/6)³ = 1/36.'};
 const addLesson=v=>{const k=v.dataset.v;if(!LESSON[k]||v.querySelector('.lesson'))return;const d=document.createElement('div');d.className='lesson';d.textContent=LESSON[k];v.prepend(d);};
 document.querySelectorAll('.viz[data-v]').forEach(v=>{if(v.childElementCount)addLesson(v);new MutationObserver(()=>{if(v.childElementCount&&!v.querySelector('.lesson'))addLesson(v);}).observe(v,{childList:true});});
 
-/* casino: the kelly coin */
-const host=document.getElementById('kelly');if(!host)return;
-const p=.6,KF=2*p-1;let bank,kb,hist,khist,flips,busted;
-const top=H('div','kt',host);const coin=H('div','coin',top,'H');const nums=H('div','kn',top);
-const svg=S('svg',{class:'vs',height:130},host);const lg=H('div','vcap',host,'log scale · white = you · dashed = kelly 20% on the same flips · dotted = $100 start');
-const row=H('label','vrow',host);H('span','',row,'bet');const sl=H('input','',row);Object.assign(sl,{type:'range',min:0,max:100,value:50});sl.setAttribute('aria-label','bet size, percent of bankroll');const sv=H('span','vv',row,'50%');
-const g=H('div','vcap',host);const bt=H('div','vbtns',host);
-B(bt,'flip',()=>flip(1));B(bt,'flip ×10',()=>flip(10));B(bt,'flip ×100',()=>flip(100));B(bt,'kelly 20%',()=>{sl.value=20;upd();});B(bt,'reset',reset);
-const fmt=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e4?'$'+(v/1e3).toFixed(0)+'k':'$'+v.toFixed(v<10?2:0);
-function reset(){bank=100;kb=100;hist=[100];khist=[100];flips=0;busted=false;coin.textContent='H';coin.classList.remove('t');draw();upd();}
-function flip(n){if(busted)return;const f=sl.value/100;let last;for(let i=0;i<n;i++){const h=Math.random()<p;last=h;bank+=h?bank*f:-bank*f;kb+=h?kb*KF:-kb*KF;flips++;hist.push(Math.max(bank,.01));khist.push(kb);if(bank<1){bank=0;busted=true;break;}}
-  coin.textContent=last?'H':'T';coin.classList.toggle('t',!last);if(!RM){coin.classList.remove('spin');void coin.offsetWidth;coin.classList.add('spin');}draw();upd();}
-function draw(){const W=svg.clientWidth;if(!W)return;svg.innerHTML='';const all=[...hist,...khist].map(v=>Math.log10(Math.max(v,.01)));const lo=Math.min(...all,1),hi=Math.max(...all,2.3),n=Math.max(hist.length,khist.length,20);
-  const x=i=>i/(n-1)*W,y=v=>8+(hi-Math.log10(Math.max(v,.01)))/(hi-lo||1)*110;
-  S('line',{x1:0,x2:W,y1:y(100),y2:y(100),class:'ln','stroke-dasharray':'2 4'},svg);
-  S('polyline',{points:khist.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#777','stroke-dasharray':'3 3'},svg);
-  S('polyline',{points:hist.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#f2f2f2','stroke-width':1.3},svg);
-}
-function upd(){const f=sl.value/100;sv.textContent=sl.value+'%';const G=p*Math.log(1+f)+(1-p)*Math.log(Math.max(1e-9,1-f));
-  nums.innerHTML='';const a=H('div','',nums);a.append('you ');H('b','',a,fmt(bank));const b=H('div','',nums);b.append('kelly ');H('b','',b,fmt(kb));H('div','',nums,'flips '+flips);
-  const verdict=busted?'busted. a 60% edge is worthless if one bad run can wipe you out.':f===0?'no bet, no risk, no growth.':Math.abs(f-KF)<.03?'kelly bet: the fastest long-run growth there is.':f<KF?'under-betting: safe, but slower than kelly.':G<0?'over-betting: growth is negative. you will go broke despite the edge.':'over-betting: more risk, less growth than kelly.';
-  g.innerHTML='';g.append(`heads 60%, pays 1:1. kelly f* = 2p − 1 = 20%. your growth per flip g = ${G>=0?'+':'−'}${Math.abs(G).toFixed(3)}`);const v=H('div','',g,verdict);v.style.color='#f2f2f2';}
-sl.addEventListener('input',upd);new ResizeObserver(draw).observe(svg);reset();
 })();
+</script>
+<script>
+/* under the name: call the next tick. it is a random walk, so nobody beats 50% */
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+const host=document.getElementById('hero');
+if(host){
+  const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e;};
+  const H=(t,c,p,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e;};
+  const g=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
+  const s=S('svg',{class:'vs',height:70},host);const c=H('div','vcap',host);const bt=H('div','vbtns',host);
+  const N=60;let P=[0],marks=[],hit=0,tot=0;for(let i=1;i<N;i++)P.push(P[i-1]+g());
+  const B=(l,d)=>{const b=H('button','vb',bt,l);b.type='button';b.addEventListener('click',()=>call(d));return b;};
+  B('↑ up',1);B('↓ down',-1);
+  function draw(){const W=s.clientWidth;if(!W)return;s.innerHTML='';const lo=Math.min(...P),hi=Math.max(...P),x=i=>i/(N-1)*(W-8),y=v=>6+(hi-v)/(hi-lo||1)*58;
+    S('polyline',{points:P.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#f2f2f2','stroke-width':1},s);
+    marks.forEach(m=>{const i=N-1-(tot-m.t);if(i>=0)S('circle',{cx:x(i),cy:y(P[i]),r:2.6,fill:m.ok?'#f2f2f2':'#000',stroke:'#f2f2f2'},s);});
+    const L=P[N-1];S('circle',{cx:x(N-1),cy:y(L),r:3.5,fill:'#000',stroke:'#f2f2f2'},s);}
+  function say(last){c.innerHTML='';if(!tot){c.append('up or down: call the next tick.');return;}
+    c.append(last?'right. ':'wrong. ');const b=document.createElement('b');b.textContent=`${hit} / ${tot} · ${Math.round(hit/tot*100)}%`;c.append(b);
+    const d=H('div','',c,tot<10?'keep going.':'this is a random walk: every step is a coin flip, so over time everyone lands near 50%. markets that work this way are called efficient.');}
+  function call(d){const step=g();P.push(P[N-1]+step);P.shift();const ok=Math.sign(step)===d;tot++;if(ok)hit++;marks.push({t:tot,ok});marks=marks.slice(-N);draw();say(ok);}
+  new ResizeObserver(draw).observe(s);say();
+}
+}
 </script>
 </body>
 </html>
