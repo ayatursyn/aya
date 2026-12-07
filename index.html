@@ -26,7 +26,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:40px}
 body{margin:0;text-transform:lowercase;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-h1,.C,.eq,.eqx,h2 i,.sec .vcap{text-transform:none}
+h1,.C,.eq,.eqx,h2 i,.vcap{text-transform:none}
 .eq span[data-x]{cursor:help;transition:color .2s;border-bottom:1px dotted transparent}
 .eq span[data-x]:hover,.eq span.on{color:#f2f2f2;border-bottom-color:#555}
 .eqx{font:12px/1.6 'JetBrains Mono',monospace;color:#8a8a8a;min-height:20px;margin-top:2px}
@@ -158,64 +158,64 @@ canvas.pc:hover{border-color:#333}
   <a class="hi" href="#hi">Say hi ↓</a>
 
   <div class="intro">
-    <p><span class="C">I</span>’m 20. <span class="C">I</span>’m a developer doing quant research, mostly on one question: how do you tell if a forecast was skill or luck?</p>
-    <p>Right now that question is vionnet, a company <span class="C">I</span> co-founded to score every macro call institutions make against the market.</p>
+    <p>20-year-old dev doing quant research. <span class="C">I</span> build crazy stuff.</p>
+    <p>right now: vionnet. we score every macro call against the market.</p>
   </div>
 
   <h2 id="now"><i>∂</i>Working on now</h2>
   <ul>
     <li id="vionnet"><button aria-expanded="false"><span class="n">vionnet</span><span class="d"><span class="sep">·</span> every macro call, scored</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p>The independent record of how well institutions forecast the economy. Desks log probabilities; we snapshot the prediction-market price at the same moment, resolve against BLS and Fed releases, and score skill = 1 − BS(desk) / BS(mkt). Co-founder, quant research, with Artem Saraiev (CTO). MVP in testing; 15+ customer interviews; looking for 3 design partners.</p><div class="viz" data-v="vio"></div></div></div></li>
+      <div class="more"><div><p>Log a forecast, price it against the market, score who was right. Co-founder, quant research. MVP live.</p><div class="viz" data-v="vio"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">Forecast-skill paper</span><span class="d"><span class="sep">·</span> measuring macroeconomic forecasting skill</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p>Proper scoring rules, the market as a baseline, calibration, and how many resolved calls you need before a skill number means anything. <span data-research></span></p><div class="viz" data-v="cal"></div></div></div></li>
+      <div class="more"><div><p>How to tell skill from luck in macro forecasts. <span data-research></span></p><div class="viz" data-v="cal"></div></div></div></li>
   </ul>
   <div class="viz sec" data-s="dist" aria-hidden="true"></div>
 
   <h2><i>Δ</i>Experience</h2>
   <ul>
     <li><button aria-expanded="false"><span class="n">Susquehanna (SIG)</span><span class="d"><span class="sep">·</span> trading discovery program</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p>Aug to Sep 2026. Trading, market-making and decisions under uncertainty.</p><div class="viz" data-v="book"></div></div></div></li>
+      <div class="more"><div><p>Aug to Sep 2026. Market-making and fast decisions.</p><div class="viz" data-v="book"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">Point72</span><span class="d"><span class="sep">·</span> quantitative developer intern</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p>Jul 2026. Quant development at a global multi-strategy investment firm.</p><div class="viz" data-v="bt"></div></div></div></li>
+      <div class="more"><div><p>Jul 2026. Quant dev at a multi-strategy fund.</p><div class="viz" data-v="bt"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">New York Academy of Sciences</span><span class="d"><span class="sep">·</span> junior researcher</span><span class="y">2023</span><span class="p">+</span></button>
-      <div class="more"><div><p>Sep 2023 to Feb 2024. Research program at one of the oldest scientific societies in the US.</p><div class="viz" data-v="net"></div></div></div></li>
+      <div class="more"><div><p>Sep 2023 to Feb 2024. Hypothesis, data, model, repeat.</p><div class="viz" data-v="net"></div></div></div></li>
   </ul>
   <div class="viz sec" data-s="candles" aria-hidden="true"></div>
 
   <h2><i>Σ</i>Things <span class="C">I</span>’ve built</h2>
   <ul>
     <li><button aria-expanded="false"><span class="n">Veridian Matrix AI</span><span class="d"><span class="sep">·</span> AI market-data analyzer, built solo</span><span class="y">2023-25</span><span class="p">+</span></button>
-      <div class="more"><div><p>Started at 17. A forecasting system with risk indicators, from data pipeline to model, all on my own, over two years.</p><div class="viz" data-v="nn"></div></div></div></li>
+      <div class="more"><div><p>Built solo at 17. AI that reads market data and flags risk.</p><div class="viz" data-v="nn"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">vionnet ledger</span><span class="d"><span class="sep">·</span> append-only, hash-anchored forecasts</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p>Every forecast is hashed at capture, revisions are versioned and never overwritten, so backdating is detectable by anyone.</p><div class="viz" data-v="chain"></div></div></div></li>
+      <div class="more"><div><p>Every forecast hashed. Edit the past and the chain breaks.</p><div class="viz" data-v="chain"></div></div></div></li>
   </ul>
   <div class="viz sec" data-s="corr" aria-hidden="true"></div>
 
   <h2><i>σ</i>Research</h2>
   <ul>
     <li><button aria-expanded="false"><span class="n">Banking crises</span><span class="d"><span class="sep">·</span> with Lumiere, for UC San Diego credit</span><span class="y">2023</span><span class="p">+</span></button>
-      <div class="more"><div><p>Independent research on banking crises with a research mentor.</p><div class="viz" data-v="bank"></div></div></div></li>
+      <div class="more"><div><p>How one bank failing takes others down with it.</p><div class="viz" data-v="bank"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">Prediction markets vs consensus</span><span class="d"><span class="sep">·</span> where the baseline is hard to beat</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p>Markets now match or beat consensus on key releases. A Fed study (FEDS 2026-010) found Kalshi’s release-day CPI error 22% below Bloomberg consensus. The interesting part is who still beats them.</p><div class="viz" data-v="mae"></div></div></div></li>
+      <div class="more"><div><p>Kalshi beat Bloomberg consensus on CPI by 22% (Fed, 2026). So who still beats the market?</p><div class="viz" data-v="mae"></div></div></div></li>
   </ul>
   <div class="viz sec" data-s="fan" aria-hidden="true"></div>
 
   <h2><i>∞</i>Also</h2>
   <ul>
     <li><button aria-expanded="false"><span class="n">Art</span><span class="d"><span class="sep">·</span> award-winning artist, paintings for sale</span><span class="p">+</span></button>
-      <div class="more"><div><p><span class="C">I</span> paint, and my work has won awards. Original paintings are available to buy. <a href="#hi">Ask me about a piece</a>.</p><div class="viz" data-v="paint"></div></div></div></li>
+      <div class="more"><div><p>Award-winning. Originals for sale. <a href="#hi">Ask me</a>.</p><div class="viz" data-v="paint"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">Martial arts</span><span class="d"><span class="sep">·</span> Kyokushin green belt, BJJ blue belt</span><span class="p">+</span></button>
-      <div class="more"><div><p>Green belt in Kyokushin karate, blue belt in Brazilian jiu-jitsu.</p><div class="viz" data-v="belts"></div></div></div></li>
+      <div class="more"><div><p>Kyokushin green belt. BJJ blue belt.</p><div class="viz" data-v="belts"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">Ballet</span><span class="d"><span class="sep">·</span> former ballet dancer</span><span class="p">+</span></button>
-      <div class="more"><div><p>Years of ballet before quant. Same discipline: thousands of repetitions for one clean line.</p><div class="viz" data-v="ballet"></div></div></div></li>
+      <div class="more"><div><p>Years of classical training. Balance, discipline, clean lines.</p><div class="viz" data-v="ballet"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">Languages</span><span class="d"><span class="sep">·</span> English, Russian, French, Chinese, Turkish</span><span class="p">+</span></button>
-      <div class="more"><div><p>English, Russian, French, Chinese and Turkish.</p><div class="viz" data-v="lang"></div></div></div></li>
+      <div class="more"><div><p>Say hi in any of them.</p><div class="viz" data-v="lang"></div></div></div></li>
   </ul>
   <div class="viz sec" data-s="lorenz" aria-hidden="true"></div>
 
   <h2 id="hi"><i>→</i>Say hi</h2>
   <div class="contact">
-    <p>Collaborations and anything else. Request a call.</p>
+    <p>Collaborations or anything else.</p>
     <a class="viz ping" id="ping" href="#hi" aria-label="Request a call"></a>
     <div class="links" id="links"></div>
   </div>
@@ -302,7 +302,7 @@ vio(host){
   function sel(b){[b1,b2].forEach(x=>x.classList.toggle('on',x===b));up();}
   function up(){const p=inp.value/100;pv.textContent=p.toFixed(2);if(o==null){a.f.style.width=p*100+'%';m.f.style.width='57%';a.v.textContent=p.toFixed(2);m.v.textContent='0.57';return;}
     const bs=(p-o)**2,bm=(.57-o)**2,mx=Math.max(bs,bm,.01),k=1-bs/bm;a.f.style.width=bs/mx*100+'%';m.f.style.width=bm/mx*100+'%';a.v.textContent=bs.toFixed(3);m.v.textContent=bm.toFixed(3);
-    res.innerHTML='';res.append('Brier, lower is better. your skill vs market: ');H('b','',res,sgn((k*100).toFixed(1))+'%');}
+    res.innerHTML='';res.append('brier, lower is better. your skill vs market: ');H('b','',res,sgn((k*100).toFixed(1))+'%');}
   inp.addEventListener('input',up);up();
 },
 /* paper: a reliability diagram; more resolved calls, tighter bands */
@@ -347,20 +347,24 @@ bt(host){
   resize(s,w=>{W=w;R.length?draw():gen();});s.style.cursor='pointer';s.addEventListener('click',gen);
   const c=cap(host,'');H('div','vbtns',host).append(B(document.createDocumentFragment(),'run again',gen));
 },
-/* NYAS: a research graph; hover a node to see what it touches */
+/* NYAS: the research loop; a hypothesis, data, and a fit you can push around */
 net(host){
-  const s=S('svg',{class:'vs',height:170},host);const N=16;let nodes=[],edges=[],W=0;
-  const seed=[...Array(N)].map((_,i)=>[((i%8)+.15+Math.random()*.7)/8,(Math.floor(i/8)+.1+Math.random()*.8)/2,Math.random()*6.28]);
-  function build(){s.innerHTML='';nodes=seed.map(([a,b,ph])=>({bx:14+a*(W-28),by:14+b*142,ph}));edges=[];
-    const d2=(a,b)=>(a.bx-b.bx)**2+(a.by-b.by)**2,has=(i,j)=>edges.some(e=>(e.a===i&&e.b===j)||(e.a===j&&e.b===i));const inT=[0];for(let k=1;k<N;k++){let best=null;nodes.forEach((n,i)=>{if(inT.includes(i))return;inT.forEach(j=>{const d=d2(n,nodes[j]);if(!best||d<best[2])best=[i,j,d];});});edges.push({a:best[0],b:best[1]});inT.push(best[0]);}
-    nodes.forEach((n,i)=>{const j=nodes.map((m,k)=>[k,d2(n,m)]).filter(([k])=>k!==i&&!has(i,k)).sort((a,b)=>a[1]-b[1])[0];if(j&&Math.random()<.45)edges.push({a:i,b:j[0]});});
-    edges.forEach(e=>e.el=S('line',{class:'ln'},s));nodes.forEach((n,i)=>{n.el=S('circle',{r:3.5,class:'nd'},s);
-      const hl=v=>{edges.forEach(e=>e.el.classList.toggle('hot',v&&(e.a===i||e.b===i)));nodes.forEach((m,j)=>m.el.classList.toggle('hot',v&&(j===i||edges.some(e=>(e.a===i&&e.b===j)||(e.b===i&&e.a===j)))));
-        if(v){const d=edges.filter(e=>e.a===i||e.b===i).length;c.innerHTML='';c.append(`idea ${i+1} · linked to `);H('b','',c,d+(d===1?' other':' others'));}else c.textContent='one connected body of work. hover an idea.';};
-      n.el.addEventListener('pointerenter',()=>hl(1));n.el.addEventListener('pointerleave',()=>hl(0));n.el.addEventListener('click',()=>hl(1));});frame(0);}
-  function frame(t){nodes.forEach(n=>{n.x=n.bx+Math.sin(t/1700+n.ph)*3;n.y=n.by+Math.cos(t/2100+n.ph)*3;n.el.setAttribute('cx',n.x);n.el.setAttribute('cy',n.y);});
-    edges.forEach(e=>{const a=nodes[e.a],b=nodes[e.b];e.el.setAttribute('x1',a.x);e.el.setAttribute('y1',a.y);e.el.setAttribute('x2',b.x);e.el.setAttribute('y2',b.y);});}
-  resize(s,w=>{W=w;build();});loop(host,t=>{if(nodes.length)frame(t);});const c=cap(host,'one connected body of work. hover an idea.');
+  const s=S('svg',{class:'vs',height:170},host);const c=cap(host);let D=[],W=0;
+  const seed=()=>{D=[...Array(18)].map(()=>{const x=Math.random();return [x,.2+.55*x+gauss()*.09];});};seed();
+  const X=x=>28+x*(W-40),Y=y=>150-y*140;
+  function fit(){const n=D.length,mx=D.reduce((a,d)=>a+d[0],0)/n,my=D.reduce((a,d)=>a+d[1],0)/n;let sxy=0,sxx=0,syy=0;D.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;syy+=(y-my)**2;});
+    const b=sxy/sxx,a=my-b*mx,res=D.reduce((s2,[x,y])=>s2+(y-a-b*x)**2,0),se=Math.sqrt(res/(n-2)),r2=1-res/syy;return {a,b,se,r2,mx,sxx,n};}
+  function draw(){if(!W)return;s.innerHTML='';const f=fit();
+    S('line',{x1:X(0),x2:X(1),y1:150.5,y2:150.5,class:'ln'},s);S('line',{x1:X(0)-.5,x2:X(0)-.5,y1:8,y2:150,class:'ln'},s);
+    let up='',dn='';for(let i=0;i<=40;i++){const x=i/40,h=1.96*f.se*Math.sqrt(1/f.n+(x-f.mx)**2/f.sxx),y=f.a+f.b*x;up+=(i?'L':'M')+X(x)+','+Y(y+h);dn='L'+X(x)+','+Y(y-h)+dn;}
+    S('path',{d:up+dn+'Z',fill:'#f2f2f2','fill-opacity':.08},s);
+    S('line',{x1:X(0),y1:Y(f.a),x2:X(1),y2:Y(f.a+f.b),stroke:'#f2f2f2','stroke-width':1.2},s);
+    D.forEach(([x,y],i)=>S('circle',{cx:X(x),cy:Y(y),r:i===D.length-1&&D.added?4:3,class:'nd'},s));
+    const t1=S('text',{x:X(0)+6,y:16},s);t1.textContent='outcome';const t2=S('text',{x:X(1),y:166,'text-anchor':'end'},s);t2.textContent='variable';
+    c.innerHTML='';c.append('y = α + βx · β ');H('b','',c,f.b.toFixed(2));c.append(' · R² ');H('b','',c,f.r2.toFixed(2));c.append(` · n = ${f.n} · tap to add a data point`);}
+  resize(s,w=>{W=w;draw();});
+  s.style.cursor='crosshair';s.addEventListener('click',e=>{const r=s.getBoundingClientRect();const x=Math.min(1,Math.max(0,(e.clientX-r.left-28)/(W-40))),y=Math.min(1,Math.max(0,(150-(e.clientY-r.top))/140));D.push([x,y]);D.added=true;draw();});
+  B(H('div','vbtns',host),'new experiment',()=>{seed();draw();});
 },
 /* Veridian: data flows through a small network into a signal and a risk reading */
 nn(host){
@@ -434,17 +438,34 @@ belts(host){
     const r=H('div','belts',g);arr.forEach(([nm,col],i)=>{const b=H('div','belt'+(i>cur?' fut':i===cur?' cur':''),r);b.style.background=col;if(nm==='black')b.style.border='1px solid #444';b.title=nm;
       b.addEventListener('pointerenter',()=>{l.textContent=n+' · '+nm+(i<cur?' · earned':i===cur?' · now':' · ahead');});b.addEventListener('pointerleave',def);b.addEventListener('click',()=>{l.textContent=n+' · '+nm+(i<cur?' · earned':i===cur?' · now':' · ahead');});});});
 },
-/* ballet: a pirouette traced around its axis; tap to turn */
+/* ballet: the positions, drawn as a dancer moves between them */
 ballet(host){
-  const s=S('svg',{class:'vs',height:170},host);let W=0,ang=0,vel=.025,turns=0,trail=[],path,ax,dot,arm;
-  resize(s,w=>{W=w;s.innerHTML='';ax=S('line',{x1:w/2,x2:w/2,y1:14,y2:156,class:'ln','stroke-dasharray':'2 4'},s);
-    S('ellipse',{cx:w/2,cy:136,rx:Math.min(110,w/3),ry:12,class:'ln'},s);
-    path=S('path',{fill:'none',stroke:'#f2f2f2','stroke-width':1,'stroke-opacity':.7},s);arm=S('line',{stroke:'#bdbdbd','stroke-width':1},s);dot=S('circle',{r:3.5,fill:'#f2f2f2'},s);trail=[];});
-  loop(host,()=>{if(!W)return;const prev=ang;ang+=vel;vel+=(.025-vel)*.01;if(Math.floor(ang/6.283)>Math.floor(prev/6.283)){turns++;c.innerHTML='';c.append('turns ');H('b','',c,String(turns));}
-    const rx=Math.min(110,W/3),cx=W/2,h=(ang*4)%120,y=136-h,x=cx+Math.cos(ang)*rx*(1-h/170),yy=y+Math.sin(ang)*12;
-    trail.push([x,yy]);if(trail.length>90)trail.shift();path.setAttribute('d','M'+trail.map(p=>p.join(',')).join('L'));
-    dot.setAttribute('cx',x);dot.setAttribute('cy',yy);arm.setAttribute('x1',cx);arm.setAttribute('y1',yy);arm.setAttribute('x2',x);arm.setAttribute('y2',yy);});
-  s.style.cursor='pointer';s.addEventListener('click',()=>{vel=.16;});const c=cap(host,'tap to turn');
+  const P={
+    'première':{note:'heels together, toes turned out, arms low',dy:0,n:[0,-50],h:[0,-62],le:[-16,-26],lh:[-5,-4],re:[16,-26],rh:[5,-4],lk:[-3,28],lf:[-9,56],rk:[3,28],rf:[9,56]},
+    'seconde':{note:'feet apart, arms open to the side',dy:0,n:[0,-50],h:[0,-62],le:[-27,-46],lh:[-46,-40],re:[27,-46],rh:[46,-40],lk:[-10,28],lf:[-20,56],rk:[10,28],rf:[20,56]},
+    'plié':{note:'knees bend over the toes, back stays straight',dy:12,n:[0,-50],h:[0,-62],le:[-27,-46],lh:[-46,-40],re:[27,-46],rh:[46,-40],lk:[-24,20],lf:[-20,44],rk:[24,20],rf:[20,44]},
+    'cinquième':{note:'feet crossed heel to toe, arms rounded overhead',dy:0,n:[0,-50],h:[0,-62],le:[-19,-70],lh:[-5,-86],re:[19,-70],rh:[5,-86],lk:[-2,28],lf:[4,56],rk:[2,28],rf:[-4,56]},
+    'passé':{note:'one foot drawn up to the knee, balance on the other',dy:0,n:[0,-50],h:[0,-62],le:[-19,-70],lh:[-5,-86],re:[19,-70],rh:[5,-86],lk:[-26,20],lf:[-2,28],rk:[0,28],rf:[0,56]},
+    'arabesque':{note:'one leg extended behind, one line from fingers to toes',dy:0,n:[-8,-48],h:[-13,-60],le:[-32,-56],lh:[-58,-64],re:[12,-50],rh:[34,-44],lk:[0,28],lf:[0,56],rk:[27,-4],rf:[56,-10]}
+  };
+  const K=Object.keys(P);let cur=JSON.parse(JSON.stringify(P[K[0]])),from=null,to=P[K[0]],t0=0,idx=0,auto=true,W=0;
+  const s=S('svg',{class:'vs',height:180},host);const c=cap(host);const bt=H('div','vbtns',host);
+  const bs=K.map((k,i)=>B(bt,k,()=>{auto=false;go(i);}));
+  function go(i){idx=i;from=JSON.parse(JSON.stringify(cur));to=P[K[i]];t0=performance.now();bs.forEach((b,j)=>b.classList.toggle('on',j===i));
+    c.innerHTML='';H('b','',c,K[i]);c.append(' · '+P[K[i]].note);}
+  const g=S('g',{},s);const fl=S('line',{class:'ln'},s);
+  const L=['n-hip','n-le','le-lh','n-re','re-rh','hip-lk','lk-lf','hip-rk','rk-rf'].map(()=>S('line',{stroke:'#f2f2f2','stroke-width':1.6,'stroke-linecap':'round'},g));
+  const head=S('circle',{r:7,fill:'#000',stroke:'#f2f2f2','stroke-width':1.6},g);
+  const draw=()=>{if(!W)return;const ox=W/2,oy=92+cur.dy;const p=k=>k==='hip'?[ox,oy]:[ox+cur[k][0],oy+cur[k][1]];const sh=s=>[ox+cur.n[0]+s*6,oy+cur.n[1]+3];
+    const seg=[[p('n'),p('hip')],[sh(-1),p('le')],[p('le'),p('lh')],[sh(1),p('re')],[p('re'),p('rh')],[p('hip'),p('lk')],[p('lk'),p('lf')],[p('hip'),p('rk')],[p('rk'),p('rf')]];
+    seg.forEach(([a,b],i)=>{L[i].setAttribute('x1',a[0]);L[i].setAttribute('y1',a[1]);L[i].setAttribute('x2',b[0]);L[i].setAttribute('y2',b[1]);});
+    const h=p('h');head.setAttribute('cx',h[0]);head.setAttribute('cy',h[1]);
+    fl.setAttribute('x1',ox-110);fl.setAttribute('x2',ox+110);fl.setAttribute('y1',148.5);fl.setAttribute('y2',148.5);};
+  resize(s,w=>{W=w;draw();});
+  const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+  loop(host,t=>{if(from){const u=Math.min(1,(performance.now()-t0)/(RM?1:700)),e=ease(u);for(const k in to){if(k==='note')continue;cur[k]=Array.isArray(to[k])?to[k].map((v,i)=>from[k][i]+(v-from[k][i])*e):from[k]+(to[k]-from[k])*e;}if(u>=1)from=null;}draw();});
+  if(!RM)every(host,2400,()=>{if(auto)go((idx+1)%K.length);});
+  s.style.cursor='pointer';s.addEventListener('click',()=>{auto=false;go((idx+1)%K.length);});go(0);
 },
 /* languages: one greeting, five ways */
 lang(host){
