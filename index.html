@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>aya tursyn</title>
 <meta name="claude:search" content="Minimal black personal site for a quant researcher and AI developer. One column of short lines grouped under headings (now, experience, built, research, also); each line opens to a short note on click. Like a plain-text homepage or link-in-bio portfolio.">
-<meta name="description" content="Aya Tursyn, 20. Quant researcher and AI developer. Co-founder of vionnet. Every macro call, scored.">
+<meta name="description" content="Aya Tursyn, 20. Quant researcher and AI developer. Co-founder of arnatte. Every macro call, scored.">
 <meta name="author" content="Aya Tursyn">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Aya Tursyn">
-<meta property="og:description" content="Quant researcher and AI developer. Co-founder of vionnet.">
+<meta property="og:description" content="Quant researcher and AI developer. Co-founder of arnatte.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='9' cy='19' r='3' fill='%23fff'/%3E%3Ccircle cx='16' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='23' cy='19' r='3' fill='%23fff'/%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Aya Tursyn","jobTitle":"Quant Researcher & AI Developer","worksFor":{"@type":"Organization","name":"vionnet"},"address":{"@type":"PostalAddress","addressCountry":"KZ"},"knowsAbout":["Quantitative research","Forecast evaluation","Prediction markets","Machine learning"]}
+{"@context":"https://schema.org","@type":"Person","name":"Aya Tursyn","jobTitle":"Quant Researcher & AI Developer","worksFor":{"@type":"Organization","name":"arnatte"},"address":{"@type":"PostalAddress","addressCountry":"KZ"},"knowsAbout":["Quantitative research","Forecast evaluation","Prediction markets","Machine learning"]}
 </script>
 <style>
 /* VOICE: quiet, confident, plain text. IDEA: a terminal-clean homepage. PICTURE: the words themselves.
@@ -150,22 +150,32 @@ canvas.pc:hover{border-color:#333}
 .hero{margin-top:22px}
 .hero .vcap{min-height:38px}
 .hero .vb{min-width:84px;justify-content:center}
+/* quant symbols: drifting field next to the name, formula tape above the footer */
+#qf{display:block;width:100%;height:88px;margin-top:18px;cursor:default}
+.tape{margin-top:64px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tk{display:flex;width:max-content;animation:tape 60s linear infinite;font:11px 'JetBrains Mono',monospace;color:#4a4a4a;text-transform:none;white-space:nowrap}
+.tk span{padding-right:34px}
+.tk b{font-weight:400;color:#9a9a9a}
+.tape:hover .tk{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media (max-width:520px){#qf{height:84px}}
 </style>
 </head>
 <body>
 <main>
   <h1 id="name" title="click me">Aya Tursyn</h1>
+  <canvas id="qf" aria-hidden="true"></canvas>
   <div class="viz hero" id="hero"></div>
   <a class="hi" href="#hi">Say hi ↓</a>
 
   <div class="intro">
     <p>20-year-old dev doing quant research. <span class="C">I</span> build crazy stuff.</p>
-    <p>right now: vionnet. we score every macro call against the market.</p>
+    <p>right now: arnatte. we score every macro call against the market.</p>
   </div>
 
   <h2 id="now"><i>∂</i>Working on now</h2>
   <ul>
-    <li id="vionnet"><button aria-expanded="false"><span class="n">vionnet</span><span class="d"><span class="sep">·</span> every macro call, scored</span><span class="y">2026</span><span class="p">+</span></button>
+    <li id="arnatte"><button aria-expanded="false"><span class="n">arnatte</span><span class="d"><span class="sep">·</span> every macro call, scored</span><span class="y">2026</span><span class="p">+</span></button>
       <div class="more"><div><p>Log a forecast, price it against the market, score who was right. Co-founder, quant research. MVP live.</p><div class="viz" data-v="vio"></div></div></div></li>
     <li><button aria-expanded="false"><span class="n">Forecast-skill paper</span><span class="d"><span class="sep">·</span> measuring macroeconomic forecasting skill</span><span class="y">2026</span><span class="p">+</span></button>
       <div class="more"><div><p>How to tell skill from luck in macro forecasts. <span data-research></span></p><div class="viz" data-v="cal"></div></div></div></li>
@@ -185,7 +195,7 @@ canvas.pc:hover{border-color:#333}
   <ul>
     <li><button aria-expanded="false"><span class="n">Veridian Matrix AI</span><span class="d"><span class="sep">·</span> AI market-data analyzer, built solo</span><span class="y">2023-25</span><span class="p">+</span></button>
       <div class="more"><div><p>Built solo at 17. AI that reads market data and flags risk.</p><div class="viz" data-v="nn"></div></div></div></li>
-    <li><button aria-expanded="false"><span class="n">vionnet ledger</span><span class="d"><span class="sep">·</span> append-only, hash-anchored forecasts</span><span class="y">2026</span><span class="p">+</span></button>
+    <li><button aria-expanded="false"><span class="n">arnatte ledger</span><span class="d"><span class="sep">·</span> append-only, hash-anchored forecasts</span><span class="y">2026</span><span class="p">+</span></button>
       <div class="more"><div><p>Every forecast hashed. Edit the past and the chain breaks.</p><div class="viz" data-v="chain"></div></div></div></li>
   </ul>
 
@@ -216,6 +226,7 @@ canvas.pc:hover{border-color:#333}
     <div class="links" id="links"></div>
   </div>
 
+  <div class="tape" aria-hidden="true"><div class="tk"><span>dS = <b>μ</b>S dt + <b>σ</b>S dW</span><span>Sharpe = <b>E[R − rf]</b> / σ</span><span>Brier = (1/N) Σ (p − o)²</span><span>P(A|B) = P(B|A)P(A) / P(B)</span><span>∂V/∂t + ½σ²S² ∂²V/∂S² = rV</span><span><b>β</b> = Cov(r, m) / Var(m)</span><span>ρ(X,Y) = Cov / σXσY</span><span>log L = Σ log p(x | θ)</span><span><b>α</b> = R − [r + β(m − r)]</span><span>Kelly f* = (bp − q) / b</span><span>E[X] = ∫ x f(x) dx</span><span>VaR₉₉ = −q₀.₀₁(ΔP)</span><span>dS = <b>μ</b>S dt + <b>σ</b>S dW</span><span>Sharpe = <b>E[R − rf]</b> / σ</span><span>Brier = (1/N) Σ (p − o)²</span><span>P(A|B) = P(B|A)P(A) / P(B)</span><span>∂V/∂t + ½σ²S² ∂²V/∂S² = rV</span><span><b>β</b> = Cov(r, m) / Var(m)</span><span>ρ(X,Y) = Cov / σXσY</span><span>log L = Σ log p(x | θ)</span><span><b>α</b> = R − [r + β(m − r)]</span><span>Kelly f* = (bp − q) / b</span><span>E[X] = ∫ x f(x) dx</span><span>VaR₉₉ = −q₀.₀₁(ΔP)</span></div></div>
   <footer><span>© 2026 <span class="C">Aya Tursyn</span></span></footer>
 </main>
 
@@ -241,10 +252,10 @@ const LINKS = [
     const li=b.parentElement,open=!li.classList.contains('open');
     li.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));
   }));
-  if(location.hash==='#vionnet'){const li=document.getElementById('vionnet');li.classList.add('open');li.querySelector('button').setAttribute('aria-expanded','true');}
+  if(location.hash==='#arnatte'){const li=document.getElementById('arnatte');li.classList.add('open');li.querySelector('button').setAttribute('aria-expanded','true');}
 
   /* name click: cycles through what I do */
-  const names=['Aya Tursyn','quant research','ai developer','vionnet','Aya Tursyn'];let i=0;
+  const names=['Aya Tursyn','quant research','ai developer','arnatte','Aya Tursyn'];let i=0;
   const h=document.getElementById('name');
   h.addEventListener('click',()=>{i=(i+1)%(names.length-1);h.textContent=names[i];});
 
@@ -267,7 +278,7 @@ const sgn=v=>(v>=0?'+':'−')+Math.abs(v);
 const bar=(p,label,cls)=>{const r=H('div','hb',p);H('span','',r,label);const t=H('div','tr',r);const f=H('div','fl'+(cls?' '+cls:''),t);const v=H('span','v',r,'');return {f,v};};
 
 const V={
-/* vionnet: five events, you vs a calibrated market */
+/* arnatte: five events, you vs a calibrated market */
 vio(host){
   const s=S('svg',{class:'vs',height:52},host);const steps=['log','benchmark','resolve','score'];let X=null,pl;
   resize(s,w=>{s.innerHTML='';X=steps.map((_,i)=>6+i*(w-12)/3);S('line',{x1:X[0],x2:X[3],y1:16,y2:16,class:'ln'},s);
@@ -434,7 +445,7 @@ mae(host){
   function ans(a){const d=D[q];const x=bar(box,'consensus','g'),y=bar(box,'kalshi');x.v.textContent=d[1].toFixed(3);y.v.textContent=d[2].toFixed(3);setTimeout(()=>{x.f.style.width=d[1]/.12*100+'%';y.f.style.width=d[2]/.12*100+'%';},30);
     const right=a===d[3];if(right)ok++;c.innerHTML='';c.append(right?'correct. ':'not quite. ');c.append(d[4]+' bars = mean absolute error, shorter is better.');nx.textContent=q<2?'next →':'see score';vis(false,true);}
   function next(){if(q===3){q=0;ok=0;show();return;}if(q<2){q++;show();return;}q=3;box.innerHTML='';const t=H('div','',box,`score ${ok} / 3`);t.style.color='#f2f2f2';
-    c.textContent='takeaway: the market beat the experts on the headline number, not everywhere. measuring exactly where is what vionnet does.';nx.textContent='play again';vis(false,true);}
+    c.textContent='takeaway: the market beat the experts on the headline number, not everywhere. measuring exactly where is what arnatte does.';nx.textContent='play again';vis(false,true);}
   show();
 },
 /* art: match the colour, the way a painter mixes */
@@ -518,7 +529,7 @@ if(ping){if(/^https:\/\//.test(typeof BOOKING_URL!=='undefined'?BOOKING_URL:''))
 const built=new Set();
 const build=li=>{const v=li.querySelector('.viz');if(v&&!built.has(v)){built.add(v);V[v.dataset.v]&&V[v.dataset.v](v);}};
 document.querySelectorAll('li > button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement;if(li.classList.contains('open'))build(li);}));
-const first=document.getElementById('vionnet');first.classList.add('open');first.querySelector('button').setAttribute('aria-expanded','true');build(first);
+const first=document.getElementById('arnatte');first.classList.add('open');first.querySelector('button').setAttribute('aria-expanded','true');build(first);
 }
 </script>
 <script>
@@ -572,6 +583,63 @@ if(host){
   new ResizeObserver(draw).observe(s);say();
 }
 }
+</script>
+<script>
+/* under the name: what arnatte does. forecasts arrive with a probability, cross the resolve line,
+   snap to what actually happened, and the running brier score keeps the forecaster honest. */
+{
+const c=document.getElementById('qf');
+if(c){
+const x=c.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F='"JetBrains Mono",ui-monospace,monospace';
+let W=0,H=0,I=[],sum=0,n=0,t0=0,ready=false,paused=false;
+const T=16,B=14,Y=v=>T+(1-v)*(H-T-B),RX=()=>Math.round(W*.34);
+const newP=()=>{let p=.5+(Math.random()-.5)*1.1;return Math.round(Math.max(.05,Math.min(.95,p))*100)/100;};
+const mk=xx=>({x:xx,p:newP(),o:null,k:0});
+function size(){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  if(W&&!ready){ready=true;for(let xx=RX()+20;xx<W;xx+=64)I.push(mk(xx));
+    /* history already scored, so the left side is never empty */
+    for(let xx=RX()-44;xx>-20;xx-=64){const it=mk(xx);it.o=Math.random()<it.p?1:0;it.k=1;I.push(it);sum+=(it.p-it.o)**2;n++;}}}
+new ResizeObserver(size).observe(c);
+c.addEventListener('pointerenter',()=>paused=true);c.addEventListener('pointerleave',()=>paused=false);
+function draw(){
+  x.clearRect(0,0,W,H);const rx=RX();
+  x.strokeStyle='#1c1c1c';x.lineWidth=1;x.setLineDash([2,4]);
+  [1,0].forEach(v=>{x.beginPath();x.moveTo(0,Y(v)+.5);x.lineTo(W,Y(v)+.5);x.stroke();});
+  x.strokeStyle='#3a3a3a';x.beginPath();x.moveTo(rx+.5,T-6);x.lineTo(rx+.5,H-B+6);x.stroke();x.setLineDash([]);
+  x.font='10px '+F;x.textBaseline='alphabetic';x.fillStyle='#555';
+  x.fillText('happened',0,Y(1)-5);x.fillText("didn't",0,H-1);
+  x.textAlign='right';x.fillStyle='#8a8a8a';x.fillText('brier '+(n?(sum/n).toFixed(3):'-')+'  n='+n,W,Y(1)-5);
+  x.fillStyle='#555';x.fillText('lower is better',W,H-1);x.textAlign='left';
+  for(const it of I){
+    const fade=Math.max(0,Math.min(1,it.x/60,(W-it.x)/30));if(fade<=0)continue;
+    if(it.o===null){
+      const y=Y(it.p);x.strokeStyle='rgba(242,242,242,'+(.75*fade)+')';x.beginPath();x.arc(it.x,y,3,0,7);x.stroke();
+      x.fillStyle='rgba(138,138,138,'+fade+')';x.font='9px '+F;x.textAlign='center';x.fillText(it.p.toFixed(2).slice(1),it.x,it.p>.8?y+13:y-7);x.textAlign='left';
+    }else{
+      const e=1-Math.pow(1-it.k,3),yp=Y(it.p),yo=Y(it.o),y=yp+(yo-yp)*e,a=fade*(it.x>rx-80?1:.55);
+      x.strokeStyle='rgba(242,242,242,'+(.22*a)+')';x.beginPath();x.moveTo(it.x+.5,yp);x.lineTo(it.x+.5,y);x.stroke();
+      x.fillStyle='rgba(242,242,242,'+(.9*a)+')';x.beginPath();x.arc(it.x,y,2.6,0,7);x.fill();
+      if(it.k>=1&&it.x>rx-70){x.fillStyle='rgba(138,138,138,'+a+')';x.font='9px '+F;x.textAlign='center';
+        x.fillText('+'+((it.p-it.o)**2).toFixed(2),it.x,it.o?y+13:y-6);x.textAlign='left';}
+    }
+  }
+}
+function step(t){
+  if(!document.hidden&&!paused){
+    if(!ready){requestAnimationFrame(step);return;}
+    const dt=t0?Math.min(50,t-t0)/16:1,rx=RX();
+    for(const it of I){it.x-=.28*dt;
+      if(it.o===null&&it.x<=rx){it.o=Math.random()<it.p?1:0;sum+=(it.p-it.o)**2;n++;}
+      if(it.o!==null&&it.k<1)it.k=Math.min(1,it.k+.04*dt);}
+    I=I.filter(it=>it.x>-10);
+    const last=Math.max(...I.map(i=>i.x));if(last<W-64)I.push(mk(W+10));
+    draw();
+  }
+  t0=document.hidden||paused?0:t;requestAnimationFrame(step);
+}
+if(RM)setTimeout(draw,60);else requestAnimationFrame(step);
+}}
 </script>
 </body>
 </html>
