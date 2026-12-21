@@ -429,18 +429,112 @@ const SX=[
 document.getElementById("spuex").innerHTML=SX.map(s=>`<details class="tpl"><summary>${E(s[0])}<small>Нажми, чтобы увидеть текст и ответ</small></summary><div class="bd"><div class="txt">${E(s[1]).replace(/ ¶ /g,"<br><br>")}</div><p class="how">Ответ:</p><blockquote>${E(s[2])}</blockquote></div></details>`).join("");
 
 
+const EN={
+"Functional styles":"Functional texts and their pragmatic aspect - the first objective of stylistics.",
+"EM and SDs":"Special media which secure the desirable effect of the utterance - the second objective of stylistics.",
+"Phonetic":"Phonetic EM: pitch, melody, stress, pausing, intonation.",
+"Morphological":"Morphological EM: grammatical forms, e.g. the historical present instead of the past.",
+"Word-building":"Word-building EM: diminutive suffixes -y, -ie, -let.",
+"Lexical":"Lexical and phraseological EM: emotive words, slang, interjections, idioms, proverbs.",
+"Syntactical":"Syntactical EM: sentence structures and word order used for emphasis.",
+"Literature":"Adjacent discipline: texts and authors.",
+"Psychology":"Adjacent discipline: the effect of a text on the reader.",
+"Logic":"Adjacent discipline: the structure of thought.",
+"Theory of information":"Adjacent discipline: statistics.",
+"Situation":"The actual situation of communication - it has evolved two varieties of language: spoken and written.",
+"Aim":"The aim of communication - it has caused the literary language to fall into functional styles.",
+"Logical":"Logical (denotative, referential) meaning: the exact, direct name of an object; it signifies the whole class of objects.",
+"Emotive":"Emotive meaning expresses or evokes feelings, emotions and subjective attitudes.",
+"Nominal":"Nominal meaning: found in proper names; it names one specific individual.",
+"Literary":"The literary layer: legitimate words with no local or dialectal character.",
+"Neutral":"The neutral layer: universal, unrestricted, used in all styles - the most stable layer.",
+"Colloquial":"The colloquial layer: limited to a definite language community or locality.",
+"Terms":"Words connected with specific concepts of science, technology, art or economics; precise relevance.",
+"Poetic words":"An elevated layer reserved for poetry; creates an elegant, solemn atmosphere.",
+"Archaic words":"Words dropping out of use: obsolescent, obsolete, archaic proper.",
+"Barbarisms and foreignisms":"Words of foreign origin; barbarisms are not fully assimilated into English.",
+"Literary coinages":"New words created by authors; a nonce-word is a one-off creation for a single text.",
+"Slang":"The most expressive and rapidly changing layer; highly informal, humorous or shocking.",
+"Jargonisms":"Words of a specific group used to isolate it from outsiders - a secret code.",
+"Professionalisms":"Informal names used by people in specific trades for tools, objects or processes.",
+"Dialectal words":"Words limited to a particular geographic region.",
+"Vulgarisms":"Expletives, swear words and obscene words; only in characters' direct speech in emotive prose.",
+"Colloquial coinages":"New words, expressions or new meanings that appear spontaneously in everyday speech.",
+"Intonation":"Phonetic EM: the rise and fall of the voice.",
+"Logical stress":"Phonetic EM: emphasis on the most important word.",
+"Pauses":"Phonetic EM: breaks in speech.",
+"Tempo":"Phonetic EM: the speed of speech.",
+"Melody":"Phonetic EM: the musical pattern of the voice.",
+"Standard":"Standard (direct) metaphor: explicitly states that one thing is another (is, are, was).",
+"Implied":"Implied (indirect) metaphor: compares without naming the second object, through a verb or adjective.",
+"Extended":"Extended metaphor: stretches across a long text, a poem or a story.",
+"Visual":"Visual metaphor: an image replaces an object or idea (ads, films, cartoons).",
+"Dead":"Dead metaphor: used so often that it has lost its imagery.",
+"Mixed":"Mixed metaphor: two incompatible metaphors create a ridiculous image.",
+"Cause for effect":"Metonymy: the cause stands for the result (or vice versa).",
+"Container for contained":"Metonymy: a container names its contents.",
+"Instrument for user":"Metonymy: a tool stands for the person who uses it.",
+"Material for object":"Metonymy: the material names the object made of it.",
+"Place for institution":"Metonymy: a place stands for the organization there.",
+"Symbol for concept":"Metonymy: a symbol stands for an abstract concept.",
+"Situational":"Situational irony: the outcome is the opposite of what was expected.",
+"Verbal":"Verbal irony: saying one thing but meaning the opposite; sarcasm is its sharp form.",
+"Dramatic":"Dramatic irony: the audience knows what the characters do not.",
+"Cosmic":"Cosmic irony (irony of fate): fate seems to play tricks on people.",
+"Socratic":"Socratic irony: pretending to know nothing to expose flaws in the opponent's logic.",
+"Historical":"Historical irony: an event leads to a result opposite to what was intended.",
+"Interjections":"Words with no logical meaning that express only emotion; exclamatory words temporarily lose their meaning.",
+"Associated":"Associated epithet: shows an inherent, expected feature.",
+"Unassociated":"Unassociated epithet: gives an unexpected, logically incompatible feature.",
+"Fixed":"Fixed (folk) epithet: a traditional combination from folklore.",
+"Simple / compound":"Simple epithet = one word; compound epithet = a hyphenated word.",
+"Phrase":"Phrase / sentence epithet: a whole phrase works as a modifier.",
+"Reversed":"Reversed epithet: two nouns linked by \"of\"; the first one describes the second.",
+"String":"String of epithets: several epithets in a row.",
+"Transferred":"Transferred epithet: a human state is given to an object.",
+"Attributive":"Attributive oxymoron: adjective + noun.",
+"Adverbial":"Adverbial oxymoron: adverb + adjective or verb.",
+"Objective":"Objective oxymoron: verb + object, or noun + noun.",
+"Proverbs":"Short folk sayings expressing life wisdom; author unknown.",
+"Epigrams":"Short witty sayings by a known author.",
+"Quotations":"The exact words of another person; epistemological and stylistic functions.",
+"Allusions":"Indirect references to well-known facts, people or texts; need shared knowledge.",
+"Decomposition":"Decomposition of set phrases: the literal meanings of an idiom are revived.",
+"Spans larger than the sentence":"Group 1 of syntactical SDs: the SPU and the paragraph.",
+"Compositional patterns":"Group 2: the arrangement of sentence elements (inversion, chiasmus, climax).",
+"Linkage":"Group 3: particular ways of combining parts of the utterance (asyndeton, polysyndeton).",
+"Colloquial constructions":"Group 4: structures of live dialogue in writing (ellipsis, aposiopesis).",
+"Structural meaning":"Group 5: a structure used in an unusual function (rhetorical question, litotes).",
+"Retrospective":"Retrospective linkage: looks back (he, it, this, there).",
+"Prospective":"Prospective linkage: looks forward (a colon, introductory phrases).",
+"Deductive":"Deductive SPU: the topic sentence comes first.",
+"Inductive":"Inductive SPU: the general conclusion comes at the end.",
+"Framed":"Framed SPU: the topic sentence is at the beginning and is restated at the end.",
+"Monosemantic":"Monosemantic paragraph: contains one SPU.",
+"Polysemantic":"Polysemantic paragraph: contains two or more SPUs.",
+"Fragmentary":"Fragmentary paragraph: an incomplete sentence or one word.",
+"Inversion":"Stylistic inversion: the normal word order is changed for emphasis.",
+"Parallelism":"Parallel construction: similar grammatical structures (AB-AB).",
+"Repetition":"Repetition of the same word or phrase for emphasis: anaphora, epiphora, framing, anadiplosis, chain.",
+"Chain":"Chain repetition: a chain of anadiplosis (A…B, B…C).",
+"Belles-lettres":"The style of imaginative literature; aim: aesthetic and emotional impact; poetry, emotive prose, drama.",
+"Publicistic":"Aim: to persuade and influence public opinion; oratory, essay, journalistic articles.",
+"Newspaper":"Aim: to inform quickly and concisely; brief news, advertisements, headlines, editorial.",
+"Scientific prose":"Aim: to present and prove scientific knowledge objectively; terms, passive, logic.",
+"Official documents":"The most conservative style; aim: to state conditions binding the parties; business, legal, diplomatic, military."};
+const EXE={"Verbal":"\"What a beautiful day for a picnic!\" (during a hurricane)","Official documents":"a contract, a law, a treaty","Morphological":"So yesterday I walk in and he says… (present instead of past)","Cause for effect":"He writes a beautiful hand. (hand = handwriting)","Aim":"to prove → scientific style","Jargonisms":"bug, grease (= a bribe)","Material for object":"She stole all her silver. (= silverware)","Instrument for user":"The pen is mightier than the sword. (pen = writers)","Place for institution":"Washington passed a new law. (= the government)","Poetic words":"steed (= horse), foe (= enemy)","Belles-lettres":"a novel, a poem, a play","Publicistic":"a speech, an essay","Symbol for concept":"They swore allegiance to the crown. (= the monarchy)","Lexical":"shattered instead of tired","Situational":"A fire station burns down.","Spans larger than the sentence":"the SPU and the paragraph","Phonetic":"\"Really?!\" said angrily","Professionalisms":"tin-fish (= submarine)","Scientific prose":"a research article, a textbook","Functional styles":"a law and a poem are written in different styles","Situation":"a talk with a friend (spoken) / a letter (written)","Historical":"An inventor is killed by his own invention.","Dramatic":"The audience sees the killer in the closet; the hero does not.","Cosmic":"A man is struck by lightning on his new dream boat.","Logical":"dog = any dog (the whole class)","Socratic":"A teacher asks \"naive\" questions in a debate.","Newspaper":"a news item, an advertisement","Visual":"an ad showing a car with a cheetah's body"};
 const SDL=[[3,3,3,3,3,3],[3,3,3,3,3,3,3,4,4,5,5,5,5,5,5,5,5,5,5,5],[7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8]];
 let DECK=[],seen=new Set();
-SD.forEach((g,gi)=>g[2].forEach((d,di)=>{seen.add(d[0].toLowerCase());DECK.push({n:d[0],t:g[0],m:d[1]+" - "+d[2],e:d[3][0],l:SDL[gi][di]})}));
-MAPS.forEach((m,j)=>m[2].forEach(i=>{const k=i[0].toLowerCase();if(seen.has(k))return;seen.add(k);DECK.push({n:i[0],t:m[0],m:i[1],e:i[2],l:ML[j]})}));
-[["EM","Expressive Means - выразительные средства, которые уже есть в языке","Oh! dearie, Terrible!"],["SD","Stylistic Devices - приёмы, которые автор делает специально","metaphor, zeugma, chiasmus"],["FS","Functional Style - система языковых средств для одной цели общения","5 стилей"],["SPU","Supra-Phrasal Unit - несколько предложений об одной мысли","лекция 6"]].forEach(a=>DECK.unshift({n:a[0],t:"Сокращение",m:a[1],e:a[2],l:a[0]==="SPU"?6:1}));
+SD.forEach((g,gi)=>g[2].forEach((d,di)=>{seen.add(d[0].toLowerCase());DECK.push({n:d[0],t:g[0],m:d[2],e:d[3][0],l:SDL[gi][di]})}));
+MAPS.forEach((m,j)=>m[2].forEach(i=>{const k=i[0].toLowerCase();if(seen.has(k))return;seen.add(k);DECK.push({n:i[0],t:m[0],m:EN[i[0]]||i[1],e:EXE[i[0]]||i[2],l:ML[j]})}));
+[["EM","Expressive Means: forms inherent in the language that intensify the emotional or logical meaning.","Oh! dearie, Terrible!"],["SD","Stylistic Devices: conscious, intentional uses of EM by the author to create an artistic effect.","metaphor, zeugma, chiasmus"],["FS","Functional Style: a system of interrelated language means which serves a definite aim in communication.","belles-lettres, publicistic, newspaper, scientific prose, official documents"],["SPU","Supra-Phrasal Unit: a cluster of sentences bound together by one topical idea.","SPU vs paragraph"]].forEach(a=>DECK.unshift({n:a[0],t:"Abbreviation",m:a[1],e:a[2],l:a[0]==="SPU"?6:1}));
 const fc=document.getElementById("fc"),cst=document.getElementById("cst"),pb=document.getElementById("pb");
 let flt=0,q=[],known=0,total=0;
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function build(){q=shuf(DECK.filter(c=>!flt||c.l===flt));total=q.length;known=0;show()}
 function show(){fc.classList.remove("flip");
 if(!q.length){document.getElementById("fn").textContent="Готово!";document.getElementById("ft").textContent="Все карточки выучены";fc.style.setProperty("--c","var(--l8)");document.getElementById("bm").textContent="Нажми «Перемешать», чтобы начать заново.";document.getElementById("be").textContent="";}
-else{const c=q[0];fc.style.setProperty("--c",`var(--l${c.l})`);document.getElementById("ft").textContent="Lecture "+c.l+" · "+c.t;document.getElementById("fn").textContent=c.n;document.getElementById("bm").textContent=c.m;document.getElementById("be").textContent=c.e?("Пример: "+c.e):"";}
+else{const c=q[0];fc.style.setProperty("--c",`var(--l${c.l})`);document.getElementById("ft").textContent="Lecture "+c.l+" · "+c.t;document.getElementById("fn").textContent=c.n;document.getElementById("bm").textContent=c.m;document.getElementById("be").textContent=c.e?("Example: "+c.e):"";}
 pb.style.width=(total?Math.round(known/total*100):0)+"%";cst.textContent=`Выучено ${known} из ${total}`;
 fc.classList.remove("pop");void fc.offsetWidth;fc.classList.add("pop")}
 fc.addEventListener("click",()=>fc.classList.toggle("flip"));
