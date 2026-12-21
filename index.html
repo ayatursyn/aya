@@ -1,1011 +1,403 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aya tursyn</title>
-<meta name="claude:search" content="Minimal black personal site for a quant researcher and AI developer. One column of short lines for a quant researcher: a playable Monte Carlo forecasting game with commit-reveal hashing under the name, a short stealth teaser, a long research list (each item opens to an abstract and an interactive figure), and a neural-net constellation behind the header; each line opens to a short note on click. Like a plain-text homepage or link-in-bio portfolio.">
-<meta name="description" content="Aya Tursyn, 20. Quant researcher and AI engineer. Research on forecasting skill, calibration, prediction markets and verifiable track records. Building something in stealth.">
-<meta name="author" content="Aya Tursyn">
-<meta name="theme-color" content="#04060c">
-<meta property="og:title" content="Aya Tursyn">
-<meta property="og:description" content="Quant researcher and AI engineer. Research on forecasting skill and prediction markets. Building something in stealth.">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304060c'/%3E%3Ccircle cx='9' cy='19' r='3' fill='%2397fce4'/%3E%3Ccircle cx='16' cy='12' r='3' fill='%2397fce4'/%3E%3Ccircle cx='23' cy='19' r='3' fill='%2397fce4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Aya Tursyn","jobTitle":"AI Engineer, Quant Researcher & Developer","worksFor":{"@type":"Organization","name":"Stealth startup"},"address":{"@type":"PostalAddress","addressCountry":"KZ"},"knowsAbout":["Quantitative research","Forecast evaluation","Prediction markets","Machine learning"]}
-</script>
+<title>Stylistics: всё для экзамена</title>
+<meta name="claude:search" content="A reading guide for an English stylistics exam based on Galperin. Tap a scheme item or a stylistic device to open its explanation in Russian and English with three examples. Covers lecture-by-lecture key definitions in English, co-mapping schemes, stylistic devices, functional styles with answer templates, and supra-phrasal units. Looks like a colourful study handbook with expandable cards, one colour per lecture and gentle animations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: quiet, confident, plain text. IDEA: a terminal-clean homepage. PICTURE: the words themselves.
-   COLOUR: black, white, one grey. TYPE: Inter + JetBrains Mono for small marks. LAYOUT: one 620px column. */
-:root{--bg:#04060c;--surf:#0a0d16;--ink:rgba(255,255,255,.92);--body:rgba(255,255,255,.78);--mute:rgba(255,255,255,.6);--sub:rgba(255,255,255,.45);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--mint:#97fce4;--mint2:#50d2c1;--up:#1fa67d;--dn:#ed7088}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eef0);--mut:light-dark(#5a6066,#9aa7ab);--teal:light-dark(#0b5d63,#5cc3c9);--tl:light-dark(#e6f1f1,#132629);--line:light-dark(#dfe3e6,#22343a);--acc:light-dark(#c2410c,#fb923c);--card:light-dark(#f6f8f9,#111d20);--l1:light-dark(#4f46e5,#a5b4fc);--l2:light-dark(#0d9488,#5eead4);--l3:light-dark(#db2777,#f9a8d4);--l4:light-dark(#ea580c,#fdba74);--l5:light-dark(#a16207,#fde047);--l6:light-dark(#7c3aed,#c4b5fd);--l7:light-dark(#2563eb,#93c5fd);--l8:light-dark(#16a34a,#86efac);--l9:light-dark(#be123c,#fda4af);--l10:light-dark(#0891b2,#67e8f9);--l11:light-dark(#475569,#cbd5e1)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mark{to{background-size:100% 100%}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}
+details[open]>.bd,details[open]>div{animation:up .45s ease both}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:40px}
-body{margin:0;text-transform:lowercase;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-h1,.C,.eq,.eqx,h2 i,.vcap{text-transform:none}
-footer{margin-top:24px!important}
-
-::selection{background:var(--mint);color:var(--bg)}
-a{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;transition:text-decoration-color .15s}
-a:hover{text-decoration-color:var(--ink)}
-a:focus-visible,button:focus-visible{outline:1px solid #fff;outline-offset:3px}
-main{max-width:620px;margin:0 auto;padding:clamp(56px,12vh,120px) 24px 80px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-h1{font-size:32px;font-weight:500;letter-spacing:-.03em;margin:0;line-height:1.1;cursor:pointer;display:inline-block;user-select:none}
-.hi{display:inline-block;margin-top:22px}
-.intro{margin:28px 0 0;color:var(--body)}
-.intro p{margin:0 0 14px}
-
-h2{font-size:13px;font-weight:400;color:var(--mute);margin:56px 0 10px;letter-spacing:.01em;display:flex;gap:10px;align-items:baseline}
-h2 i{font:normal 14px Inter,system-ui,sans-serif;color:var(--ink);width:14px}
-.eq{font:12px/1.9 Inter,system-ui,sans-serif;color:var(--sub);margin-top:8px;display:flex;flex-wrap:wrap;gap:0 18px}
-.eq b{color:var(--mute);font-weight:400}
-ul{list-style:none;margin:0;padding:0}
-li{border-top:1px solid var(--line)}
-li:last-child{border-bottom:1px solid var(--line)}
-li button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:baseline;padding:11px 0;cursor:pointer;min-height:44px}
-li button .n{font-weight:500;flex:none}
-li button .d{color:var(--mute);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-li button .y{font:12px Inter,system-ui,sans-serif;color:var(--sub);flex:none}
-li button .p{font:13px Inter,system-ui,sans-serif;color:var(--sub);flex:none;width:12px;text-align:right;transition:transform .2s}
-li button:hover .d{color:var(--body)}
-li.open button .p{transform:rotate(45deg);color:var(--ink)}
-li .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
-li.open .more{grid-template-rows:1fr}
-li .more>div{overflow:hidden}
-li .more p{margin:0;padding:0 24px 16px 0;color:var(--body);font-size:15px}
-li .more a{color:var(--ink)}
-.sep{color:var(--line2)}
-
-.contact p{margin:0 0 14px;color:var(--body)}
-.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px}
-footer{margin-top:72px;font:12px/1.6 Inter,system-ui,sans-serif;color:var(--line2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-#score{color:var(--ink)}
-@media (max-width:520px){li button .y{display:none}h1{font-size:28px}}
-/* ---- visuals: one language (1px lines, white on black, mono labels), each with its own figure ---- */
-.viz{display:block;margin:4px 24px 22px 0;font:11px/1.6 Inter,system-ui,sans-serif;color:var(--sub);text-decoration:none}
-.vs{display:block;width:100%;overflow:visible;user-select:none;-webkit-user-select:none}
-.vs .ln{stroke:var(--line2);stroke-width:1;fill:none;transition:stroke .3s}
-.vs .ln.hot{stroke:var(--ink)}
-.vs .nd{fill:var(--bg);stroke:var(--body);stroke-width:1;transition:fill .3s,stroke .3s,r .3s;cursor:pointer}
-.vs .nd:hover,.vs .nd.hot{fill:var(--ink);stroke:var(--ink)}
-.vs .nd.dead{fill:var(--bg);stroke:var(--line2);stroke-dasharray:2 2}
-.vs text{fill:var(--sub);font:10px Inter,system-ui,sans-serif}
-.vs .g{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.vcap{margin-top:8px;color:var(--sub);min-height:18px;transition:color .3s}
-.vcap b{color:var(--ink);font-weight:400}
-.vb{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line2);padding:0 11px;min-height:30px;display:inline-flex;align-items:center;border-radius:999px;color:var(--mute);font:11px Inter,system-ui,sans-serif;transition:border-color .2s,color .2s}
-.vb:hover,.vb.on{border-color:var(--ink);color:var(--ink)}
-.vbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.vrow{display:flex;align-items:center;gap:12px;margin-top:14px}
-.vrow input{flex:1}
-.vrow .vv{color:var(--ink);width:34px;text-align:right}
-input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:28px;margin:0;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--ink);margin-top:-6px;transition:transform .2s}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.3)}
-input[type=range]::-moz-range-track{height:1px;background:var(--line2)}
-input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--ink)}
-.hb{display:grid;grid-template-columns:88px minmax(0,1fr) 44px;gap:12px;align-items:center;margin-top:8px}
-.hb .tr{height:3px;background:var(--line);position:relative}
-.hb .fl{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ink);transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.hb .fl.g{background:#4a4a4a}
-.hb .v{text-align:right;color:var(--body)}
-.hb:hover .v{color:var(--ink)}
-.grp{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
-.grp:first-child{margin-top:0;padding-top:0;border:0}
-/* order book */
-.book{margin-top:4px}
-.bk{display:grid;grid-template-columns:62px minmax(0,1fr) 40px;gap:12px;align-items:center;height:20px;cursor:pointer;transition:background .2s}
-.bk:hover{background:var(--surf)}
-.bk .tr{height:9px;position:relative}
-.bk .fl{position:absolute;left:0;top:0;bottom:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
-.bk.a .fl{background:var(--line2)}.bk.b .fl{background:var(--body)}
-.bk.a span:first-child{color:var(--mute)}.bk.b span:first-child{color:var(--ink)}
-.bk span:last-child{text-align:right}
-.bk.fill{background:var(--ink)}.bk.fill span{color:#000!important}
-.mid{display:flex;justify-content:space-between;border-top:1px dashed var(--line2);border-bottom:1px dashed var(--line2);padding:3px 0;margin:3px 0;color:var(--ink)}
-/* ledger */
-.chain{display:flex;gap:0;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
-.chain::-webkit-scrollbar{display:none}
-.blk{flex:0 0 112px;border:1px solid var(--line2);padding:8px 9px;cursor:pointer;transition:border-color .3s,color .3s,transform .2s;color:var(--mute);line-height:1.5;position:relative;background:var(--bg)}
-.blk:hover{border-color:var(--mute);transform:translateY(-2px)}
-.blk b{display:block;color:var(--ink);font-weight:400}
-.blk .h{color:var(--ink)}
-.blk.bad{border-style:dashed;border-color:var(--sub);color:var(--sub)}.blk.bad .h,.blk.bad b{color:var(--sub)}
-.lnk{flex:0 0 16px;align-self:center;height:1px;background:var(--line2);position:relative}
-.lnk.bad{background:none;border-top:1px dashed var(--line2)}
-/* belts */
-.belts{display:flex;gap:6px;margin-top:6px;align-items:center}
-.belt{flex:1;height:12px;border-radius:2px;position:relative;cursor:pointer;transition:transform .2s,opacity .3s}
-.belt:hover{transform:scaleY(1.4)}
-.belt.fut{opacity:.18}
-.belt.cur{box-shadow:0 0 0 1px #000,0 0 0 2px var(--ink);animation:beltp 2.6s ease-in-out infinite}
-@keyframes beltp{50%{box-shadow:0 0 0 1px #000,0 0 0 4px rgba(242,242,242,.35)}}
-/* languages */
-.say{font:400 36px/1.15 Inter,system-ui,sans-serif;color:var(--ink);letter-spacing:-.025em;min-height:46px;margin-top:2px}
-.say i{font-style:normal;display:inline-block;width:2px;height:.9em;background:var(--ink);margin-left:4px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-/* paint */
-canvas.pc{display:block;width:100%;height:180px;border:1px solid var(--line);touch-action:none;cursor:crosshair;transition:border-color .3s}
-canvas.pc:hover{border-color:var(--line2)}
-/* contact ping */
-.ping{margin:22px 0 4px;cursor:pointer}
-.ping:hover .vcap{color:var(--ink)}
-@media (max-width:520px){.viz{margin-right:0}.say{font-size:30px}.hb{grid-template-columns:72px minmax(0,1fr) 40px}}
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px;cursor:pointer}
-.reel{border:1px solid var(--line2);padding:14px 6px 10px;text-align:center;overflow:hidden;transition:border-color .2s,transform .25s cubic-bezier(.2,1.6,.4,1)}
-.reel:hover{border-color:var(--sub)}
-.reel .rw{font:400 22px/1.2 Inter,system-ui,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none}
-.reel .rc{font:10px Inter,system-ui,sans-serif;color:var(--sub);margin-top:6px;text-transform:none}
-.reel.go .rw{filter:blur(1.2px);opacity:.7}
-.reel.land{transform:translateY(3px)}
-@media (max-width:520px){.reel .rw{font-size:18px}}
-.lesson{font:12px/1.6 Inter,system-ui,sans-serif;color:var(--mute);border-left:1px solid var(--line2);padding-left:10px;margin:2px 0 14px;text-transform:none}
-.hero{margin-top:22px}
-.hero .vcap{min-height:38px}
-.hero .vb{min-width:84px;justify-content:center}
-
-/* hyperliquid layer: near-black ink, one mint voltage */
-body{font-variant-numeric:tabular-nums;letter-spacing:-.005em}
-h1{font-size:40px!important;letter-spacing:-.03em!important;font-weight:500}
-h2{color:var(--mute)!important}h2 i{color:var(--mint)!important}
-a{text-decoration-color:rgba(151,252,228,.4)}a:hover{color:var(--mint);text-decoration-color:var(--mint)}
-li button .n{color:var(--ink)}li.open button .p{color:var(--mint)!important}
-li button:hover .n{color:var(--mint)}
-.vb{border-radius:8px!important;border-color:var(--line2)!important;color:var(--body)!important;background:var(--surf)}
-.vb:hover{border-color:var(--mint)!important;color:var(--mint)!important}
-.vb.on{background:var(--mint)!important;border-color:var(--mint)!important;color:var(--bg)!important}
-.vcap b,.vrow .vv,.hb .v{color:var(--mint)!important;font-weight:500}
-.vs .nd{stroke:var(--mint2)!important;fill:var(--bg)}.vs .nd:hover,.vs .nd.hot{fill:var(--mint)!important;stroke:var(--mint)!important}
-.vs .ln.hot{stroke:var(--mint)!important}.vs .nd.dead{stroke:var(--dn)!important;fill:var(--bg)!important}
-.hb .fl{background:var(--mint)!important}.hb .fl.g{background:rgba(255,255,255,.28)!important}.hb .tr{background:var(--line)!important;border-radius:2px}
-.lesson{border-left-color:var(--mint)!important;color:var(--mute)!important}
-.reel,.blk,canvas.pc{border-radius:8px;background:var(--surf);border-color:var(--line2)!important}
-.reel:hover,.blk:hover{border-color:var(--mint)!important}
-.blk.bad{border-color:var(--dn)!important}.blk.bad b{color:var(--dn)!important}
-.blk b,.blk .h{color:var(--ink)}
-input[type=range]::-webkit-slider-thumb{background:var(--mint)!important;box-shadow:0 0 12px rgba(151,252,228,.45)}
-input[type=range]::-moz-range-thumb{background:var(--mint)!important}
-input[type=range]::-webkit-slider-runnable-track{background:var(--line2)!important}
-.hero svg{filter:drop-shadow(0 0 6px rgba(151,252,228,.35))}
-main{position:relative}
-.dots{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100vw;max-width:1100px;height:420px;z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 70% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 70% 30%,#000 20%,transparent 75%)}
-.top{display:flex;justify-content:space-between;align-items:center;margin:-36px 0 48px}
-.mark{font-size:14px;color:var(--mute);letter-spacing:-.01em}
-.cta{background:var(--mint);color:var(--bg);text-decoration:none;font-size:13px;font-weight:500;padding:0 16px;min-height:36px;display:inline-flex;align-items:center;border-radius:8px;transition:background .2s}
-.cta:hover{background:var(--mint2);color:var(--bg)}
-h1{font-size:44px!important;letter-spacing:-.035em!important}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line);margin:30px 0 0}
-.stats>div{padding:16px 14px 16px 0;border-right:1px solid var(--line)}
-.stats>div:not(:first-child){padding-left:14px}
-.stats>div:last-child{border-right:0}
-.stats .k{font-size:12px;color:var(--mute)}
-.stats .v{font-size:28px;letter-spacing:-.03em;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.1}
-.stats .l{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.4}
-.r{display:block;margin-top:6px;color:var(--mint);font-size:13px}
-.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line2)}
-.feat>div{padding:18px 16px 18px 0;border-bottom:1px solid var(--line);transition:background .2s}
-.feat>div:nth-child(odd){border-right:1px solid var(--line)}
-.feat>div:nth-child(even){padding-left:16px}
-.feat>div:hover{background:var(--surf)}
-.feat>div:hover .ft{color:var(--mint)}
-.feat .fn{font:11px 'JetBrains Mono',monospace;color:var(--mint)}
-.feat .ft{font-size:17px;font-weight:500;color:var(--ink);margin-top:8px;letter-spacing:-.01em;transition:color .2s}
-.feat .fd{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.5}
-@media (max-width:520px){.feat{grid-template-columns:1fr}.feat>div:nth-child(odd){border-right:0}.feat>div:nth-child(even){padding-left:0}}
-.orbc{display:block;width:100%;height:260px;cursor:crosshair;touch-action:pan-y}
-.dec{font:14px/1.5 'JetBrains Mono',monospace;color:var(--ink);margin-top:6px;min-height:22px;text-transform:none;cursor:pointer;word-break:break-word}
-.dec:hover{color:var(--mint)}
-.feat>div[data-go]{cursor:pointer}
-.feat .go{display:block;font-size:12px;color:var(--mint);margin-top:8px;opacity:.75}
-.feat>div:hover .go{opacity:1}
-.feat .red{display:inline-block;background:var(--line2);color:transparent;border-radius:2px;user-select:none}
-.stealth p{margin:0 0 10px;color:var(--body)}
-.stealth .sm{font-size:13px;color:var(--sub);margin-top:12px}
-.redact{margin:16px 0 4px}
-.redact span{display:block;height:11px;margin:8px 0;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(151,252,228,.22),rgba(255,255,255,.08));background-size:200% 100%;animation:shim 3.2s linear infinite}
-@keyframes shim{to{background-position:-200% 0}}
-.rintro{color:var(--mute);font-size:14px;margin:0 0 14px}
-li .more p b{color:var(--ink);font-weight:500}
-.contact .cta{margin:4px 0 18px}
-.rg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.rg .rc > svg{display:none!important}
-.rc .viz{margin:6px 0 4px}
-.rg>.rc{border:1px solid var(--line2);border-radius:8px;background:var(--surf);padding:14px 14px 10px;transition:border-color .2s}
-.rg>.rc:hover{border-color:rgba(151,252,228,.5)}
-.cipher{border:1px solid var(--line2);border-radius:8px;background:var(--surf);padding:12px 14px;font:12px/1.9 'JetBrains Mono',monospace;cursor:pointer;text-transform:none;user-select:none;transition:border-color .2s}
-.cipher:hover{border-color:rgba(151,252,228,.5)}
-.cr{display:flex;gap:12px}
-.cr span{color:var(--sub);width:64px;flex:none}
-.cr code{color:var(--mint);overflow:hidden;white-space:nowrap;text-overflow:clip;font:inherit;flex:1}
-.cst{margin-top:6px;color:var(--mute)}
-.cipher.deny{border-color:#ed7088}.cipher.deny code{color:#ed7088}
-.cipher.ok code{color:#fff}
-.rc h3{margin:0;font-size:14px;font-weight:500;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
-.rc h3 small{font:11px 'JetBrains Mono',monospace;color:var(--mint);font-weight:400}
-.rc p{margin:6px 0 10px;font-size:13px;color:var(--mute);line-height:1.5}
-.rc svg{display:block;width:100%;height:auto;overflow:visible}
-.rc svg text{fill:rgba(255,255,255,.5);font:9px Inter,system-ui,sans-serif}
-.rc svg text.m{fill:#97fce4}
-.rc svg text.r{fill:#ed7088}
-@media (max-width:560px){.rg{grid-template-columns:1fr}}
-.bgx{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100vw;max-width:1100px;height:460px;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse 45% 55% at 72% 18%,rgba(151,252,228,.13),transparent 70%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/36px 36px;
-  -webkit-mask-image:radial-gradient(ellipse 65% 75% at 60% 25%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 65% 75% at 60% 25%,#000 25%,transparent 78%)}
-.eqline{margin-top:20px;font:13px/1.6 'JetBrains Mono',monospace;color:var(--mint);text-transform:none;border-left:1px solid var(--mint);padding-left:12px}
-.eqline span{display:block;color:var(--sub);font-size:11px}
-@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div:nth-child(2){border-right:0}.stats>div:nth-child(3){padding-left:0}.stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}h1{font-size:36px!important}.top{margin:-24px 0 36px}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.1;margin:0}
+.w{max-width:1000px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-marker{display:none}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <div class="bgx" aria-hidden="true"></div>
-  <header class="top"><span class="mark">./aya</span><a class="cta" href="#hi">say hi</a></header>
-  <h1 id="name" title="click me">Aya Tursyn</h1>
-  <div class="eqline">skill = 1 − BS(forecaster) / BS(market)<span>the question behind everything below</span></div>
+<style>
+.top{background:var(--teal);color:#fff;padding:36px 0 28px}
+.top h1{font-size:clamp(32px,7vw,48px);color:#fff}
+.top p{margin:10px 0 0;max-width:60ch;opacity:.95}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px}
+.tasks a{display:block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:12px 14px;color:#fff;text-decoration:none}
+.tasks a{animation:up .6s ease both}.tasks a:nth-child(2){animation-delay:.1s}.tasks a:nth-child(3){animation-delay:.2s}.tasks a:nth-child(4){animation-delay:.3s}.tasks a:nth-child(5){animation-delay:.4s}.tasks a:nth-child(6){animation-delay:.5s}
+.tasks b{display:block;font-size:26px;font-family:"Libre Caslon Text",serif}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;gap:6px;padding-block:8px}
+.nav a{flex:none;color:var(--teal);text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px}
+</style>
+<header class="top"><div class="w">
+<h1>Stylistics: всё для экзамена</h1>
+<p>Нажимай на пункт или приём, и откроется объяснение с примерами. Термины на английском, объяснения на русском. Всё по лекциям 1-11 (Galperin).</p>
+<div class="tasks">
+<a href="#abbr"><b>0</b>EM, SD, FS, SPU: что значат</a>
+<a href="#lec"><b>L</b>По лекциям: ключевые слова (English)</a>
+<a href="#map"><b>1</b>Co-mapping: все схемы</a>
+<a href="#sd"><b>2</b>Stylistic devices</a>
+<a href="#fs"><b>3</b>Functional styles</a>
+<a href="#spu"><b>4</b>SPU</a>
+</div></div></header>
+<nav class="nav"><div class="w scroll"><a href="#abbr">Сокращения</a><a href="#lec">Лекции</a><a href="#map">Схемы</a><a href="#sd">Приёмы</a><a href="#fs">Стили</a><a href="#spu">SPU</a></div></nav>
 
-  <div class="intro">
-    <p>20-year-old quant researcher and AI engineer.</p>
-    <p><span class="C">I</span> study one question: who can actually predict markets, and how would you prove it?</p>
-  </div>
+<style>
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:65ch}
+.ab{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ab div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ab b{font-family:"Libre Caslon Text",serif;font-size:34px;color:var(--teal);display:block;line-height:1}
+.ab i{font-style:normal;font-weight:600;display:block;margin:6px 0 4px}
+.ab p{margin:0;color:var(--mut);font-size:15px}
+.rule{margin-top:14px;background:var(--tl);border-radius:12px;padding:14px 16px;font-size:16px}
+</style>
+<section id="abbr"><div class="w">
+<h2>Сокращения</h2>
+<p class="lead">Если забыла, что значат буквы, смотри сюда.</p>
+<div class="ab">
+<div><b>EM</b><i>Expressive Means</i><p>Выразительные средства. То, что уже есть в языке; так говорит любой человек: интонация, «Oh!», «dearie», «Terrible!»</p></div>
+<div><b>SD</b><i>Stylistic Devices</i><p>Стилистические приёмы. То, что автор делает специально ради эффекта: metaphor, irony, zeugma, chiasmus.</p></div>
+<div><b>FS</b><i>Functional Style</i><p>Функциональный стиль: «одежда» языка под задачу. Их 5: belles-lettres, publicistic, newspaper, scientific, official.</p></div>
+<div><b>SPU</b><i>Supra-Phrasal Unit</i><p>Сверхфразовое единство: несколько предложений об одной мысли (мини-тема).</p></div>
+</div>
+<div class="rule"><b>Правило:</b> All SDs rely on EM, but not all EM are SDs. EM - краски в магазине, SD - картина художника.</div>
+</div></section>
 
-  <h2 id="now"><i>∂</i>In stealth</h2>
-  <div class="stealth">
-    <div class="cipher" id="cipher" role="button" tabindex="0" aria-label="encrypted project card, tap to try the key"></div>
-  </div>
+<style>
+.lec{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:0 14px 14px 0;margin:10px 0;background:var(--card)}
+.lec>summary::after{content:'+';margin-left:auto;color:var(--c);font-size:22px;font-weight:700;transition:transform .3s}.lec[open]>summary::after{transform:rotate(45deg)}
+.lec>summary{padding:14px 16px;min-height:44px;display:flex;gap:12px;align-items:baseline}
+.lec>summary b{font-family:"Libre Caslon Text",serif;font-size:20px;color:#fff;background:var(--c);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.lec[open]>summary b{animation:pop .5s ease}
+.lec>summary span{font-weight:600}
+.lec .bd{padding:0 16px 16px}
+.kv{border-top:1px solid var(--line);padding:10px 0}
+.kv h4{margin:0 0 4px;font-size:16px;color:var(--c)}
+.lec[open] .kv{animation:up .5s ease both;animation-delay:calc(var(--i)*60ms)}
+.kv p{margin:0;font-size:15px}
+.kv b{background:linear-gradient(color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 26%,transparent)) no-repeat 0 100%/0% 100%;padding:0 3px;border-radius:3px;font-weight:600}.lec[open] .kv b{animation:mark .7s ease forwards;animation-delay:calc(var(--i)*60ms + .35s)}
+.kv ul{margin:4px 0 0;padding-left:20px;font-size:15px}
+</style>
+<section id="lec"><div class="w">
+<h2>По лекциям: ключевые слова</h2>
+<p class="lead">Определения на английском, как в лекциях. Выделенные слова - те, которые чаще всего пропускают в схемах: их нужно вписать на экзамене.</p>
+<div class="tools"><button data-t="lec" data-o="1">Открыть все</button><button data-t="lec" data-o="0">Закрыть все</button></div>
+<div id="leclist"></div>
+</div></section>
 
-  <h2 id="research"><i>σ</i>Research</h2>
-  <p class="rintro">short notes. every figure is live: drag, click, play.</p>
-  <div class="rg">
+<style>
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.mp{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:0 0 14px 14px;padding:14px}
+.mp .lt{display:inline-block;font-size:12px;font-weight:600;color:var(--c);border:1px solid var(--c);border-radius:20px;padding:1px 8px;margin-bottom:6px}
+.mp h3{font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mp h3 span{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:#fff;background:var(--c);border-radius:20px;padding:2px 10px;flex:none}
+.mp .k{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.it{border-top:1px solid var(--line)}
+.it summary{padding:10px 0;display:flex;gap:8px;align-items:center;font-weight:600;min-height:44px}
+.it summary::before{content:"+";color:var(--c);font-weight:700;width:14px;flex:none}
+.it[open] summary::before{content:"–"}
+.it div{padding:0 0 12px 22px;font-size:15px}
+.it div em{display:block;color:var(--c);font-style:italic;margin-top:4px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+</style>
+<section id="map"><div class="w">
+<h2>1. Co-mapping: все схемы</h2>
+<p class="lead">В схеме на экзамене будут пустые клетки. Запомни, сколько пунктов в каждой схеме (число в кружке), тогда сразу увидишь, чего не хватает. Нажми на пункт, чтобы прочитать, что он значит.</p>
+<div class="tools"><button data-t="map" data-o="1">Открыть все</button><button data-t="map" data-o="0">Закрыть все</button></div>
+<div class="maps" id="maps"></div>
+</div></section>
 
-    <div class="rc"><h3>Skill or luck <small>paper</small></h3><p>How many calls before a good record means skill? Over 30 calls a 56% forecaster looks like a coin. It takes hundreds. <span data-research></span></p><div class="viz" data-v="cal"></div>
-      <svg viewBox="0 0 260 110"><path d="M20 12 C60 30 120 40 250 46 L250 64 C120 70 60 80 20 98 Z" fill="rgba(151,252,228,.09)"/><path d="M20 12 C60 30 120 40 250 46 M250 64 C120 70 60 80 20 98" fill="none" stroke="rgba(151,252,228,.35)"/>
-        <line x1="20" y1="55" x2="250" y2="55" stroke="rgba(255,255,255,.25)" stroke-dasharray="2 3"/><line x1="20" y1="40" x2="250" y2="40" stroke="#fff" stroke-dasharray="4 3"/><circle cx="175" cy="40" r="3.5" fill="#97fce4"/>
-        <text x="24" y="36" fill="#fff">56% forecaster</text><text x="60" y="59">luck zone (coin)</text><text class="m" x="181" y="34">skill shows here</text><text x="20" y="108">calls →</text></svg></div>
+<style>
+.grp{margin:26px 0 8px;display:flex;align-items:center;gap:10px}
+.grp h3{font-size:22px}
+.grp small{color:var(--mut);font-size:14px}
+.sds{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.sdc{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:0;background:var(--card);padding:0 14px}
+.sdc summary{padding:12px 0;min-height:44px}
+.sdc summary b{font-size:17px}
+.sdc summary span{display:block;color:var(--mut);font-size:14px}
+.sdc .bd{padding:0 0 14px;font-size:15px}
+.sdc .bd p{margin:0 0 6px}
+.sdc ol{margin:6px 0 0;padding-left:20px}.sdc li::marker{color:var(--c);font-weight:700}.sdc summary b{color:var(--c)}
+.grp h3{color:var(--c)}
+.sdc li{margin:3px 0;font-style:italic}
+.hk{background:var(--tl);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.pairs{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+.pairs td,.pairs th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.pairs th{color:var(--mut);font-weight:600}
+</style>
+<section id="sd"><div class="w">
+<h2>2. Stylistic devices</h2>
+<p class="lead">На экзамене дадут 5 предложений, нужно назвать приём. Нажми на приём: откроется объяснение на английском и русском и 3 примера.</p>
+<div class="hk"><b>Шаблон ответа:</b> "He took his hat and his leave" - <b>zeugma</b>: the verb "took" is used in its primary meaning (hat) and derivative meaning (leave).</div>
+<div class="tools"><button data-t="sd" data-o="1">Открыть все</button><button data-t="sd" data-o="0">Закрыть все</button></div>
+<div id="sdlist"></div>
+<div class="grp"><h3>Пары, которые путают</h3></div>
+<div class="scroll"><table class="pairs" id="pairs"></table></div>
+</div></section>
 
-    <div class="rc"><h3>Proper scoring <small>notes</small></h3><p>Score probabilities with the Brier score, against the market price. Confident and wrong costs the most. Try to beat the market below.</p><div class="viz" data-v="vio"></div>
-      <svg viewBox="0 0 260 110"><line x1="20" y1="95" x2="250" y2="95" stroke="rgba(255,255,255,.2)"/><path d="M20 15 Q135 95 250 95" fill="none" stroke="#97fce4" stroke-width="1.5"/><path d="M20 95 Q135 95 250 15" fill="none" stroke="#ed7088" stroke-width="1.5"/>
-        <circle cx="250" cy="15" r="3.5" fill="#ed7088"/><text class="r" x="150" y="22">said 95%, didn't happen</text><text class="m" x="26" y="22">penalty if it happened</text><text x="20" y="108">your probability 0 → 1</text></svg></div>
+<style>
+.st{display:grid;gap:10px;margin:8px 0 18px}
+.st div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.st b{font-family:"Libre Caslon Text",serif;font-size:18px;color:var(--c)}
+.st span{font-size:15px;color:var(--mut)}
+.st i{font-style:normal;color:var(--acc);font-weight:600}
+.tpl{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--teal));border-radius:0 14px 14px 0;margin:10px 0}
+.tpl summary{padding:12px 14px;font-weight:600;min-height:44px}
+.tpl summary small{display:block;color:var(--mut);font-weight:400;font-size:14px}
+.tpl .bd{padding:0 14px 14px;font-size:15px}
+.tpl .how{color:var(--teal);margin:0 0 8px}
+.tpl blockquote{margin:0;border-left:3px solid var(--c,var(--acc));padding:6px 12px;background:var(--bg)}
+.tpl .ex{margin-top:10px;font-size:14px;color:var(--mut)}
+</style>
+<section id="fs"><div class="w">
+<h2>3. Functional style and substyle</h2>
+<p class="lead"><b>Functional style</b> - система языковых средств для одной цели общения (a system of interrelated language means which serves a definite aim in communication). <b>Substyle</b> - разновидность внутри стиля. Определи цель текста, найди подстиль, выпиши 3-4 признака с цитатами.</p>
+<div class="st">
+<div style="--c:var(--l3)"><b>Belles-lettres</b><span><i>трогает чувства</i> · poetry, emotive prose, drama</span></div>
+<div style="--c:var(--l4)"><b>Publicistic</b><span><i>убеждает</i> · oratory, essay, journalistic articles</span></div>
+<div style="--c:var(--l7)"><b>Newspaper</b><span><i>сообщает</i> · brief news, ads and announcements, headlines, editorial</span></div>
+<div style="--c:var(--l6)"><b>Scientific prose</b><span><i>доказывает</i> · у Гальперина без подстилей</span></div>
+<div style="--c:var(--l11)"><b>Official documents</b><span><i>обязывает</i> · business, legal, diplomatic, military</span></div>
+</div>
+<div class="hk"><b>Общий шаблон:</b> The text belongs to the ___ style, substyle ___. The aim of the text is to ___. This is shown by the following features: 1) ___ ("цитата"); 2) ___; 3) ___. Therefore, the text is a ___.</div>
+<div class="tools"><button data-t="fs" data-o="1">Открыть все</button><button data-t="fs" data-o="0">Закрыть все</button></div>
+<div id="fslist"></div>
+</div></section>
 
-    <div class="rc"><h3>Calibration <small>ongoing</small></h3><p>When someone says 70%, does it happen 70% of the time? Most forecasters are overconfident.</p><div class="viz" data-v="calib"></div>
-      <svg viewBox="0 0 260 110"><rect x="40" y="8" width="90" height="90" fill="none" stroke="rgba(255,255,255,.15)"/><line x1="40" y1="98" x2="130" y2="8" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 3"/>
-        <path d="M40 80 C65 70 100 45 130 32" fill="none" stroke="#97fce4" stroke-width="1.5"/><circle cx="58" cy="75" r="2.5" fill="#97fce4"/><circle cx="85" cy="60" r="2.5" fill="#97fce4"/><circle cx="112" cy="41" r="2.5" fill="#97fce4"/><circle cx="130" cy="32" r="2.5" fill="#97fce4"/>
-        <text x="142" y="20">perfect</text><text class="m" x="142" y="38">says 90%</text><text class="m" x="142" y="50">happens 70%</text><text x="40" y="108">said →</text><text x="8" y="55">real</text></svg></div>
-
-    <div class="rc"><h3>Verifiable records <small>notes</small></h3><p>Each forecast is hashed and chained to the last. Edit the past and every link after it breaks. Try it.</p><div class="viz" data-v="chain"></div>
-      <svg viewBox="0 0 260 110"><rect x="10" y="30" width="64" height="40" rx="5" fill="none" stroke="#97fce4"/><rect x="98" y="30" width="64" height="40" rx="5" fill="none" stroke="#ed7088" stroke-dasharray="3 3"/><rect x="186" y="30" width="64" height="40" rx="5" fill="none" stroke="#ed7088" stroke-dasharray="3 3"/>
-        <line x1="74" y1="50" x2="98" y2="50" stroke="#97fce4"/><line x1="162" y1="50" x2="186" y2="50" stroke="#ed7088" stroke-dasharray="2 2"/>
-        <text x="18" y="46" fill="#fff">#1</text><text class="m" x="18" y="60">a3f9…</text><text x="106" y="46" fill="#fff">#2 edited</text><text class="r" x="106" y="60">7c1e… ✗</text><text x="194" y="46" fill="#fff">#3</text><text class="r" x="194" y="60">broken</text>
-        <text x="10" y="92">change one block → every later hash fails</text></svg></div>
-
-    <div class="rc"><h3>Price discovery <small>notes</small></h3><p>Informed trades pull the price toward the truth. That is why the market is the bar to beat. Be the market maker.</p><div class="viz" data-v="book"></div>
-      <svg viewBox="0 0 260 110"><line x1="20" y1="40" x2="250" y2="40" stroke="rgba(255,255,255,.45)" stroke-dasharray="4 3"/><polyline points="20,88 45,82 60,84 80,70 100,72 120,58 140,55 160,48 185,46 210,42 250,41" fill="none" stroke="#97fce4" stroke-width="1.5"/>
-        <circle cx="80" cy="70" r="2.5" fill="#fff"/><circle cx="120" cy="58" r="2.5" fill="#fff"/><circle cx="160" cy="48" r="2.5" fill="#fff"/>
-        <text x="22" y="34">true value</text><text class="m" x="22" y="100">market price</text><text x="130" y="78">● informed trades</text></svg></div>
-
-    <div class="rc"><h3>Backtest overfitting <small>notes</small></h3><p>Test enough strategies on old data and one looks great by chance. Only live calls count. Pick the best one, then see the future.</p><div class="viz" data-v="bt"></div>
-      <svg viewBox="0 0 260 110"><line x1="10" y1="70" x2="250" y2="70" stroke="rgba(255,255,255,.25)"/>
-        <rect x="20" y="30" width="14" height="40" fill="rgba(255,255,255,.35)"/><rect x="40" y="40" width="14" height="30" fill="rgba(255,255,255,.35)"/><rect x="60" y="14" width="14" height="56" fill="#97fce4"/><rect x="80" y="44" width="14" height="26" fill="rgba(255,255,255,.35)"/><rect x="100" y="36" width="14" height="34" fill="rgba(255,255,255,.35)"/>
-        <rect x="150" y="64" width="14" height="6" fill="rgba(255,255,255,.35)"/><rect x="170" y="70" width="14" height="8" fill="rgba(237,112,136,.7)"/><rect x="190" y="70" width="14" height="14" fill="#ed7088"/><rect x="210" y="66" width="14" height="4" fill="rgba(255,255,255,.35)"/><rect x="230" y="70" width="14" height="5" fill="rgba(237,112,136,.7)"/>
-        <text x="20" y="98">past (backtest)</text><text x="150" y="98">future (live)</text><text class="m" x="80" y="12">best pick</text><text class="r" x="208" y="92">same pick</text></svg></div>
-
-    <div class="rc"><h3>Markets vs economists <small>2026</small></h3><p>Kalshi beat Bloomberg consensus on CPI by 22% (Fed, 2026), but not on core CPI. Guess who was closer.</p><div class="viz" data-v="mae"></div>
-      <svg viewBox="0 0 260 110"><text x="10" y="22">cpi</text><rect x="70" y="12" width="113" height="8" fill="rgba(255,255,255,.3)"/><rect x="70" y="22" width="88" height="8" fill="#97fce4"/>
-        <text x="10" y="57">core cpi</text><rect x="70" y="47" width="98" height="8" fill="rgba(255,255,255,.3)"/><rect x="70" y="57" width="112" height="8" fill="#97fce4"/>
-        <text x="10" y="92">unemployment</text><rect x="70" y="82" width="153" height="8" fill="rgba(255,255,255,.3)"/><rect x="70" y="92" width="150" height="8" fill="#97fce4"/>
-        <text x="190" y="20">economists</text><text class="m" x="190" y="30">kalshi ✓</text><text class="m" x="190" y="64">economists ✓</text></svg></div>
-
-    <div class="rc"><h3>Herding <small>ongoing</small></h3><p>Forecasters copy the consensus, so ten forecasts can really be one opinion, and all of them miss together. Guess how correlated they are.</p><div class="viz" data-v="net"></div>
-      <svg viewBox="0 0 260 110"><line x1="10" y1="75" x2="250" y2="75" stroke="rgba(255,255,255,.25)"/>
-        <circle cx="160" cy="62" r="3" fill="#97fce4"/><circle cx="166" cy="55" r="3" fill="#97fce4"/><circle cx="155" cy="50" r="3" fill="#97fce4"/><circle cx="170" cy="64" r="3" fill="#97fce4"/><circle cx="162" cy="44" r="3" fill="#97fce4"/><circle cx="150" cy="60" r="3" fill="#97fce4"/><circle cx="174" cy="52" r="3" fill="#97fce4"/><circle cx="158" cy="37" r="3" fill="#97fce4"/><circle cx="168" cy="42" r="3" fill="#97fce4"/><circle cx="145" cy="53" r="3" fill="#97fce4"/>
-        <line x1="160" y1="28" x2="160" y2="75" stroke="#fff" stroke-dasharray="2 2"/><line x1="60" y1="40" x2="60" y2="75" stroke="#ed7088" stroke-width="1.5"/>
-        <text x="140" y="22" fill="#fff">consensus</text><text class="r" x="40" y="34">actual</text><text x="120" y="92">10 forecasts, one opinion</text></svg></div>
-
-    <div class="rc"><h3>AI forecasters <small>ongoing</small></h3><p>Can models forecast the economy? Lock their calls before the release, then score them like everyone else.</p><div class="viz" data-v="ai"></div>
-      <svg viewBox="0 0 260 110"><line x1="30" y1="45" x2="230" y2="45" stroke="rgba(151,252,228,.4)"/>
-        <circle cx="30" cy="45" r="9" fill="#0a0d16" stroke="#97fce4"/><circle cx="97" cy="45" r="9" fill="#0a0d16" stroke="#97fce4"/><circle cx="164" cy="45" r="9" fill="#0a0d16" stroke="#97fce4"/><circle cx="230" cy="45" r="9" fill="#97fce4"/>
-        <text x="26" y="48" fill="#fff">ai</text><text x="92" y="48" fill="#fff">#</text><text x="160" y="48" fill="#fff">↓</text><text x="226" y="48" fill="#04060c">✓</text>
-        <text x="12" y="72">model call</text><text x="80" y="72">hash lock</text><text x="150" y="72">release</text><text class="m" x="218" y="72">score</text><text x="12" y="96">same rules as humans, live only</text></svg></div>
-
-    <div class="rc"><h3>Aggregation <small>notes</small></h3><p>A plain average ignores who has been right. Weight by skill, then push away from 50%.</p><div class="viz" data-v="agg"></div>
-      <svg viewBox="0 0 260 110"><line x1="20" y1="70" x2="250" y2="70" stroke="rgba(255,255,255,.25)"/><text x="16" y="86">0%</text><text x="128" y="86">50%</text><text x="236" y="86">100%</text>
-        <circle cx="90" cy="70" r="3" fill="rgba(255,255,255,.35)"/><circle cx="120" cy="70" r="3" fill="rgba(255,255,255,.35)"/><circle cx="150" cy="70" r="3" fill="rgba(255,255,255,.35)"/><circle cx="175" cy="70" r="5" fill="rgba(255,255,255,.35)"/><circle cx="195" cy="70" r="6" fill="rgba(255,255,255,.35)"/>
-        <line x1="146" y1="20" x2="146" y2="64" stroke="#fff"/><line x1="172" y1="30" x2="172" y2="64" stroke="#97fce4"/><line x1="200" y1="40" x2="200" y2="64" stroke="#97fce4" stroke-dasharray="3 2"/><path d="M176 36 L196 36" stroke="#97fce4" marker-end="none"/>
-        <text x="108" y="16" fill="#fff">plain avg</text><text class="m" x="150" y="27">skill-weighted</text><text class="m" x="205" y="44">extremized</text><text x="20" y="104">bigger dot = better track record</text></svg></div>
-  </div>
-
-  <!-- old research list, hidden
-  <ul>
-    <li id="r-cal"><button aria-expanded="false"><span class="n">Skill or luck</span><span class="d"><span class="sep">·</span> how long a track record has to be</span><span class="y">paper</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> How many resolved calls does a forecaster need before a good record is evidence of skill and not luck?<br><b>Approach.</b> Treat every track record as a test against a no-skill baseline and measure how fast the evidence builds as calls resolve.<br><b>Why it matters.</b> Most track records people quote are far too short to mean anything. A forecaster with a 56% hit rate looks the same as a coin over 30 calls; it takes hundreds before the difference is visible.<br><b>Status.</b> Working paper, in progress. <span data-research></span></p></div></div></li>
-    <li id="r-score"><button aria-expanded="false"><span class="n">Proper scoring rules</span><span class="d"><span class="sep">·</span> scoring a probability fairly</span><span class="y">notes</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> What is the fair way to score a probability?<br><b>Approach.</b> Proper scoring rules such as the Brier score make honest probabilities the best strategy. Skill is measured as improvement over the market price at the moment of the call, so simply agreeing with consensus earns nothing.<br><b>Why it matters.</b> Hit rates reward overconfidence. Proper scores do not. Comparing against the market, not against zero, is what separates real information from repeating the consensus.<br><b>Status.</b> Notes, feeding into the paper above.</p></div></div></li>
-    <li id="r-calib"><button aria-expanded="false"><span class="n">Calibration</span><span class="d"><span class="sep">·</span> when 70% should mean 70%</span><span class="y">ongoing</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> When a forecaster says 70%, does it happen 70% of the time?<br><b>Approach.</b> Group calls by stated probability and compare with how often those events actually happened (reliability diagrams), per forecaster and per type of release.<br><b>Why it matters.</b> A forecaster can be right often and still be badly calibrated, which makes their numbers useless for pricing risk. Calibration and sharpness are separate skills and should be reported separately.<br><b>Status.</b> Ongoing.</p></div></div></li>
-hints removed
-  <div class="feat">
-    <div data-go="stealth"><div class="fn">01</div><div class="ft">can you beat the market?</div><div class="fd">most people think they can.</div><span class="go">play: you vs the market →</span></div>
-    <div data-go="r-cal"><div class="fn">02</div><div class="ft">most track records are luck</div><div class="fd">a few are not. telling them apart is hard.</div><span class="go">play: skill or luck →</span></div>
-    <div data-go="g-chain"><div class="fn">03</div><div class="ft">the past can be edited</div><div class="fd">unless it can't.</div><span class="go">play: rewrite history →</span></div>
-    <div data-go="g-book"><div class="fn">04</div><div class="ft">prices know things</div><div class="fd">ask anyone who makes markets.</div><span class="go">play: make a market →</span></div>
-    <div data-go="g-bt"><div class="fn">05</div><div class="ft">backtests lie</div><div class="fd">the future does not care how good your past looked.</div><span class="go">play: the backtest trap →</span></div>
-    <div data-go="r-net"><div class="fn">06</div><div class="ft">the crowd copies itself</div><div class="fd">ten opinions can be one opinion.</div><span class="go">play: guess the correlation →</span></div>
-    <div data-go="r-mae"><div class="fn">07</div><div class="ft">markets vs experts</div><div class="fd">one of them is usually closer.</div><span class="go">play: who was closer →</span></div>
-    <div><div class="fn">08</div><div class="ft"><span class="red">classified 2027</span></div><div class="fd">the last piece. not on this page.</div><span class="go">say hi below</span></div>
-  </div>
-
-    <li id="g-chain"><button aria-expanded="false"><span class="n">Verifiable track records</span><span class="d"><span class="sep">·</span> tamper-evident forecast logs</span><span class="y">notes</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> How do you prove a forecast was made before the outcome?<br><b>Approach.</b> Hash each forecast and chain it to the one before it, so any later edit breaks every link after it. A commit-reveal step adds privacy: publish only the hash of a call plus a secret nonce, then reveal both after the outcome.<br><b>Why it matters.</b> Without proof of timing, any track record can be quietly rewritten, and backdated calls are impossible to detect from the outside.<br><b>Status.</b> Notes.</p></div></div></li>
-    <li id="g-book"><button aria-expanded="false"><span class="n">Price discovery</span><span class="d"><span class="sep">·</span> why the market is a hard baseline</span><span class="y">notes</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> Why is the market price so hard to beat?<br><b>Approach.</b> Model a market maker quoting against a mix of informed and uninformed traders. The spread that survives is the one that already prices in what informed traders know.<br><b>Why it matters.</b> That makes the market the right baseline for judging any forecaster. Beating it, even slightly and consistently, is rare and valuable.<br><b>Status.</b> Notes.</p></div></div></li>
-    <li id="g-bt"><button aria-expanded="false"><span class="n">Backtest overfitting</span><span class="d"><span class="sep">·</span> why only live calls count</span><span class="y">notes</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> Why do strategies that look great on history fail live?<br><b>Approach.</b> Search many parameter settings on pure noise and compare past performance with future performance.<br><b>Why it matters.</b> Try enough settings and one will look brilliant by chance. A forecasting record should only include calls made before the outcome, never results reconstructed on past data.<br><b>Status.</b> Notes.</p></div></div></li>
-    <li id="r-mae"><button aria-expanded="false"><span class="n">Prediction markets vs consensus</span><span class="d"><span class="sep">·</span> where the baseline is hard to beat</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> Where do prediction markets beat professional economists, and where do they not?<br><b>Context.</b> A 2026 Federal Reserve study found Kalshi more accurate than Bloomberg consensus on headline CPI, by about 22%, but not on core CPI, and roughly tied on unemployment.<br><b>Approach.</b> Compare release by release, measuring the error of each source at the same point in time.<br><b>Why it matters.</b> Knowing exactly where the market is weak tells you where human skill can still add value.<br><b>Status.</b> Ongoing.</p></div></div></li>
-    <li id="r-net"><button aria-expanded="false"><span class="n">Herding in consensus</span><span class="d"><span class="sep">·</span> when forecasters copy each other</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> How much does each forecaster add beyond the crowd?<br><b>Approach.</b> Forecasters often lean toward the consensus, so their errors move together. Measure each forecaster's error correlation with the consensus and score only the independent part of their information.<br><b>Why it matters.</b> Ten correlated forecasters are worth far less than ten independent ones, and a crowd that copies itself looks more certain than it is.<br><b>Status.</b> Ongoing.</p></div></div></li>
-    <li id="r-ai"><button aria-expanded="false"><span class="n">AI forecasters</span><span class="d"><span class="sep">·</span> can models make calibrated macro calls?</span><span class="y">2026</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> Can language models make calibrated macroeconomic forecasts, and how do they compare with economists and markets?<br><b>Approach.</b> Run models live before each release, lock their calls in advance the same way as human forecasts, and score everyone on one scale against the market.<br><b>Why it matters.</b> Most claims about AI forecasting are tested on past data the models may already have seen. Live, pre-registered calls are the only fair test.<br><b>Status.</b> Ongoing.</p></div></div></li>
-    <li id="r-agg"><button aria-expanded="false"><span class="n">Aggregation</span><span class="d"><span class="sep">·</span> combining many forecasts into one</span><span class="y">notes</span><span class="p">+</span></button>
-      <div class="more"><div><p><b>Question.</b> What is the best way to combine many forecasters into a single number?<br><b>Approach.</b> Compare a simple average with weights based on past skill and independence, and test whether pushing the average away from 50% (extremizing) improves accuracy.<br><b>Why it matters.</b> The consensus everyone quotes is usually a plain average, which ignores who has actually been right.<br><b>Status.</b> Notes.</p></div></div></li>
-  </ul>
-  end of old research list -->
-
-  <h2><i>∞</i>Also</h2>
-  <ul>
-    <li class="open"><button aria-expanded="true"><span class="n">Art</span><span class="d"><span class="sep">·</span> award-winning artist, paintings for sale</span><span class="p">+</span></button>
-      <div class="more"><div><p>Award-winning. Originals for sale. <a href="#hi">Ask me</a>. Mix the colour below like a painter.</p><div class="viz" data-v="paint"></div></div></div></li>
-    <li class="open"><button aria-expanded="true"><span class="n">Martial arts</span><span class="d"><span class="sep">·</span> Kyokushin green belt, BJJ blue belt</span><span class="p">+</span></button>
-      <div class="more"><div><p>Kyokushin green belt. BJJ blue belt. Put the belts in order.</p><div class="viz" data-v="belts"></div></div></div></li>
-    <li class="open"><button aria-expanded="true"><span class="n">Ballet</span><span class="d"><span class="sep">·</span> former ballet dancer</span><span class="p">+</span></button>
-      <div class="more"><div><p>Years of classical training. Balance, discipline, clean lines. Name the position.</p><div class="viz" data-v="ballet"></div></div></div></li>
-    <li class="open"><button aria-expanded="true"><span class="n">Languages</span><span class="d"><span class="sep">·</span> Kazakh, Russian, English, French, Chinese, Turkish</span><span class="p">+</span></button>
-      <div class="more"><div><p>Six of them. Spin to say hi.</p><div class="viz" data-v="lang"></div></div></div></li>
-  </ul>
-
-  <h2 id="hi"><i>→</i>Say hi</h2>
-  <div class="contact">
-    <p>Research collaborations, questions, or anything else.</p>
-    <a class="cta" id="cta" href="#hi">request a call</a>
-    <div class="links" id="links"></div>
-  </div>
-
-  <footer><span>© 2026 <span class="C">Aya Tursyn</span></span></footer>
-</main>
+<style>
+.steps{counter-reset:s;display:grid;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps li::before{content:counter(s);font-family:"Libre Caslon Text",serif;font-size:22px;color:var(--acc);line-height:1;flex:none;width:18px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:10px 0 16px}
+.kinds div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kinds b{color:var(--teal)}
+.txt{background:var(--card);border-radius:12px;padding:12px 14px;font-style:italic;margin:8px 0}
+</style>
+<section id="spu"><div class="w">
+<h2>4. Supra-phrasal units (SPU)</h2>
+<p class="lead"><b>SPU</b> - несколько предложений об одной мысли. Тема сменилась - новое SPU. Абзац - это просто красная строка, он может не совпадать с SPU. Смотри на смысл, а не на абзацы.</p>
+<ol class="steps">
+<li>Пронумеруй предложения.</li>
+<li>Для каждого спроси: о чём оно?</li>
+<li>Где подтема меняется, там новое SPU.</li>
+<li>Сигналы нового SPU: However, But, Moreover, On the other hand, Therefore, Then, The next day, Finally.</li>
+<li>he, she, it, this, there, they ссылаются назад и держат предложение в том же SPU.</li>
+</ol>
+<div class="kinds">
+<div><b>Linkage (связь)</b><br>retrospective - назад (he, it, this, there)<br>prospective - вперёд (двоеточие)<br>logical - however, therefore, moreover</div>
+<div><b>Types of SPU</b><br>deductive - главное в начале<br>inductive - главное в конце<br>framed - в начале и в конце</div>
+<div><b>Types of paragraph</b><br>monosemantic - 1 SPU<br>polysemantic - 2 и больше SPU<br>fragmentary - одно слово или фраза</div>
+</div>
+<div class="hk"><b>Шаблон:</b> The text consists of ___ paragraphs and ___ SPUs. SPU 1 (sentences ___-___) is about ___. SPU 2 (sentences ___-___) is about ___. It begins with the logical connector "___". The sentences are linked by retrospective linkage ("___") and logical linkage ("___"). SPU 1 is deductive / inductive / framed because ___. The SPUs coincide / do not coincide with the paragraphs: paragraph ___ is polysemantic.</div>
+<div id="spuex"></div>
+</div></section>
+<footer class="w" style="padding:24px 18px 40px;color:var(--mut);font-size:14px">По лекциям курса Stylistics (Ж. А. Бейсембаева) и учебнику I. R. Galperin. Примеры предложений составлены для тренировки.</footer>
 
 <script>
-/* ===== EDIT HERE: empty links are hidden ===== */
-const BOOKING_URL  = "https://cal.com/aya-tursyn-nwkfyb/20-min-w-aya";
-const RESEARCH_URL = "";   // link to the paper
-const LINKS = [
-  {label:"LinkedIn", url:"https://www.linkedin.com/in/aya-tursyn-80123a271"},
-  {label:"X",        url:"https://x.com/ayathropic"},
-  {label:"Telegram", url:"https://t.me/ayatursyn"},
-  {label:"GitHub",   url:"https://github.com/ayatursyn"},
-  {label:"YouTube",  url:""},
-  {label:"Email",    url:""}  // mailto:you@domain.com
-];
-/* ============================================== */
 {
-  const ok=u=>/^(https:\/\/|mailto:)/.test(u||"");
-  const mk=(label,url)=>{const a=document.createElement('a');a.href=url;a.textContent=label;if(url.startsWith('https')){a.target='_blank';a.rel='noopener';}return a;};
-  const box=document.getElementById('links');
-  LINKS.filter(l=>ok(l.url)).forEach(l=>box.append(mk(l.label,l.url)));
-  const r=document.querySelector('[data-research]'); if(r&&ok(RESEARCH_URL)) r.append(mk('Read it ↗',RESEARCH_URL));
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  document.querySelectorAll('li > button').forEach(b=>b.addEventListener('click',()=>{
-    const li=b.parentElement,open=!li.classList.contains('open');
-    li.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open));
-  }));
-  if(location.hash==='#stealth'){const li=document.getElementById('stealth');li.classList.add('open');li.querySelector('button').setAttribute('aria-expanded','true');}
+const B=s=>E(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const LEC=[
+["1","Introduction to Stylistics",[
+["Style","**Style** is a particular **way of doing, making, or expressing** something that is typical of a person, group, place, or time.",["**Manner or method** - leadership style, learning style","**Fashion and elegance** - fashion, mode, vogue","**Artistic expression** - separates the creative **form** from its **content**","**Specialized meanings** - botany (stalk of the pistil); editing (rules of punctuation, spelling, typography)"]],
+["Etymology","The word style is derived from the Latin word **stilus**, a short stick, **sharp at one end and flat at the other**, used by the Romans for writing on **wax tablets**.",[]],
+["Stylistics","**Stylistics** is a branch of **applied linguistics** that studies and interprets the **stylistic choices** in written or spoken texts, particularly **literary works**.",["Core textbook: **I. R. Galperin**, Stylistics, **1971** (re-edited **1977, 1981**)"]],
+["Two objectives","Stylistics has **two objectives**:",["① **Functional styles (FS)** - functional texts and their **pragmatic aspect**: oral and written varieties, the literary (standard) language, constituents of texts **larger than the sentence**, the generative aspect of literary texts","② **EM and SDs** - special media which secure the **desirable effect** of the utterance: the **aesthetic function**, synonymous ways of rendering one idea, **emotional colouring**, the interrelation of language and thought, the **individual manner** of an author"]],
+["Adjacent disciplines","Stylistics is connected with **literature**, **psychology**, **logic** and **theory of information** (statistics).",[]],
+["Early works","",["**1909** Charles **Bally** - Précis de stylistique française - the **birth of stylistics**","**1948** Leo **Spitzer** - Linguistics and Literary History","**1960** Thomas **Sebeok** (ed.) - Style in Language; Roman **Jakobson** - Closing Statement: Linguistics and Poetics","**1969** Geoffrey **Leech** - A Linguistic Guide to English Poetry","**1971** I. R. **Galperin** - Stylistics"]],
+["Idiostyle and idiolect","**Idiostyle** (individual authorial style) is the unique system of linguistic and stylistic characteristics of a writer: a literary **\"fingerprint\"**. Rooted in **V. V. Vinogradov**'s studies of the **linguistic personality**.",["**Idiolect** - the way a single person **speaks out loud in daily life**","**Idiostyle** - the **intentional, artistic** way a writer crafts written work","**Individual style** (Galperin) - a unique combination of language units, EM and SDs that makes a writer **recognizable**"]],
+["Language and speech","Associated with **F. de Saussure** and **M. A. K. Halliday**.",["**Language-as-a-system** - the structural **code** of rules and levels; phonology, morphology, syntax, semantics; **static**","**Language-in-action** - the practical use of language in **real-world contexts**; pragmatics; **dynamic**","\"It's cold in here\" = a request to close the window"]],
+["Functional styles (overview)","",["**Scientific prose** - humanitarian, \"exact\" sciences, popular scientific prose","**Official documents** - diplomatic, business, legal, military","**Publicistic** - oratory, essays, articles","**Newspaper** - brief news, headlines, notices and advertisements","**Belles-lettres** - poetry, emotive prose, drama; the **richest** style"]],
+["EM and SD","Also called expressive means, stylistic means, stylistic markers, stylistic devices, **tropes**, **figures of speech**; opposed to **neutral means**.",["**Expressive means (EM)** - forms **inherent in a language** used to **intensify** the emotional or logical significance of an utterance; **routine, codified in dictionaries**","Levels of EM: **phonetic** (pitch, melody, stress, pausing), **morphological** (historical present), **word-building** (-y, -ie, -let: dearie), **lexical and phraseological**, **syntactical**","**Stylistic devices (SD)** - **conscious, intentional** literary transformations that create **figurative, contextual** meaning","**All SDs rely on EM, but not all EM function as SDs**"]]]],
+["2","Varieties of Language, Meaning, Vocabulary",[
+["Varieties of language","The functioning of the literary language in various spheres and with different aims has resulted in its **differentiation**, predetermined by two factors: the **actual situation** of communication and the **aim** of communication.",["Situation → two varieties: **spoken** and **written**","Aim → self-sufficient systems: **functional styles**","Diachronically the spoken is **primary**, the written **secondary**; spoken - **interlocutor**, **dialogue**; written - **monologue**"]],
+["Literary (standard) language","The literary language is that **elaborated form** of the national language which obeys definite morphological, phonetic, syntactical, lexical, phraseological and stylistic **norms** recognized as **standard** and therefore **acceptable in all kinds and types of discourse**.",["It allows modifications but **within the framework** of established norms","There is **no hard and fast division** between the literary and non-literary language; they are **interdependent**","It enriches its vocabulary from the **vernacular**","**Literary English is almost synonymous with Standard English**"]],
+["Meaning","Stylistics is a domain where meaning assumes **paramount importance**: meaning applies also to the **manner of expression**.",["General linguistics regards meaning as **stable**","In stylistics meaning can acquire meanings **imposed by the context** = **contextual meanings**; it also observes meanings that have **fallen out of use**","**Lexical meaning** refers the mind to a **concrete concept, phenomenon or thing** (never, go, place, again)","**Grammatical meaning** = **structural meaning**: relations between words (shall, that)"]],
+["Types of lexical meaning","Galperin distinguishes **three types**:",["**Logical** (denotative, referential) - the exact name; signifies **the whole class** of objects: dog, book","**Emotive** - expresses **feelings, emotions and subjective attitudes**: shattered, darling","**Nominal** - in **proper names**; one **specific individual**: Smith, London"]],
+["Vocabulary layers","The vocabulary is divided into **three layers**: **literary**, **neutral** and **colloquial**. Neutral words are the **core**; literary and colloquial branch out in **opposite directions**.",["**Neutral** - **universal**, unrestricted, all styles → the **most stable**","**Literary** - legitimate, **no local or dialectal** character: common literary, terms and learned words, poetic, archaic, barbarisms and foreign words, literary coinages incl. **nonce-words**","**Colloquial** - limited to a **language community** or **locality**: common colloquial, slang, jargonisms, professional, dialectal, vulgar, colloquial coinages","kid - child - infant · daddy - father - parent · go on - continue - proceed · get going - begin - commence"]],
+["Special literary vocabulary","Markedly **bookish**; requires **special intent**; **limited audience**. **Five groups**:",["**Terms** - connected with concepts of science; **precise relevance**: morpheme, photosynthesis","**Poetic words** - **elevated**, for poetry; solemn atmosphere: steed, foe, billow, realm","**Archaic words** - **obsolescent** (albeit), **obsolete** (thou, thee, art), **archaic proper** (losel)","**Barbarisms and foreignisms** - foreign origin; barbarisms **not fully assimilated**: chic, alter ego, coup d'état","**Literary coinages and nonce-words** - new words by authors; nonce-word = **\"one-off\"** creation"]],
+["Special colloquial vocabulary","Makes speech **highly informal, vivid**, restricted to social, professional or geographic groups. **Six groups**:",["**Slang** - the **most expressive and rapidly changing** layer: ghost, salty, flex","**Jargonisms** - to **isolate the group from outsiders**, a **secret code**: bug, stat, grease","**Professionalisms** - informal names in **trades**; unlike terms: tin-fish, cherry picker","**Dialectal words** - limited to a **geographic region**: wee, y'all, bairn","**Vulgar words** - **expletives** and **obscene** words; only in **characters' direct speech** in emotive prose","**Colloquial coinages** - new words or **new meanings**: \"You are the limit!\", sophisticated, c'mon"]]]],
+["3","Phonetic and Lexical EM and SDs",[
+["Phonetic EM vs SD","",["**Phonetic EM** - **natural, inherent** facts: **intonation, logical stress, pauses, speech tempo, melody**","**Phonetic SDs** - **intentional, deliberate** combinations of sounds for an **aesthetic effect**; fixed in **written form**; typical of **belles-lettres**"]],
+["Galperin's thesis","Isolated speech sounds possess **no intrinsic aesthetic value**. **Euphony** is born exclusively through the **artistic combination** of sounds and words.",[]],
+["4 principal phonetic SDs","",["**Onomatopoeia** - words **imitate real sounds**; **direct** (buzz, hiss) and **indirect** (\"silken, sad, uncertain rustling\")","**Alliteration** - repetition of **consonant sounds**, mostly **initial**: doomed to death","**Rhyme** - repetition of **terminal sounds**; **end** / **internal**; **perfect** (light/bright), **slant** (shape/keep), **eye** (love/move)","**Rhythm** - **patterned recurrence of stressed and unstressed syllables**; sets **mood**, emphasizes ideas, engages the reader"]],
+["Consonance and assonance","**Consonance** - repetition of **consonant sounds** with **different vowels**; **sound over spelling**; mostly middle or end.",["**Assonance** - repeats **vowel** sounds: the rain in Spain","**Alliteration** - a **subset of consonance** strictly at the **beginning**"]],
+["Lexical level","Lexical EM and SD are divided by the **type of semantic interaction**: **dictionary/denotative, contextual, derivative, emotive** meanings.",[]],
+["I. Dictionary + contextual meaning","The **core of figurative language**: the **clash or coexistence** of two meanings.",["**Metaphor** - **identification** of two objects by **similarity**; **implicit comparison**: The machine roared in anger. Types: **standard, implied, extended, visual, dead, mixed**","**Metonymy** - substitution based on **contiguity** (real relation): The White House issued a statement. Types: **cause/effect, container, instrument, material, place, symbol**","**Synecdoche** - subtype of metonymy; **part for the whole**: All hands on deck","**Irony** - contrast of **expectation and reality**; **opposition** of logical and contextual meaning. Types: **situational, verbal** (sarcasm), **dramatic, cosmic, Socratic, historical**"]],
+["II. Primary + derivative meaning","Based on the **polysemantic** nature of words: **two logical meanings at once**: **primary** and **derivative**.",["**Polysemy** - meanings **coexist** → **dual image**: both are expensive","**Zeugma** - **one verb** joined to **two nouns** with different meanings: He took his hat and his leave","**Pun (paronomasia)** - play on **polysemy or homonymy** for **humour**: It depends upon the liver"]]]],
+["4","Lexical EM and SDs (II)",[
+["III. Logical + emotive meaning","Logical meaning - precise literal concept; emotive - **evaluation, feelings**. When they **clash**: **interjections and exclamatory words, epithet, oxymoron**.",[]],
+["Interjections and exclamatory words","They **intensify the emotional charge**.",["**Interjections** - **no logical meaning**: Oh! Ah! Alas! Ouch!","**Exclamatory words** - words that **temporarily lose** their dictionary meaning: Heavens! Good gracious! Terrible! Great!"]],
+["Epithet","Interplay of **emotive and logical** meaning in an attributive word; a **subjective, individual evaluation**: a loud silence, heart-burning grief.",["**Semantic**: **associated** (dark forest), **unassociated** (the inhuman drawing-room), **fixed** (true love)","**Structural - composition**: **simple** (sad cloud), **compound** (heart-burning sigh), **phrase/sentence** (a never-to-be-forgotten night)","**Structural - distribution**: **reversed** (a doll of a wife), **string** (a cold, grey, endless morning), **transferred** (sleepless pillow)"]],
+["Oxymoron","Two **contradictory, logically incompatible** concepts combined → a **new emotive meaning**: sweet sorrow.",["**Attributive** (adj + noun): proud humility, living corpse, open secret","**Adverbial** (adv + adj/verb): painfully beautiful, terribly happy","**Objective** (verb + object): to kill with kindness, love-hate relationship","An oxymoron is **never just an error in logic**"]]]],
+["5","Lexical EM and SDs (III)",[
+["IV. Logical + nominal meaning","**Antonomasia** - interaction of **logical** and **nominal** meaning; both realized **simultaneously**.",["**Proper noun → common noun**: Her husband is an **Othello**; a modern **Samson**","**Common noun → proper noun** (**telling names**): Mr. Know-All, Miss Sharp"]],
+["C. Intensification of a feature","Devices that **isolate, emphasize and magnify** one quality.",["**Simile** - characterizes one object through an object of an **entirely different class**: brave as a lion (≠ ordinary comparison)","**Periphrasis** (**circumlocution**) - renaming by a **longer phrasing**; **logical** (the fair sex) and **figurative** (alterations and improvements on the truth)","**Euphemism** - variant of periphrasis; **milder** word: pass away","**Hyperbole** - deliberate **exaggeration**, **not to deceive**: a thousand times"]],
+["D. Peculiar use of set expressions","The author **deviates** from the stable structure or function of fixed units.",["**Cliché** - lost its impact by **over-repetition**","**Proverbs and sayings** - **accumulated wisdom**, laconic, rhythmic","**Epigrams** - short, witty, a **known author**","**Quotations** - exact words; **epistemological** (proof) and **stylistic** function","**Allusions** - **indirect reference**; needs **shared background knowledge**","**Decomposition of set phrases** - **literal** meanings of an idiom revived"]]]],
+["6","Syntactical EM and SDs: SPU and Paragraph",[
+["Classification","Categorized by **structural design**.",["① **Composition of spans of utterance larger than the sentence**","② **Compositional patterns of syntactical arrangement**","③ **Particular ways of combining parts of the utterance (linkage)**","④ **Particular use of colloquial constructions**","⑤ **Stylistic use of structural meaning**"]],
+["SPU","A **Supra-Phrasal Unit** (**complex syntactic whole**) is a cluster of sentences **interdependent** on one another and bound together by a **single topical idea**.",["**Semantic unity**","**Syntactical interdependence**","**Structural completeness** (topic sentence, development, conclusion)","Vehicle of **cohesion** (structure) and **coherence** (logic)"]],
+["Types of linkage","",["**Retrospective** - looks back: he, it, this, there, then, lexical repetition","**Prospective** - looks forward: colons, cataphoric pronouns, suspense","**Logical** - however, therefore, consequently, furthermore"]],
+["Structural types of SPU","",["**Deductive** - topic sentence **first**","**Inductive** - general conclusion **at the end**","**Framed** - topic sentence at the start, **restated at the end**"]],
+["Paragraph","A **graphic, psychological and stylistic** unit marked by **indentation**; a **subjective** tool.",["SPU = **objective**, logical; paragraph = **subjective**, chosen by the author","Functions: **foregrounding**, **rhythm and pace**, **visual relief**","Types: **monosemantic**, **polysemantic**, **fragmentary**","**Paragraph cleavage** - cutting text to separate **foreground** from **background**"]]]],
+["7","Compositional Patterns of Syntactical Arrangement",[
+["Definition","SDs based on the **arrangement of sentence elements**: emphasis, emotion, attention, **rhythm and balance**. \"The way we arrange words can be just as important as the words themselves.\"",[]],
+["9 devices","",["**Stylistic inversion** - change of the **conventional word order**: Down came the rain","**Detached construction** - a secondary part **separated** by punctuation: She entered, tired and exhausted","**Parallel construction** - **similar grammatical structures**: The more we learn, the more we discover","**Chiasmus** - **reversed** parallel construction, **AB-BA**","**Repetition** - **anaphora** (beginning), **epiphora** (end), **framing** (beginning and end), **anadiplosis** (end → beginning), **chain**","**Enumeration** - **homogeneous parts** one after another","**Suspense** - main idea **postponed until the end**","**Climax (gradation)** - **ascending order** of intensity","**Antithesis** - **contrasting ideas** in a parallel structure"]]]],
+["8","Linkage, Colloquial Constructions, Structural Meaning",[
+["Linkage","Connectors **altered, omitted or overused**.",["**Polysyndeton** - **repetition of conjunctions**; slow, solemn","**Asyndeton** - **omission of conjunctions**; fast: I came, I saw, I conquered","**Gap-sentence link** - an unexpected **afterthought** after a pause; irony","**Parceling** - one structure **split by full stops**: He went away. Forever."]],
+["Colloquial constructions","Structures of **live dialogue** transferred into writing.",["**Ellipsis** - **omission** of principal parts clear from context","**Break-in-the-narrative (aposiopesis)** - a **sudden stop**, marked by a dash or suspension points","**Question-in-the-narrative** - the narrator **asks and answers** his own question","**Represented speech** - **direct + indirect** speech: 3rd person, past tense + the character's emotion; **uttered** and **unuttered (inner)**"]],
+["Structural meaning","A structure used in a function **other than its primary purpose**.",["**Rhetorical question** - **transposition**: a question = an emphatic **statement**: Who knows?","**Litotes** - **negation of a negative** = **understated** positive: not bad, no easy task"]]]],
+["9","Functional Styles and Belles-Lettres",[
+["Functional style","A **system of interrelated language means** which serves a **definite aim** in communication.",["**Communicative aim**","**Systemic nature**","**Substyles**","5 styles: **belles-lettres, publicistic, newspaper, scientific prose, official documents**"]],
+["Belles-lettres","**Dual purpose**: to **inform** and to produce an **aesthetic and emotional impact** (**cognitive-aesthetic** function).",["**Genuine imagery**, **contextual meaning**, **author's individuality**, **rich vocabulary**, **expressive syntax**","Substyles: **poetry, emotive prose, drama**"]],
+["Poetry","",["**Rhythm and metre**, **rhyme**, **euphony**, **stanzas**","**Poeticisms and archaisms**, **semantic density**","**Inversion**, ellipsis, **enjambment**"]],
+["Emotive prose","",["**Author's speech** + **characters' speech** + **represented speech**","Non-literary layers in dialogue","**Graphons**: gimme, wanna"]],
+["Drama","",["**Pure dialogue**, no narrator","**Stage directions (remarks)**","**Double-aimed speech**","**Individualized speech**; ellipsis, aposiopesis"]]]],
+["10","Publicistic and Newspaper Styles",[
+["Publicistic style","Used to **influence public opinion**, express the author's views and **persuade**.",["Functions: **informative** + **persuasive**","Features: **logical argumentation**, **emotional appeal**, **evaluation**, **rhetorical devices**, **social significance**","Substyles: **oratory and speeches**, **essay**, **journalistic articles**"]],
+["Oratory and speeches","**Oral** public communication; connected with **rhetoric**.",["**Direct address**, **rhetorical questions**, **repetition**, **parallel constructions**, slogans","**Extra-linguistic** means: gestures, pauses"]],
+["Essay","**Free composition**, **personal reflection**, **subjective evaluation**.",["Personal tone: **I, we**; vs scientific article (objective)"]],
+["Journalistic articles","**Facts + interpretation and evaluation**.",["Types: news, editorial, analytical, opinion, feature, critical"]],
+["Newspaper style","Informs about current events in a **concise, clear, accessible** way.",["Functions: **informative, evaluative, persuasive, advertising, attention-getting**","Substyles: **brief news items**, **advertisements and announcements**, **the headline**, **the editorial**","Brief news: **5W1H**, **inverted pyramid**, passive, reported speech","Headline: **ellipsis**, **Present Simple** for past, **infinitive** for future","Editorial: **official opinion of the editorial board**; we, should, must"]]]],
+["11","Scientific Prose and Official Documents",[
+["Scientific prose","Presents scientific knowledge **accurately, logically, objectively, systematically**.",["Functions: **informative, cognitive, explanatory, argumentative, systematizing, evaluative**","Features: **logical sequence, objectivity, precision, terminology, abstract vocabulary, impersonal (passive), complex sentences, generalization, evidence, clarity**","No substyles in Galperin; types: academic, experimental, educational, **popular science**"]],
+["Official documents","The **most conservative, rigid and standardized** style; aim: to **reach agreement** and state **conditions binding** the parties.",["Substyles: **business, legal, diplomatic, military**","Traits: **conventionality**, **absence of emotiveness**, **encoded character** (abbreviations), **precision and unambiguity**, **historical conservatism**","Lexis: **terms**, archaic **hereby, herein, whereas**, Latin/French **de facto, status quo**, **clichés**","Syntax: **fixed layout**, long sentences, **passive**, **no contractions**, **shall** = obligation"]]]]];
+document.getElementById("leclist").innerHTML=LEC.map(l=>`<details class="lec rv" data-g="lec" style="--c:var(--l${l[0]})"><summary><b>${E(l[0])}</b><span>${E(l[1])}</span></summary><div class="bd">${l[2].map((k,i)=>`<div class="kv" style="--i:${i}"><h4>${E(k[0])}</h4>${k[1]?`<p>${B(k[1])}</p>`:""}${k[2].length?`<ul>${k[2].map(x=>`<li>${B(x)}</li>`).join("")}</ul>`:""}</div>`).join("")}</div></details>`).join("");
 
-  /* name click: cycles through what I do */
-  const names=['Aya Tursyn','ai engineer','quant researcher','quant developer','stealth mode','Aya Tursyn'];let i=0;
-  const h=document.getElementById('name');
-  h.addEventListener('click',()=>{i=(i+1)%(names.length-1);h.textContent=names[i];});
+const ML=[1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 8, 8, 8, 9];
+const MAPS=[
+["Objectives of stylistics","2 задачи стилистики",[["Functional styles","типы текстов по цели","закон и стих написаны разными стилями"],["EM and SDs","выразительные средства и приёмы","metaphor: heart of gold"]]],
+["Levels of EM","5 уровней выразительных средств",[["Phonetic","голос: интонация, паузы, ударение","Really?! (сказано зло)"],["Morphological","формы слов","So yesterday I walk in and he says… (настоящее вместо прошедшего)"],["Word-building","суффиксы","dearie, doggy, streamlet"],["Lexical","эмоциональные слова, сленг, идиомы","shattered вместо tired"],["Syntactical","строение предложения для акцента","Never have I seen…"]]],
+["Adjacent disciplines","4 смежные науки",[["Literature","тексты и авторы",""],["Psychology","впечатление на читателя",""],["Logic","структура мысли",""],["Theory of information","статистика",""]]],
+["Differentiation of language","2 фактора",[["Situation","ситуация → spoken / written","разговор с подругой / письмо"],["Aim","цель → functional styles","цель доказать → научный стиль"]]],
+["Types of lexical meaning","3 типа значения",[["Logical","словарное, весь класс","dog - любая собака"],["Emotive","чувство, отношение","shattered, darling"],["Nominal","имя собственное, один объект","London, John"]]],
+["Layers of vocabulary","3 слоя лексики",[["Literary","книжные слова","infant, commence"],["Neutral","обычные, подходят везде; самый стабильный слой","child, begin"],["Colloquial","разговорные","kid, get going"]]],
+["Special literary vocabulary","5 групп книжных слов",[["Terms","термины науки","photosynthesis, inflation"],["Poetic words","поэтические слова","steed (конь), foe (враг)"],["Archaic words","устаревшие: obsolescent, obsolete, archaic proper","albeit, thou, losel"],["Barbarisms and foreignisms","иностранные слова","chic, alter ego"],["Literary coinages","слова, придуманные автором (nonce-words)","Jabberwocky (Lewis Carroll)"]]],
+["Special colloquial vocabulary","6 групп разговорных слов",[["Slang","яркие молодёжные слова","ghost, salty, flex"],["Jargonisms","тайный язык группы","bug, grease (взятка)"],["Professionalisms","рабочие прозвища","tin-fish (подводная лодка)"],["Dialectal words","слова региона","wee, y'all, bairn"],["Vulgarisms","ругательства","damn, bloody"],["Colloquial coinages","новые разговорные слова","c'mon, You are the limit!"]]],
+["Phonetic EM","голос",[["Intonation","интонация",""],["Logical stress","логическое ударение",""],["Pauses","паузы",""],["Tempo","темп речи",""],["Melody","мелодия",""]]],
+["Phonetic SDs","4 звуковых приёма",[["Onomatopoeia","слово звучит как звук; direct / indirect","buzz, bang"],["Alliteration","одинаковые согласные в начале","Doomed to death"],["Rhyme","одинаковые концы; perfect / slant / eye","light / bright"],["Rhythm","чередование ударных и безударных","Reduce, reuse, recycle"]]],
+["Dictionary + contextual meaning","лексика, группа 1",[["Metaphor","похоже, без like / as","heart of gold"],["Metonymy","связано","The White House said…"],["Synecdoche","часть вместо целого","All hands on deck"],["Irony","сказано наоборот","So nice of you to be late"]]],
+["Types of metaphor","6 типов",[["Standard","прямо: X is Y","All the world's a stage"],["Implied","намёком","The sergeant barked"],["Extended","на весь текст","Hope is the thing with feathers"],["Visual","картинкой","машина-гепард в рекламе"],["Dead","образ стёрся","the foot of the bed"],["Mixed","нелепая смесь","We'll bridge that bridge"]]],
+["Types of metonymy","6 типов",[["Cause for effect","причина вместо результата","a beautiful hand (почерк)"],["Container for contained","ёмкость вместо содержимого","drank the cup"],["Instrument for user","инструмент вместо человека","the pen (писатели)"],["Material for object","материал вместо предмета","silver (посуда)"],["Place for institution","место вместо организации","Washington (правительство)"],["Symbol for concept","символ вместо понятия","the crown (монархия)"]]],
+["Types of irony","6 типов",[["Situational","вышло наоборот","горит пожарная станция"],["Verbal","сказано наоборот (sarcasm)","What a beautiful day! в бурю"],["Dramatic","зритель знает, герой нет","ужастик: убийца в шкафу"],["Cosmic","судьба смеётся","молния на новой яхте"],["Socratic","притворяется, что не знает","наивные вопросы в споре"],["Historical","история пошла наоборот","изобретателя убило изобретение"]]],
+["Primary + derivative meaning","лексика, группа 2",[["Polysemy","оба смысла слова вместе","both are expensive"],["Zeugma","1 глагол + 2 слова, разный смысл","took his hat and his leave"],["Pun","шутка на двух смыслах","It depends upon the liver"]]],
+["Logical + emotive meaning","лексика, группа 3",[["Interjections","только эмоция","Oh! Alas! Terrible!"],["Epithet","эмоциональное определение","wild wind"],["Oxymoron","противоречивые слова","deafening silence"]]],
+["Types of epithet","семантика + структура",[["Associated","ожидаемая черта","dark forest"],["Unassociated","неожиданная черта","the inhuman drawing-room"],["Fixed","фольклорный","true love"],["Simple / compound","одно слово / через дефис","sad cloud / heart-burning sigh"],["Phrase","целая фраза","a never-to-be-forgotten night"],["Reversed","два существительных через of","a doll of a wife"],["String","несколько подряд","a cold, grey, endless morning"],["Transferred","чувство человека на предмете","sleepless pillow"]]],
+["Types of oxymoron","3 типа",[["Attributive","прил. + сущ.","proud humility"],["Adverbial","нареч. + прил./глагол","terribly happy"],["Objective","глагол + объект","to kill with kindness"]]],
+["Logical + nominal meaning","лексика, группа 4",[["Antonomasia","имя вместо слова или наоборот","He is an Othello; Mr. Know-All"]]],
+["Intensification of a feature","усиление признака",[["Simile","сравнение с like / as","brave as a lion"],["Periphrasis","длинно вместо одного слова","the fair sex"],["Euphemism","мягко вместо грубого","passed away"],["Hyperbole","преувеличение","a thousand times"]]],
+["Set expressions","устойчивые выражения",[["Cliché","заезженная фраза","at the end of the day"],["Proverbs","народная мудрость","Better late than never"],["Epigrams","остроумно, автор известен","I can resist everything except temptation (Wilde)"],["Quotations","точные чужие слова","As Shakespeare wrote, …"],["Allusions","намёк на известное","Achilles' heel"],["Decomposition","идиома буквально","raining cats and dogs, and a kitten landed…"]]],
+["Syntactical groups","5 групп синтаксиса",[["Spans larger than the sentence","SPU и абзац","лекция 6"],["Compositional patterns","порядок слов","inversion, chiasmus, climax"],["Linkage","союзы","polysyndeton, asyndeton"],["Colloquial constructions","разговорное","ellipsis, aposiopesis"],["Structural meaning","форма не та","rhetorical question, litotes"]]],
+["Types of linkage","связь в SPU",[["Retrospective","назад","There she found letters"],["Prospective","вперёд","One question remained: who was he?"],["Logical","логика","However, therefore"]]],
+["Types of SPU","где главная мысль",[["Deductive","в начале",""],["Inductive","в конце",""],["Framed","в начале и в конце",""]]],
+["Types of paragraph","абзацы",[["Monosemantic","1 SPU",""],["Polysemantic","2+ SPU",""],["Fragmentary","одно слово","Silence."]]],
+["Compositional patterns","9 приёмов: I-D-P-C-R-E-S-C-A",[["Inversion","порядок слов","Down came the rain"],["Detached construction","кусок после запятой","She came in, tired"],["Parallelism","AB-AB","She likes reading. She likes writing."],["Chiasmus","AB-BA","eat to live / live to eat"],["Repetition","повтор слова","Every day… every day"],["Enumeration","список","apples, oranges, bananas"],["Suspense","главное в конце","…and finally, her hope"],["Climax","нарастание","whispered, shouted, screamed"],["Antithesis","противопоставление","best of times, worst of times"]]],
+["Types of repetition","5 видов",[["Anaphora","начало","Stay strong. Stay brave."],["Epiphora","конец","…for success, …for success"],["Framing","начало и конец","Nothing is worse than doing nothing"],["Anadiplosis","конец → начало","…anger. Anger…"],["Chain","цепочка","…joy. Joy… smiles. Smiles…"]]],
+["Linkage SDs","4 приёма",[["Polysyndeton","много and","and… and… and"],["Asyndeton","без союзов","I came, I saw, I conquered"],["Gap-sentence link","неожиданное добавление","She promised to call. And forgot."],["Parceling","разрезано точками","He went away. Forever."]]],
+["Colloquial constructions","4 приёма",[["Ellipsis","пропуск слов","See you tomorrow"],["Aposiopesis","фраза оборвана","If you do that, I'll—"],["Question-in-the-narrative","автор спрашивает и отвечает","Was she happy? Maybe."],["Represented speech","мысли героя в речи автора","What was he supposed to do now?"]]],
+["Structural meaning","2 приёма",[["Rhetorical question","вопрос = утверждение","Who knows?"],["Litotes","не плохо = хорошо","Not bad"]]],
+["Functional styles","5 стилей",[["Belles-lettres","трогает","роман, стих, пьеса"],["Publicistic","убеждает","речь, эссе"],["Newspaper","сообщает","новость, реклама"],["Scientific prose","доказывает","научная статья"],["Official documents","обязывает","договор, закон"]]]];
+document.getElementById("maps").innerHTML=MAPS.map((m,j)=>`<div class="mp rv" style="--c:var(--l${ML[j]})"><span class="lt">Lecture ${ML[j]}</span><h3>${E(m[0])}<span>${m[2].length}</span></h3><p class="k">${E(m[1])}</p>${m[2].map(i=>`<details class="it" data-g="map"><summary>${E(i[0])}</summary><div>${E(i[1])}${i[2]?`<em>${E(i[2])}</em>`:""}</div></details>`).join("")}</div>`).join("");
 
-}
-</script>
-<script>
-{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NS='http://www.w3.org/2000/svg';
-const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e;};
-const H=(t,c,p,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e;};
-const on=x=>{const li=x.closest('li');return !li||li.classList.contains('open');};
-const loop=(host,fn)=>{if(RM){fn(0);return;}const f=t=>{if(on(host)&&!document.hidden)fn(t);requestAnimationFrame(f);};requestAnimationFrame(f);};
-const every=(host,ms,fn)=>{if(RM)return;setInterval(()=>{if(on(host)&&!document.hidden)fn();},ms);};
-const B=(p,l,f)=>{const b=H('button','vb',p,l);b.type='button';b.addEventListener('click',e=>{e.stopPropagation();f(b);});return b;};
-const cap=(p,t)=>H('div','vcap',p,t);
-const resize=(el,f)=>{let w=0;new ResizeObserver(()=>{if(el.clientWidth&&el.clientWidth!==w){w=el.clientWidth;f(w);}}).observe(el);};
-const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
-const sgn=v=>(v>=0?'+':'−')+Math.abs(v);
-const bar=(p,label,cls)=>{const r=H('div','hb',p);H('span','',r,label);const t=H('div','tr',r);const f=H('div','fl'+(cls?' '+cls:''),t);const v=H('span','v',r,'');return {f,v};};
+const SD=[
+["Phonetic SDs","звуки",[
+["Onomatopoeia","слова звучат как настоящие звуки","Words whose sounds imitate real sounds.",["The bees buzz in the garden.","The door closed with a bang.","The snake hissed at me."]],
+["Alliteration","повтор согласного в начале соседних слов","Repetition of the same consonant at the beginning of nearby words.",["Doomed to death.","Peter Piper picked a peck of pickled peppers.","She sells seashells."]],
+["Rhyme","одинаковые окончания слов","Repetition of the same final sounds in words.",["light / bright (perfect)","hand / lend (slant)","love / move (eye rhyme)"]],
+["Rhythm","чередование ударных и безударных слогов","A regular pattern of stressed and unstressed syllables.",["Reduce, reuse, recycle.","Twinkle, twinkle, little star.","I came, I saw, I conquered."]],
+["Consonance","повтор согласных в любом месте слова","Repetition of consonant sounds anywhere in nearby words.",["All's well that ends well.","The stroke of midnight.","Pitter patter."]],
+["Assonance","повтор гласных","Repetition of vowel sounds in nearby words.",["The rain in Spain.","Go slow over the road.","The green trees."]]]],
+["Lexical SDs","слова",[
+["Metaphor","скрытое сравнение по сходству, без «как»","A hidden comparison based on similarity, without like or as.",["He has a heart of gold.","Time is a thief.","The classroom was a zoo."]],
+["Metonymy","замена слова по реальной связи","Replacing a word with another based on a real connection.",["The White House issued a statement. (= the government)","She drank the whole cup. (= the tea)","The pen is mightier than the sword. (= writers / the army)"]],
+["Synecdoche","часть вместо целого","A part is used for the whole (a type of metonymy).",["All hands on deck! (= sailors)","Nice wheels! (= a car)","I saw many new faces. (= people)"]],
+["Irony","говорят противоположное тому, что имеют в виду","Saying the opposite of what is meant.",["So nice of you to be two hours late.","What a beautiful day! (during a storm)","Oh, fantastic! (when everything breaks)"]],
+["Polysemy","оба значения слова работают сразу","Two meanings of one word work at the same time.",["Roads and schools… both are expensive.","He is a bright student, and his shirt is bright too.","Life is hard, and so is this bread."]],
+["Zeugma","один глагол с двумя словами в разных значениях","One verb is used with two words in different meanings.",["He took his hat and his leave.","She broke his car and his heart.","He lost his coat and his temper."]],
+["Pun","шутка на двух значениях слова","A joke based on two meanings of a word.",["Is life worth living? It depends upon the liver.","I used to be a banker, but I lost interest.","A bicycle can't stand alone because it is two-tired."]],
+["Epithet","эмоциональное определение","A subjective, emotional attribute.",["wild wind","bitter disappointment","sleepless pillow (transferred)"]],
+["Oxymoron","два противоречивых слова вместе","Two contradictory words combined.",["deafening silence","sweet sorrow","living corpse"]],
+["Antonomasia","имя вместо обычного слова или наоборот","A proper name used as a common noun, or a common noun used as a name.",["Her husband is an Othello. (= jealous)","He is a modern Samson. (= strong)","Mr. Know-All (a telling name)"]],
+["Simile","сравнение с like / as, разные классы","A comparison of things from different classes with like or as.",["as brave as a lion","She sings like a bird.","as busy as a bee"]],
+["Periphrasis","описание вместо одного слова","Naming something with a longer descriptive phrase.",["the fair sex (= women)","the king of beasts (= the lion)","the city that never sleeps (= New York)"]],
+["Euphemism","мягкое слово вместо грубого","A mild word instead of a harsh one.",["passed away (= died)","let go (= fired)","senior citizens (= old people)"]],
+["Hyperbole","сильное преувеличение","Deliberate exaggeration.",["I've told you a thousand times.","This bag weighs a ton.","I'd die for a cup of coffee."]],
+["Cliché","заезженная фраза","An overused phrase that has lost its effect.",["at the end of the day","as clear as day","time will tell"]],
+["Proverb","народная мудрость, автор неизвестен","A short folk saying, author unknown.",["A bird in the hand is worth two in the bush.","Better late than never.","Actions speak louder than words."]],
+["Epigram","остроумная фраза известного автора","A short witty saying by a known author.",["I can resist everything except temptation. (Wilde)","Experience is the name everyone gives to their mistakes. (Wilde)","To err is human; to forgive, divine. (Pope)"]],
+["Quotation","точные чужие слова в кавычках","The exact words of another person in quotation marks.",["As Shakespeare wrote, \"To be, or not to be.\"","As Kennedy said, \"Ask not what your country can do for you.\"","As Socrates said, \"I know that I know nothing.\""]],
+["Allusion","намёк на известный факт или текст","An indirect reference to a well-known person, event or text.",["This place is like the Garden of Eden.","It was his Achilles' heel.","Don't be a Scrooge."]],
+["Decomposition of set phrases","идиому понимают буквально","An idiom is understood literally.",["It was raining cats and dogs, and a kitten landed on my window-sill.","He has a skeleton in his closet, and it's getting crowded in there.","I'll cross that bridge when I come to it, and pay the toll."]]]],
+["Syntactical SDs","предложения",[
+["Stylistic inversion","необычный порядок слов","The normal word order is changed for emphasis.",["Never had she seen such beauty.","Beautiful was the morning.","Down came the rain."]],
+["Detached construction","часть выделена запятой","A part of the sentence is separated for emphasis.",["She entered the room, tired and exhausted.","He stood by the window, his hands in his pockets.","The girl looked at him, her eyes full of tears."]],
+["Parallel construction","одинаковая схема AB-AB","Sentences with the same grammatical structure.",["She likes reading. She likes writing. She likes travelling.","The more we learn, the more we discover.","Easy come, easy go."]],
+["Chiasmus","зеркально AB-BA","Reversed parallel structure.",["We do not live to eat; we eat to live.","Ask not what your country can do for you - ask what you can do for your country.","He laughed at the world, and the world laughed at him."]],
+["Anaphora","повтор в начале","Repetition at the beginning of sentences.",["Every day we learn. Every day we grow.","We need peace. We need justice. We need freedom.","Stay strong. Stay brave. Stay true."]],
+["Epiphora","повтор в конце","Repetition at the end of sentences.",["She wanted success, worked for success, lived for success.","We fought for freedom, lived for freedom, died for freedom.","I was born here, I grew up here, I will die here."]],
+["Framing","слово в начале и в конце (рамка)","The same word at the beginning and the end.",["Nothing is worse than doing nothing.","Home is where you feel at home.","Business is business."]],
+["Anadiplosis","конец одного = начало следующего","The last word of one sentence begins the next.",["Fear leads to anger. Anger leads to hatred.","She found a letter. The letter was from her father.","I need time. Time is what I don't have."]],
+["Chain repetition","цепочка","A chain of anadiplosis.",["He spoke of hope. Hope inspired courage. Courage gave them strength.","Music brings joy. Joy brings smiles. Smiles bring friends.","Study brings knowledge. Knowledge brings power. Power brings responsibility."]],
+["Enumeration","список без нарастания","A list of similar words without rising intensity.",["She bought apples, oranges, bananas and grapes.","The room was full of books, papers and photographs.","He was tired, confused and hungry."]],
+["Suspense","главное в конце","The main idea is kept until the end.",["She lost her job, her home, her friends and finally, her hope.","He opened the door and saw… a stranger.","There was only one person who could help her: her grandmother."]],
+["Climax","по нарастанию","Words arranged in increasing intensity.",["She whispered, spoke, shouted and screamed.","He was tired, exhausted, completely devastated.","A cloud, a storm, a hurricane."]],
+["Antithesis","противопоставление","Contrasting ideas in a parallel structure.",["It was the best of times, it was the worst of times.","Many are called, but few are chosen.","Speech is silver, silence is gold."]],
+["Polysyndeton","много союзов, медленно","Repeated conjunctions; slow rhythm.",["She cried and laughed and sang and danced.","We ate and drank and talked all night.","He was tired and hungry and cold and alone."]],
+["Asyndeton","без союзов, быстро","Conjunctions are omitted; fast rhythm.",["I came, I saw, I conquered.","He ran, jumped, fell.","Reduce, reuse, recycle."]],
+["Gap-sentence link","неожиданное добавление после точки","An unexpected addition after a pause, often ironic.",["She promised to call. And forgot.","He was sure he would win. He lost.","He said he would help. Of course, he didn't."]],
+["Parceling","предложение разрезано точками","One sentence is split into parts by full stops.",["He went away. Forever. Without looking back.","She was waiting. Alone. In the rain.","I love you. Always."]],
+["Ellipsis","пропуск слов","Omission of words clear from context.",["See you tomorrow.","Coffee?","Nothing so difficult as a beginning."]],
+["Aposiopesis","фраза оборвана от эмоций","A sudden stop because of emotion.",["If you take one more step, I'll—","You just come home or I'll…","Wait… if you're here, then who is—"]],
+["Question-in-the-narrative","автор спрашивает и сам отвечает","The author asks a question and answers it himself.",["Scrooge knew he was dead? Of course he did.","Was she happy? Maybe.","Why did he leave? Nobody knew."]],
+["Represented speech","мысли героя в речи автора","A character's thoughts inside the author's narration.",["He looked at the door. What was he supposed to do now?","She smiled. Of course he would come back!","Tom stopped. Was that a voice?"]],
+["Rhetorical question","вопрос-утверждение, ответ не нужен","A question that expresses a statement.",["Who knows? (= nobody knows)","Who does not love his motherland? (= everyone does)","Isn't it wonderful? (= it is wonderful)"]],
+["Litotes","«не плохо» = хорошо","A positive idea expressed by negating its opposite.",["Not bad. (= good)","It was no easy task. (= very difficult)","He is no coward. (= brave)"]]]]];
+const GC=["--l3","--l4","--l6"];
+document.getElementById("sdlist").innerHTML=SD.map((g,gi)=>`<div style="--c:var(${GC[gi]})"><div class="grp"><h3>${E(g[0])}</h3><small>${E(g[1])} · ${g[2].length}</small></div><div class="sds">${g[2].map(d=>`<details class="sdc rv" data-g="sd"><summary><b>${E(d[0])}</b><span>${E(d[1])}</span></summary><div class="bd"><p>${E(d[2])}</p><ol>${d[3].map(x=>`<li>${E(x)}</li>`).join("")}</ol></div></details>`).join("")}</div></div>`).join("");
+const P=[["metaphor / simile","без like / as · с like / as"],["metaphor / metonymy","похоже · связано"],["metonymy / synecdoche","сосед · кусочек"],["zeugma / pun","1 глагол + 2 слова · любая шутка"],["epithet / oxymoron","эмоция · противоречие"],["parallelism / chiasmus","AB-AB · AB-BA"],["enumeration / climax","список · нарастание"],["anaphora / epiphora","начало · конец"],["polysyndeton / asyndeton","много союзов · нет союзов"],["rhetorical question / question-in-the-narrative","ответа нет · автор сам отвечает"]];
+document.getElementById("pairs").innerHTML="<tr><th>Пара</th><th>Как отличить</th></tr>"+P.map(p=>`<tr><td><b>${E(p[0])}</b></td><td>${E(p[1])}</td></tr>`).join("");
 
-const V={
-/* stealth startup: five events, you vs a calibrated market */
-vio(host){
-  const s=S('svg',{class:'vs',height:52},host);const steps=['log','benchmark','resolve','score'];let X=null,pl;
-  resize(s,w=>{s.innerHTML='';X=steps.map((_,i)=>6+i*(w-12)/3);S('line',{x1:X[0],x2:X[3],y1:16,y2:16,class:'ln'},s);
-    X.forEach((x,i)=>{S('circle',{cx:x,cy:16,r:4,class:'nd'},s);const t=S('text',{x,y:42,'text-anchor':i?i==3?'end':'middle':'start'},s);t.textContent=steps[i];});
-    pl=S('circle',{cx:X[0],cy:16,r:2.5,fill:'#97fce4'},s);});
-  const E=[['the Fed hold rates',.57],['CPI come in at 3.0% or more',.42],['payrolls beat 100K',.64],['core CPI rise 0.3% or more',.35],['unemployment hit 4.5%',.22]];
-  let r=0,su=0,sm=0,stage=0;
-  const g=H('div','grp',host);const q=H('div','',g);q.style.color='rgba(255,255,255,.92)';const mk=H('div','',g);
-  const row=H('label','vrow',g);H('span','',row,'your p');const inp=H('input','',row);Object.assign(inp,{type:'range',min:1,max:99,value:50});inp.setAttribute('aria-label','your probability');const pv=H('span','vv',row,'0.50');
-  const a=bar(g,'you'),m=bar(g,'market','g');const res=cap(g,'');const bt=H('div','vbtns',g);
-  const lock=B(bt,'lock in →',play),again=B(bt,'play again',reset);
-  function ask(){q.textContent=`round ${r+1} of 5 · will ${E[r][0]}?`;mk.textContent=`market price: ${E[r][1].toFixed(2)}. drag your probability, then lock in.`;}
-  function play(){if(r>=5)return;const p=inp.value/100,pm=E[r][1],o=Math.random()<pm?1:0;su+=(p-o)**2;sm+=(pm-o)**2;stage=(stage+1);
-    if(X)pl.setAttribute('cx',X[3]);r++;const n=r,bu=su/n,bm=sm/n,mx=Math.max(bu,bm,.01);a.f.style.width=bu/mx*100+'%';m.f.style.width=bm/mx*100+'%';a.v.textContent=bu.toFixed(3);m.v.textContent=bm.toFixed(3);
-    res.innerHTML='';res.append(o?'it happened. ':'it did not happen. ');res.append('average brier, lower wins. ');
-    if(r<5){ask();return;}const k=1-su/sm;H('b','',res,`skill ${(k>=0?'+':'−')+Math.abs(k*100).toFixed(0)}%`);
-    const v=H('div','',res,k>0?'you beat the market this time. play again: was it skill or luck?':'the market won. outcomes here follow the market price exactly, so in the long run nobody beats it. that is what calibrated means.');v.style.color='rgba(255,255,255,.92)';
-    q.textContent='game over';mk.textContent='';lock.style.display='none';again.style.display='';}
-  function reset(){r=0;su=0;sm=0;a.f.style.width='0';m.f.style.width='0';a.v.textContent='';m.v.textContent='';res.textContent='skill = 1 − BS(you) ÷ BS(market). positive means you beat the market.';lock.style.display='';again.style.display='none';ask();}
-  inp.addEventListener('input',()=>pv.textContent=(inp.value/100).toFixed(2));
-  loop(host,t=>{if(!X)return;const u=(t/3200)%1;pl.setAttribute('cx',X[0]+(X[3]-X[0])*u);});reset();
-},
-/* paper: skill or luck? a forecaster's record against pure chance */
-cal(host){
-  const s=S('svg',{class:'vs',height:150},host);const c=cap(host,'');const bt=H('div','vbtns',host);let W=0,n,h,skilled,ok=0,tot=0,shown=false;
-  const N=[10,30,100,300];
-  function round(){n=N[Math.floor(Math.random()*4)];skilled=Math.random()<.5;const p=skilled?.56:.5;h=0;for(let i=0;i<n;i++)if(Math.random()<p)h++;shown=false;draw();
-    c.innerHTML='';c.append(`a forecaster called ${n} coin-flip-hard events and got `);H('b','',c,`${h} right (${Math.round(h/n*100)}%)`);c.append('. skill or luck?');sk.style.display=lk.style.display='';nx.style.display='none';}
-  function pmf(n){const P=[Math.pow(.5,n)];for(let k=0;k<n;k++)P.push(P[k]*(n-k)/(k+1));return P;}
-  function draw(){if(!W||n==null)return;s.innerHTML='';const P=pmf(n),mx=Math.max(...P),bw=(W-8)/(n+1);
-    P.forEach((v,k)=>S('rect',{x:4+k*bw,width:Math.max(1,bw-(n>60?0:1)),y:120-v/mx*100,height:v/mx*100,fill:k>=h?'rgba(255,255,255,.28)':'rgba(255,255,255,.08)'},s));
-    const x=4+(h+.5)*bw;S('line',{x1:x,x2:x,y1:8,y2:124,stroke:'#97fce4','stroke-width':1.2},s);const t=S('text',{x:Math.min(x+4,W-60),y:16},s);t.textContent='observed';
-    const t2=S('text',{x:4,y:140},s);t2.textContent=`what pure luck (50%) produces over ${n} calls`;}
-  function guess(g){if(shown)return;shown=true;tot++;const P=pmf(n);let pv=0;for(let k=h;k<=n;k++)pv+=P[k];const right=(g==='skill')===skilled;if(right)ok++;
-    c.innerHTML='';c.append(right?'correct. ':'wrong. ');c.append(`truth: ${skilled?'skilled (56% hit rate)':'pure luck (50%)'}. chance of doing this well by luck: `);H('b','',c,`p = ${pv<.001?'<0.001':pv.toFixed(3)}`);
-    const v=H('div','',c,n<=30?`with only ${n} calls, luck and skill look the same. you need hundreds.`:pv<.05?'that is rare for luck, so the record is evidence of skill.':'luck produces this often, so the record proves nothing yet.');v.style.color='rgba(255,255,255,.92)';
-    H('div','',c,`score ${ok} / ${tot}`);sk.style.display=lk.style.display='none';nx.style.display='';}
-  const sk=B(bt,'skill',()=>guess('skill')),lk=B(bt,'luck',()=>guess('luck')),nx=B(bt,'next forecaster →',round);
-  resize(s,w=>{W=w;draw();});round();
-},
-/* SIG: make a market. pick a spread and survive the informed traders */
-book(host){
-  const s=S('svg',{class:'vs',height:130},host);const c=cap(host,'');const bt=H('div','vbtns',host);let W=0,run=null,rec={};
-  const SP={tight:.02,medium:.10,wide:.40};
-  function go(name){if(run)return;const sp=SP[name];let V=100,mid=100,pnl=0;const T=[],steps=80;let i=0;
-    const tick=()=>{V+=gauss()*.08;const bid=mid-sp/2,ask=mid+sp/2;let tr=0;
-      if(Math.random()<.3){if(V>ask){pnl+=ask-V;tr=-1;}else if(V<bid){pnl+=V-bid;tr=-1;}}
-      else if(Math.random()<Math.exp(-sp/.12)){if(Math.random()<.5)pnl+=ask-V;else pnl+=V-bid;tr=1;}
-      T.push({V,bid,ask,pnl,tr});mid=V;i++;draw(T,steps);
-      if(i<steps)run=setTimeout(tick,RM?0:45);else{run=null;(rec[name]=rec[name]||[]).push(pnl);fin(name,pnl);}};
-    c.textContent=`quoting ${name} (${sp.toFixed(2)} wide)…`;tick();}
-  function draw(T,steps){if(!W)return;s.innerHTML='';const vs=T.flatMap(t=>[t.bid,t.ask,t.V]),lo=Math.min(...vs),hi=Math.max(...vs);const x=i=>i/(steps-1)*W,y=v=>6+(hi-v)/(hi-lo||1)*70;
-    S('path',{d:'M'+T.map((t,i)=>x(i)+','+y(t.ask)).join('L')+'L'+[...T].reverse().map((t,j)=>x(T.length-1-j)+','+y(t.bid)).join('L')+'Z',fill:'#97fce4','fill-opacity':.1},s);
-    S('polyline',{points:T.map((t,i)=>x(i)+','+y(t.V)).join(' '),fill:'none',stroke:'#97fce4','stroke-width':1},s);
-    T.forEach((t,i)=>{if(t.tr)S('circle',{cx:x(i),cy:y(t.V),r:2.2,fill:t.tr>0?'#97fce4':'none',stroke:t.tr>0?'none':'rgba(255,255,255,.45)'},s);});
-    const ps=T.map(t=>t.pnl),pl=Math.min(0,...ps),ph=Math.max(0,...ps),py=v=>86+(ph-v)/(ph-pl||1)*34;
-    S('line',{x1:0,x2:W,y1:py(0),y2:py(0),class:'ln','stroke-dasharray':'2 3'},s);S('polyline',{points:ps.map((v,i)=>x(i)+','+py(v)).join(' '),fill:'none',stroke:'rgba(255,255,255,.6)'},s);
-    const t1=S('text',{x:2,y:14},s);t1.textContent='true value · your quotes';const t2=S('text',{x:2,y:126},s);t2.textContent='your p&l';}
-  function fin(name,p){c.innerHTML='';c.append(`${name} spread: p&l `);H('b','',c,(p>=0?'+':'−')+Math.abs(p).toFixed(2));
-    const avg=Object.entries(rec).map(([k,v])=>`${k} ${(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2)}`).join(' · ');H('div','',c,'average so far: '+avg);
-    const v=H('div','',c,name==='tight'?'too tight: informed traders only hit you when they know you are wrong. filled dot = earned the spread, hollow = picked off.':name==='wide'?'too wide: you are safe, but almost nobody trades with you.':'medium: enough trades to earn the spread, wide enough to survive informed flow. that balance is market making.');v.style.color='rgba(255,255,255,.92)';}
-  Object.keys(SP).forEach(k=>B(bt,k,()=>go(k)));c.textContent='you are the market maker. pick a spread. 30% of traders know the true value.';
-  let auto=0;resize(s,w=>{W=w;if(!auto){auto=1;setTimeout(()=>go('medium'),400);}});
-},
-/* Point72: the overfitting trap. choose the best backtest, then see the future */
-bt(host){
-  const ps=S('svg',{class:'vs',height:70},host);const bs=S('svg',{class:'vs',height:110},host);const c=cap(host,'');const bt=H('div','vbtns',host);
-  const WIN=[5,10,15,20,30,40,60,80];let P=[],ins=[],oos=[],pick=null,Wd=0;const SPLIT=260,LEN=400;
-  function sharpe(w,a,b){const r=[];for(let i=Math.max(a,w+1);i<b;i++){let ma=0;for(let j=i-w;j<i;j++)ma+=P[j];ma/=w;const pos=P[i-1]>ma?1:0;r.push(pos*(P[i]/P[i-1]-1));}
-    const m=r.reduce((x,y)=>x+y,0)/r.length,sd=Math.sqrt(r.reduce((x,y)=>x+(y-m)**2,0)/r.length)||1;return m/sd*Math.sqrt(252);}
-  function gen(){P=[100];for(let i=1;i<LEN;i++)P.push(P[i-1]*Math.exp(gauss()*.012));ins=WIN.map(w=>sharpe(w,0,SPLIT));oos=WIN.map(w=>sharpe(w,SPLIT,LEN));pick=null;draw();
-    c.textContent='strategy: buy when price is above its moving average. tap the window with the best past sharpe.';}
-  function draw(){const W=bs.clientWidth;if(!W)return;Wd=W;ps.innerHTML='';const lo=Math.min(...P),hi=Math.max(...P),x=i=>i/(LEN-1)*W,y=v=>4+(hi-v)/(hi-lo)*58;
-    S('rect',{x:x(SPLIT),y:0,width:W-x(SPLIT),height:66,fill:'#97fce4','fill-opacity':pick==null?.0:.05},ps);
-    S('polyline',{points:P.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'rgba(255,255,255,.6)','stroke-width':1},ps);
-    S('line',{x1:x(SPLIT),x2:x(SPLIT),y1:0,y2:66,class:'ln','stroke-dasharray':'2 3'},ps);
-    const ta=S('text',{x:2,y:12},ps);ta.textContent='past (backtest)';const tb=S('text',{x:x(SPLIT)+4,y:12},ps);tb.textContent=pick==null?'future: hidden':'future';
-    bs.innerHTML='';const all=[...ins,...(pick==null?[]:oos),0],mx=Math.max(...all.map(Math.abs),.5),bw=W/WIN.length,y0=55,sc=45/mx;
-    S('line',{x1:0,x2:W,y1:y0,y2:y0,class:'ln'},bs);
-    WIN.forEach((w,i)=>{const cx=i*bw+bw/2,hv=ins[i]*sc;const r=S('rect',{x:cx-bw*.32,width:bw*.3,y:hv>=0?y0-hv:y0,height:Math.abs(hv),fill:i===pick?'#97fce4':'rgba(255,255,255,.45)',style:'cursor:pointer'},bs);
-      r.addEventListener('click',()=>choose(i));const hit=S('rect',{x:i*bw,width:bw,y:0,height:100,fill:'transparent',style:'cursor:pointer'},bs);hit.addEventListener('click',()=>choose(i));
-      if(pick!=null){const ho=oos[i]*sc;S('rect',{x:cx+bw*.02,width:bw*.3,y:ho>=0?y0-ho:y0,height:Math.abs(ho),fill:'none',stroke:i===pick?'#97fce4':'rgba(255,255,255,.28)'},bs);}
-      const t=S('text',{x:cx,y:106,'text-anchor':'middle'},bs);t.textContent=w+'d';});}
-  function choose(i){if(pick!=null)return;pick=i;draw();const best=ins.indexOf(Math.max(...ins));c.innerHTML='';c.append(`you picked ${WIN[i]}d: past sharpe `);H('b','',c,ins[i].toFixed(2));c.append(' → future sharpe ');H('b','',c,oos[i].toFixed(2));
-    const v=H('div','',c,'this price is pure random noise, so no window has a real edge. the best backtest was just the luckiest one. filled = past, outline = future. that gap is overfitting.');v.style.color='rgba(255,255,255,.92)';}
-  B(bt,'new market',gen);new ResizeObserver(draw).observe(bs);gen();
-},
-/* NYAS: guess the correlation */
-net(host){
-  const s=S('svg',{class:'vs',height:170},host);const c=cap(host,'');let D=[],r=0,W=0,shown=false,tot=0,pts=0;
-  const row=H('label','vrow',host);H('span','',row,'your guess r');const inp=H('input','',row);Object.assign(inp,{type:'range',min:0,max:100,value:50});inp.setAttribute('aria-label','your guess for the correlation');const gv=H('span','vv',row,'0.50');
-  const bt=H('div','vbtns',host);const chk=B(bt,'check',check),nx=B(bt,'next dataset →',gen);
-  function gen(){const tr=Math.random()*.95;D=[...Array(40)].map(()=>{const x=gauss();return [x,tr*x+Math.sqrt(1-tr*tr)*gauss()];});
-    const n=D.length,mx=D.reduce((a,d)=>a+d[0],0)/n,my=D.reduce((a,d)=>a+d[1],0)/n;let sxy=0,sxx=0,syy=0;D.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)**2;syy+=(y-my)**2;});
-    r=sxy/Math.sqrt(sxx*syy);D.fit={b:sxy/sxx,a:my-sxy/sxx*mx};shown=false;chk.style.display='';nx.style.display='none';draw();c.textContent='how tightly do the points hug a line? 0 = cloud, 1 = perfect line.';}
-  function draw(){if(!W)return;s.innerHTML='';const xs=D.map(d=>d[0]),ys=D.map(d=>d[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    const X=x=>20+(x-x0)/(x1-x0)*(W-30),Y=y=>150-(y-y0)/(y1-y0)*138;
-    S('line',{x1:20,x2:W-10,y1:154.5,y2:154.5,class:'ln'},s);S('line',{x1:16.5,x2:16.5,y1:8,y2:154,class:'ln'},s);
-    if(shown)S('line',{x1:X(x0),y1:Y(D.fit.a+D.fit.b*x0),x2:X(x1),y2:Y(D.fit.a+D.fit.b*x1),stroke:'#97fce4','stroke-width':1.2},s);
-    D.forEach(([x,y])=>S('circle',{cx:X(x),cy:Y(y),r:2.8,class:'nd'},s));}
-  function check(){if(shown)return;shown=true;tot++;const g=inp.value/100,e=Math.abs(g-r),sc=Math.max(0,Math.round(100-e*200));pts+=sc;draw();
-    c.innerHTML='';c.append('true r = ');H('b','',c,r.toFixed(2));c.append(` · you said ${g.toFixed(2)} · +${sc} points · total ${pts} in ${tot} rounds`);
-    const v=H('div','',c,r<.3?'weak: below 0.3 the eye sees patterns that barely exist.':r<.7?'moderate: a real trend, but lots of scatter around it.':'strong: x tells you a lot about y.');v.style.color='rgba(255,255,255,.92)';chk.style.display='none';nx.style.display='';}
-  inp.addEventListener('input',()=>gv.textContent=(inp.value/100).toFixed(2));resize(s,w=>{W=w;draw();});gen();
-},
-/* Veridian: a model learns live. try to break it */
-nn(host){
-  const s=S('svg',{class:'vs',height:180},host);s.style.cursor='crosshair';const c=cap(host,'');const bt=H('div','vbtns',host);
-  let D=[],w=[0,0,0],W=0,cls=1,ep=0,cells=[],broke=false;const GX=24,GY=12;
-  const bu=B(bt,'add up day ●',()=>{cls=1;mark();}),bd=B(bt,'add down day ○',()=>{cls=0;mark();});B(bt,'reset',reset);const mark=()=>{bu.classList.toggle('on',cls===1);bd.classList.toggle('on',cls===0);};
-  function reset(){D=[...Array(30)].map(()=>{const x=Math.random(),y=Math.random();return [x,y,(x*1.2-y*.6+gauss()*.12)>.3?1:0];});w=[0,0,0];ep=0;broke=false;mark();}
-  const sig=z=>1/(1+Math.exp(-z));const pr=(x,y)=>sig(w[0]+w[1]*(x-.5)*6+w[2]*(y-.5)*6);
-  function build(){s.innerHTML='';cells=[];for(let j=0;j<GY;j++)for(let i=0;i<GX;i++)cells.push(S('rect',{x:i*W/GX,y:j*170/GY,width:W/GX+.5,height:170/GY+.5,fill:'#97fce4','fill-opacity':0},s));s.g=S('g',{},s);
-    const a=S('text',{x:4,y:178},s);a.textContent='momentum →';const b=S('text',{x:W-4,y:12,'text-anchor':'end'},s);b.textContent='↑ volatility';}
-  function step(){for(let k=0;k<20;k++){const g=[0,0,0];D.forEach(([x,y,l])=>{const e=pr(x,y)-l;g[0]+=e;g[1]+=e*(x-.5)*6;g[2]+=e*(y-.5)*6;});w=w.map((v,i)=>v-.4*g[i]/D.length);ep++;}}
-  function draw(){if(!W)return;cells.forEach((r,k)=>{const i=k%GX,j=Math.floor(k/GX);r.setAttribute('fill-opacity',(pr((i+.5)/GX,1-(j+.5)/GY)*.22).toFixed(3));});
-    s.g.innerHTML='';D.forEach(([x,y,l])=>S('circle',{cx:x*W,cy:(1-y)*170,r:3.2,fill:l?'#97fce4':'#04060c',stroke:'#97fce4'},s.g));
-    const acc=D.filter(([x,y,l])=>(pr(x,y)>.5?1:0)===l).length/D.length;
-    c.innerHTML='';c.append(`logistic model · trained ${ep} steps · accuracy `);H('b','',c,Math.round(acc*100)+'%');
-    if(acc<.7&&D.length>32)broke=true;const v=H('div','',c,broke?'you broke it. the data no longer splits along one straight line, so a linear model fails. that is why real systems stack layers: a neural network can bend the boundary.':'brighter = model says up. tap the chart to add days. goal: push accuracy below 70%.');v.style.color='rgba(255,255,255,.92)';}
-  s.addEventListener('click',e=>{const r=s.getBoundingClientRect();D.push([(e.clientX-r.left)/W,1-(e.clientY-r.top)/170,cls]);});
-  resize(s,x=>{W=x;build();draw();});reset();let lt=0;loop(host,t=>{if(!W)return;step();if(t-lt>120||RM){lt=t;draw();}});
-},
-/* ledger: try to rewrite history without getting caught */
-chain(host){
-  const fnv=x=>{let h=2166136261;for(const ch of x){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h.toString(16).padStart(8,'0');};
-  const base=['genesis','FOMC hold 0.60','CPI ≥3.0 0.42','NFP >100K 0.55','core ≥0.3 0.61'];let data,prev,caught=0;
-  const row=H('div','chain',host);const c=cap(host,'');const bt=H('div','vbtns',host);B(bt,'reset',reset);
-  function reset(){data=[...base];prev=[''];for(let i=1;i<data.length;i++)prev.push(fnv(data[i-1]+prev[i-1]));draw();}
-  function draw(){row.innerHTML='';let ed=-1;const cur=[];data.forEach((d,i)=>{cur.push(fnv(d+(i?prev[i]:'')));if(ed<0&&d!==base[i])ed=i;});
-    data.forEach((d,i)=>{const br=ed>=0&&i>=ed;if(i)H('div','lnk'+(ed>=0&&i>ed?' bad':''),row);
-      const b=H('div','blk'+(br?' bad':''),row);H('b','',b,'#'+i+(i===ed?' edited':br?' broken':''));H('div','',b,d);H('div','',b,'prev '+(i?prev[i].slice(0,6):'000000'));H('div','h',b,'hash '+cur[i].slice(0,6));
-      b.title='tap to change this forecast';b.addEventListener('click',()=>{const m=/0\.\d\d$/.exec(data[i]);data[i]=m?data[i].replace(/0\.\d\d$/,(Math.min(.99,+m[0]+.05)).toFixed(2)):data[i]+' *';caught++;draw();});});
-    c.innerHTML='';if(ed<0){c.append('mission: change a past forecast without anyone noticing. tap any block.');}
-    else{c.append('caught. edit at ');H('b','',c,'#'+ed);c.append(ed<data.length-1?': its hash changed, so the next block\'s "prev" no longer matches.':': its hash no longer matches the published record.');H('div','',c,`attempts caught: ${caught}. that is why a hashed ledger makes backdating impossible to hide.`);}}
-  reset();
-},
-/* banking crises: a shock hits. you have two bailouts */
-bank(host){
-  const s=S('svg',{class:'vs',height:170},host);const c=cap(host,'');const bt=H('div','vbtns',host);const N=12;let nodes=[],W=0,dead=new Set(),safe=new Set(),timer=[],live=false,best=null;
-  const E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,0],[11,0],[11,3],[11,6],[11,8],[1,5],[2,9],[4,7]];
-  function build(){s.innerHTML='';nodes=[...Array(N)].map((_,i)=>i===11?{x:W/2,y:85}:{x:W/2+Math.cos(i/11*6.283-1.57)*Math.min(W/2-14,150),y:85+Math.sin(i/11*6.283-1.57)*70});
-    E.forEach(([a,b])=>{const l=S('line',{x1:nodes[a].x,y1:nodes[a].y,x2:nodes[b].x,y2:nodes[b].y,class:'ln'},s);l.e=[a,b];});
-    nodes.forEach((n,i)=>{n.el=S('circle',{cx:n.x,cy:n.y,r:i===11?6:4.5,class:'nd'},s);n.el.addEventListener('click',()=>bail(i));});paint();}
-  function paint(){nodes.forEach((n,i)=>{n.el.classList.toggle('dead',dead.has(i));n.el.style.strokeWidth=safe.has(i)?3:1;n.el.style.fill=safe.has(i)?'#97fce4':'';});
-    s.querySelectorAll('line').forEach(l=>l.classList.toggle('hot',!!l.e&&dead.has(l.e[0])!==dead.has(l.e[1])));}
-  function bail(i){if(!live||dead.has(i)||safe.has(i)||safe.size>=2)return;safe.add(i);paint();say();}
-  function say(){c.innerHTML='';c.append(`failed ${dead.size} · bailouts left ${2-safe.size} · `);H('b','',c,live?'tap healthy banks to bail them out':'');}
-  function shock(){reset();live=true;const i=Math.floor(Math.random()*11);dead.add(i);paint();say();let front=[i];
-    const step=()=>{const nx=[];front.forEach(f=>E.forEach(([a,b])=>{const o=a===f?b:b===f?a:-1;if(o>=0&&!dead.has(o)&&!safe.has(o)&&Math.random()<.55){dead.add(o);nx.push(o);}}));paint();say();
-      if(nx.length){front=nx;timer.push(setTimeout(step,RM?0:900));}else end();};timer.push(setTimeout(step,RM?0:1200));}
-  function end(){live=false;const saved=N-dead.size;best=Math.max(best||0,saved);c.innerHTML='';c.append('crisis over. banks standing ');H('b','',c,`${saved} / ${N}`);c.append(` · best ${best}`);
-    const v=H('div','',c,safe.has(11)?'you saved the hub. the central bank connects to 4 others, so protecting it cuts most paths for contagion.':'tip: bail out the center bank. it links to 4 others, so it is where contagion spreads fastest. regulators call this systemically important.');v.style.color='rgba(255,255,255,.92)';}
-  function reset(){timer.forEach(clearTimeout);timer=[];dead.clear();safe.clear();live=false;paint();c.textContent='a bank is about to fail. press shock, then spend 2 bailouts to stop the spread.';}
-  B(bt,'shock ⚡',shock);resize(s,w=>{W=w;build();});reset();
-},
-/* markets vs consensus: quiz on the Fed's numbers */
-mae(host){
-  const D=[['headline CPI',.081,.063,'kalshi','kalshi was 22% more accurate, and the gap was statistically significant.'],['core CPI',.070,.080,'consensus','here consensus was closer, though the gap was not significant.'],['unemployment',.109,.107,'kalshi','kalshi edged it, but it is basically a tie.']];
-  let q=0,ok=0;const box=H('div','',host);const c=cap(host,'');const bt=H('div','vbtns',host);
-  const b1=B(bt,'consensus',()=>ans('consensus')),b2=B(bt,'kalshi',()=>ans('kalshi')),nx=B(bt,'next →',next);
-  const vis=(a,b)=>{b1.style.display=b2.style.display=a?'':'none';nx.style.display=b?'':'none';};
-  function show(){box.innerHTML='';const d=D[q];const t=H('div','',box,`${q+1} of 3 · ${d[0]}: who was closer on release day?`);t.style.color='rgba(255,255,255,.92)';vis(true,false);c.textContent='bloomberg consensus (economists) vs kalshi (a prediction market). data: Fed study FEDS 2026-010.';}
-  function ans(a){const d=D[q];const x=bar(box,'consensus','g'),y=bar(box,'kalshi');x.v.textContent=d[1].toFixed(3);y.v.textContent=d[2].toFixed(3);setTimeout(()=>{x.f.style.width=d[1]/.12*100+'%';y.f.style.width=d[2]/.12*100+'%';},30);
-    const right=a===d[3];if(right)ok++;c.innerHTML='';c.append(right?'correct. ':'not quite. ');c.append(d[4]+' bars = mean absolute error, shorter is better.');nx.textContent=q<2?'next →':'see score';vis(false,true);}
-  function next(){if(q===3){q=0;ok=0;show();return;}if(q<2){q++;show();return;}q=3;box.innerHTML='';const t=H('div','',box,`score ${ok} / 3`);t.style.color='rgba(255,255,255,.92)';
-    c.textContent='takeaway: the market beat the experts on the headline number, not everywhere. measuring exactly where is the hard part.';nx.textContent='play again';vis(false,true);}
-  show();
-},
-/* art: match the colour, the way a painter mixes */
-paint(host){
-  const sw=H('div','',host);sw.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px';const T=H('div','',sw),Y=H('div','',sw);[T,Y].forEach(e=>e.style.cssText='height:80px;border:1px solid #262626;position:relative');
-  const tl=H('span','',T,'target'),yl=H('span','',Y,'your mix');[tl,yl].forEach(e=>e.style.cssText='position:absolute;left:8px;bottom:6px;font:10px "JetBrains Mono",monospace;color:#fff;mix-blend-mode:difference');
-  const sl={};[['hue',0,360],['saturation',0,100],['lightness',0,100]].forEach(([k,a,b])=>{const r=H('label','vrow',host);H('span','',r,k);const i=H('input','',r);Object.assign(i,{type:'range',min:a,max:b,value:k==='hue'?180:50});i.setAttribute('aria-label',k);const v=H('span','vv',r,'');sl[k]=[i,v];i.addEventListener('input',up);});
-  const c=cap(host,'');const bt=H('div','vbtns',host);let tg,round=0,total=0,done=false;B(bt,'check',check);B(bt,'new colour →',nw);
-  const rgb=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [f(0)*255,f(8)*255,f(4)*255];};
-  function nw(){tg=[Math.floor(Math.random()*360),30+Math.floor(Math.random()*60),25+Math.floor(Math.random()*50)];T.style.background=`hsl(${tg[0]},${tg[1]}%,${tg[2]}%)`;done=false;up();c.textContent='mix hue first, then saturation, then lightness. painters call lightness "value": the eye reads it first.';}
-  function up(){const h=+sl.hue[0].value,s=+sl.saturation[0].value,l=+sl.lightness[0].value;sl.hue[1].textContent=h+'°';sl.saturation[1].textContent=s+'%';sl.lightness[1].textContent=l+'%';Y.style.background=`hsl(${h},${s}%,${l}%)`;}
-  function check(){if(done)return;done=true;const a=rgb(...tg),b=rgb(+sl.hue[0].value,+sl.saturation[0].value,+sl.lightness[0].value);const d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);const sc=Math.max(0,Math.round(100-d/2.2));round++;total+=sc;
-    c.innerHTML='';c.append('match ');H('b','',c,sc+'%');c.append(` · target was hsl(${tg[0]}°, ${tg[1]}%, ${tg[2]}%) · average ${Math.round(total/round)}% over ${round}`);
-    const v=H('div','',c,sc>=90?'painter eye.':Math.abs(+sl.lightness[0].value-tg[2])>12?'the value (lightness) is off. fix that first, it matters most.':'close. the hue is the hardest part to judge on a screen.');v.style.color='rgba(255,255,255,.92)';}
-  nw();
-},
-/* martial arts: put the belts in order */
-belts(host){
-  const K=[['white','#ececec'],['orange','#e5782c'],['blue','#2f5fd0'],['yellow','#e7c63b'],['green','#2f9b5c'],['brown','#7a4a26'],['black','#1c1c1c']];
-  const J=[['white','#ececec'],['blue','#2f5fd0'],['purple','#6b3fa0'],['brown','#7a4a26'],['black','#1c1c1c']];
-  const L=[['kyokushin',K,4],['brazilian jiu-jitsu',J,1]];let lv=0,next=0,miss=0;const t=H('div','',host);t.style.color='rgba(255,255,255,.92)';const pool=H('div','belts',host);const lad=H('div','belts',host);lad.style.marginTop='10px';
-  const c=cap(host,'');const bt=H('div','vbtns',host);const again=B(bt,'restart',()=>{lv=0;start();});
-  function start(){const [n,arr]=L[lv];next=0;miss=0;t.textContent=`${n}: tap the belts from first to highest`;pool.innerHTML='';lad.innerHTML='';
-    const sh=arr.map((b,i)=>[b,i]).sort(()=>Math.random()-.5);sh.forEach(([[nm,col],i])=>{const b=H('div','belt',pool);b.style.background=col;if(nm==='black')b.style.border='1px solid #444';b.title=nm;b.addEventListener('click',()=>tap(b,i,nm,col));});
-    c.textContent=`${miss} mistakes`;}
-  function tap(b,i,nm,col){const [n,arr,cur]=L[lv];if(i!==next){miss++;b.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:200});c.textContent=`not ${nm} yet · ${miss} mistakes`;return;}
-    b.style.visibility='hidden';const d=H('div','belt'+(i===cur?' cur':''),lad);d.style.background=col;if(nm==='black')d.style.border='1px solid #444';next++;c.textContent=`${nm} ✓ · ${miss} mistakes`;
-    if(next===arr.length){c.innerHTML='';c.append(`${n} done with ${miss} mistakes. aya is at `);H('b','',c,arr[cur][0]+' belt');c.append(` (${cur+1} of ${arr.length}).`);
-      if(lv===0){lv=1;setTimeout(start,1600);}else H('div','',c,'kyokushin is full-contact karate. bjj is grappling on the ground. one teaches you to strike, the other to escape.').style.color='rgba(255,255,255,.92)';}}
-  start();
-},
-/* ballet: name the position */
-ballet(host){
-  const P={
-    'première':{note:'heels together, toes turned out, arms low',dy:0,n:[0,-50],h:[0,-62],le:[-16,-26],lh:[-5,-4],re:[16,-26],rh:[5,-4],lk:[-3,28],lf:[-9,56],rk:[3,28],rf:[9,56]},
-    'seconde':{note:'feet apart, arms open to the side',dy:0,n:[0,-50],h:[0,-62],le:[-27,-46],lh:[-46,-40],re:[27,-46],rh:[46,-40],lk:[-10,28],lf:[-20,56],rk:[10,28],rf:[20,56]},
-    'plié':{note:'knees bend out over the toes, back stays straight',dy:12,n:[0,-50],h:[0,-62],le:[-27,-46],lh:[-46,-40],re:[27,-46],rh:[46,-40],lk:[-24,20],lf:[-20,44],rk:[24,20],rf:[20,44]},
-    'cinquième':{note:'feet crossed heel to toe, arms rounded overhead',dy:0,n:[0,-50],h:[0,-62],le:[-19,-70],lh:[-5,-86],re:[19,-70],rh:[5,-86],lk:[-2,28],lf:[4,56],rk:[2,28],rf:[-4,56]},
-    'passé':{note:'one foot drawn up to the knee, balance on the other',dy:0,n:[0,-50],h:[0,-62],le:[-19,-70],lh:[-5,-86],re:[19,-70],rh:[5,-86],lk:[-26,20],lf:[-2,28],rk:[0,28],rf:[0,56]},
-    'arabesque':{note:'one leg extended behind, one line from fingers to toes',dy:0,n:[-8,-48],h:[-13,-60],le:[-32,-56],lh:[-58,-64],re:[12,-50],rh:[34,-44],lk:[0,28],lf:[0,56],rk:[27,-4],rf:[56,-10]}};
-  const K=Object.keys(P);let cur=JSON.parse(JSON.stringify(P[K[0]])),from=null,to=P[K[0]],t0=0,W=0,ans,ok=0,tot=0,locked=false;
-  const s=S('svg',{class:'vs',height:180},host);const c=cap(host,'');const bt=H('div','vbtns',host);
-  const g=S('g',{},s);const fl=S('line',{class:'ln'},s);
-  const Ls=[0,1,2,3,4,5,6,7,8].map(()=>S('line',{stroke:'#97fce4','stroke-width':1.6,'stroke-linecap':'round'},g));const head=S('circle',{r:7,fill:'#04060c',stroke:'#97fce4','stroke-width':1.6},g);
-  function pose(k){from=JSON.parse(JSON.stringify(cur));to=P[k];t0=performance.now();}
-  function q(){ans=K[Math.floor(Math.random()*K.length)];pose(ans);locked=false;bt.innerHTML='';const opts=[ans,...K.filter(k=>k!==ans).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-    opts.forEach(o=>B(bt,o,b=>pick(o,b)));c.innerHTML='';c.append('which position is this? ');H('b','',c,`score ${ok} / ${tot}`);}
-  function pick(o,b){if(locked)return;locked=true;tot++;const right=o===ans;if(right)ok++;b.classList.add('on');c.innerHTML='';c.append(right?'yes: ':`no, that is `);H('b','',c,ans);c.append(' · '+P[ans].note+` · score ${ok} / ${tot}`);B(bt,'next →',q);}
-  const draw=()=>{if(!W)return;const ox=W/2,oy=92+cur.dy;const p=k=>k==='hip'?[ox,oy]:[ox+cur[k][0],oy+cur[k][1]];const sh=d=>[ox+cur.n[0]+d*6,oy+cur.n[1]+3];
-    const seg=[[p('n'),p('hip')],[sh(-1),p('le')],[p('le'),p('lh')],[sh(1),p('re')],[p('re'),p('rh')],[p('hip'),p('lk')],[p('lk'),p('lf')],[p('hip'),p('rk')],[p('rk'),p('rf')]];
-    seg.forEach(([a,b],i)=>{Ls[i].setAttribute('x1',a[0]);Ls[i].setAttribute('y1',a[1]);Ls[i].setAttribute('x2',b[0]);Ls[i].setAttribute('y2',b[1]);});
-    const h=p('h');head.setAttribute('cx',h[0]);head.setAttribute('cy',h[1]);fl.setAttribute('x1',ox-110);fl.setAttribute('x2',ox+110);fl.setAttribute('y1',148.5);fl.setAttribute('y2',148.5);};
-  const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;resize(s,w=>{W=w;draw();});
-  loop(host,()=>{if(from){const u=Math.min(1,(performance.now()-t0)/(RM?1:700)),e=ease(u);for(const k in to){if(k==='note')continue;cur[k]=Array.isArray(to[k])?to[k].map((v,i)=>from[k][i]+(v-from[k][i])*e):from[k]+(to[k]-from[k])*e;}if(u>=1)from=null;}draw();});
-  q();
-},
-/* languages: a greeting slot machine */
-lang(host){
-  const W=[['KZ','сәлем','sälem'],['RU','привет','privet'],['EN','hello','hello'],['FR','bonjour','bon-zhoor'],['ZH','你好','nǐ hǎo'],['TR','merhaba','mer-ha-ba']];const N=W.length;
-  const box=H('div','slots',host);const R=[0,1,2].map(i=>{const r=H('div','reel',box);const w=H('div','rw',r,W[i][1]);const c=H('div','rc',r,W[i][0]);return {r,w,c,v:i};});
-  const c=cap(host,'');const bt=H('div','vbtns',host);let spins=0,jack=0,busy=false;B(bt,'spin ↻',spin);
-  function show(o,v){o.v=v;o.w.textContent=W[v][1];o.c.textContent=W[v][0];}
-  function spin(){if(busy)return;busy=true;spins++;const fin=R.map(()=>Math.floor(Math.random()*N));R.forEach(o=>o.r.classList.add('go'));
-    R.forEach((o,i)=>{let n=0;const stop=RM?0:8+i*6;const tick=()=>{if(n>=stop){show(o,fin[i]);o.r.classList.remove('go');o.r.classList.add('land');setTimeout(()=>o.r.classList.remove('land'),300);if(i===2)done(fin);return;}show(o,(o.v+1)%N);n++;setTimeout(tick,40+n*6);};tick();});}
-  function done(f){busy=false;const u=new Set(f).size;if(u===1)jack++;c.innerHTML='';c.append(u===1?`jackpot: all ${W[f[0]][0]}. `:u===2?'almost bilingual. ':'six languages, zero consistency. ');H('b','',c,`jackpots ${jack} / ${spins}`);
-    H('div','',c,'say it: '+[...new Set(f)].map(i=>`${W[i][1]} (${W[i][2]})`).join(' · '));H('div','',c,`odds of three of a kind: 6 × (1/6)³ = 1/36 ≈ 2.8%. expect one jackpot every ~36 spins.`);}
-  c.textContent='spin until all three reels say hi in the same language.';box.addEventListener('click',spin);
-}
-};
+const FS=[
+["Belles-lettres → poetry","строки, рифма, ритм, строфы","The text belongs to the belles-lettres style, substyle poetry. Its aim is to create an aesthetic and emotional impact on the reader. Features: rhyme (\"___ / ___\"), rhythm and metre, division into stanzas, poetic words (\"___\"), inversion and imagery (\"___\"). Therefore, the text is a poem.",""],
+["Belles-lettres → emotive prose","рассказчик, герои, описание, диалоги","The text belongs to the belles-lettres style, substyle emotive prose. Its aim is to create an aesthetic and emotional impact on the reader. Features: the author's narration combined with the characters' dialogue; imagery (\"___\"); colloquial words in the characters' speech (\"___\"); represented speech (\"___\"). Therefore, the text is a piece of emotive prose.","\"Coming?\" asked Tom. Mary didn't answer. What was she supposed to say now?"],
+["Belles-lettres → drama","имена героев перед репликами, ремарки [ ]","The text belongs to the belles-lettres style, substyle drama. Its aim is to create an aesthetic impact through dialogue performed on stage. Features: only dialogue and no narrator; stage directions (\"[___]\"); short colloquial sentences and ellipsis (\"___\"); exclamations and questions. Therefore, the text is a play.","JOHN: Where were you? [angrily] MARY: Out."],
+["Publicistic → oratory (speech)","Ladies and gentlemen, We must!, риторические вопросы","The text belongs to the publicistic style, substyle oratory (speech). Its aim is to persuade the audience and call them to action. Features: direct address (\"Ladies and gentlemen\"); rhetorical questions (\"___?\"); repetition / anaphora (\"We must… We must…\"); emotional vocabulary; the pronouns we, our. Therefore, the text is a public speech.","Ladies and gentlemen! How long will we ignore climate change? We must act now."],
+["Publicistic → essay","I think, in my opinion, личные размышления","The text belongs to the publicistic style, substyle essay. Its aim is to express the author's personal opinion and make the reader think. Features: personal tone (\"I think\", \"in my opinion\"); reflection on a philosophical or social problem; free composition; imagery (\"___\"). Therefore, the text is an essay.","In my opinion, happiness is like a garden: it needs care every day."],
+["Publicistic → journalistic article","факты + мнение, важная тема","The text belongs to the publicistic style, substyle journalistic article. Its aim is to inform the reader about a social problem and influence public opinion. Features: facts and figures (\"___\"); references to experts (\"according to ___\"); evaluative vocabulary (\"___\"); a rhetorical question. Therefore, the text is a journalistic article.","Air pollution in Almaty has reached dangerous levels. According to experts, 70% of smog comes from coal."],
+["Newspaper → brief news item","кто, что, когда, где; цифры; без эмоций","The text belongs to the newspaper style, substyle brief news item. Its aim is to inform the reader quickly about a recent event. Features: factual information (\"___\"); numbers and dates (\"___\"); neutral vocabulary; passive voice (\"was held\") and reported speech (\"according to ___\"); the inverted pyramid. Therefore, the text is a brief news item.","The Ministry of Education announced on Monday that 20 new schools will be built in Astana by 2027."],
+["Newspaper → advertisement","Buy! Join! Call now!, цены, you","The text belongs to the newspaper style, substyle advertisement. Its aim is to attract customers. Features: imperatives (\"Buy!\", \"Join!\"); evaluative adjectives (\"unique\", \"affordable\"); direct address (\"you\"); practical details (\"___\"). Therefore, the text is an advertisement.","Learn English in just 3 months! Join our courses today. Call now!"],
+["Newspaper → announcement","Attention!, Vacancy, дата и место","The text belongs to the newspaper style, substyle announcement. Its aim is to inform people about an event, a meeting or a vacancy. Features: an attention-getting opening (\"Attention!\"); short, clear sentences; practical information (\"___\"). Therefore, the text is an announcement.","Attention, students! The exam timetable is now available on the website."],
+["Newspaper → headline","коротко, без артиклей","The text belongs to the newspaper style, substyle headline. Its aim is to attract attention and give the main idea. Features: brevity; ellipsis; Present Simple for past events or the infinitive for future (\"___\"); stylistic devices such as pun or alliteration. Therefore, the text is a headline.","President to Visit Astana"],
+["Newspaper → editorial","We believe, should, must, мнение газеты","The text belongs to the newspaper style, substyle editorial. Its aim is to express the official opinion of the newspaper and persuade readers. Features: the pronouns we, our (\"We believe ___\"); modal verbs (\"should\", \"must\"); rhetorical questions; arguments and evaluation. Therefore, the text is an editorial.","We believe the city must invest in public transport. Our streets cannot wait."],
+["Scientific prose","термины, пассив, the study shows, без эмоций","The text belongs to the scientific prose style. Its aim is to present and explain scientific knowledge objectively. Features: terminology (\"___\"); impersonal and passive constructions (\"was conducted\"); logical sequence; no emotions; facts and figures (\"___\"). Therefore, the text is a scientific text.","The research was conducted among 120 students. The results indicate that reading improves vocabulary."],
+["Official documents → business / legal / diplomatic / military","shall, hereby, the Party, Article","The text belongs to the style of official documents, substyle ___. Its aim is to state conditions binding the parties. Features: the modal verb shall expressing obligation (\"___ shall ___\"); archaic words (\"hereby\"); terms repeated instead of pronouns (\"the Tenant\"); a fixed layout; no emotions and no contractions. Therefore, the text is a ___ (contract / law / treaty / order).","The Tenant shall pay the rent monthly. The Parties hereby agree…"]];
+const FC=["--l3","--l3","--l3","--l4","--l4","--l4","--l7","--l7","--l7","--l7","--l7","--l6","--l11"];
+document.getElementById("fslist").innerHTML=FS.map((f,fi)=>`<details class="tpl rv" data-g="fs" style="--c:var(${FC[fi]})"><summary>${E(f[0])}<small>Как узнать: ${E(f[1])}</small></summary><div class="bd"><p class="how">Готовый шаблон:</p><blockquote>${E(f[2])}</blockquote>${f[3]?`<p class="ex">Пример текста: <i>${E(f[3])}</i></p>`:""}</div></details>`).join("");
 
+const SX=[
+["Пример 1","(1) Astana is one of the youngest capitals in the world. (2) It became the capital of Kazakhstan in 1997. (3) Since then, the city has grown very quickly. ¶ (4) Every year thousands of students come to Astana. (5) They study at universities such as ENU. (6) These universities offer programmes in English. (7) However, life in the capital is not easy. (8) The winters are long and cold, and rent is expensive. (9) Many students therefore share flats.","The text consists of 2 paragraphs and 3 SPUs. SPU 1 (sentences 1-3) is about the history and growth of Astana. SPU 2 (sentences 4-6) is about students and universities. SPU 3 (sentences 7-9) is about the difficulties of student life; it begins with \"However\". The sentences are linked by retrospective linkage (\"it\", \"the city\", \"they\") and logical linkage (\"however\", \"therefore\"). All SPUs are deductive. The second paragraph is polysemantic because it contains two SPUs."],
+["Пример 2","(1) The old man sat by the window every evening. (2) He watched the children playing in the yard. (3) Sometimes he waved to them. ¶ (4) But one evening the window was dark. ¶ (5) The children waited. (6) Nobody came. (7) The next morning they learned that the old man had moved to another city.","The text consists of 3 paragraphs and 2 SPUs. SPU 1 (sentences 1-3) describes the old man's habit. SPU 2 (sentences 4-7) is about his disappearance; it begins with \"But\". The sentences are linked by retrospective linkage (\"he\", \"them\", \"they\") and logical linkage (\"but\", \"the next morning\"). Sentence 4 is a fragmentary paragraph: it is foregrounded to create tension. SPU 2 is spread over two paragraphs."],
+["Пример 3","(1) Reading is very important for children. (2) It develops their imagination and vocabulary. (3) Moreover, children who read a lot do better at school. (4) On the other hand, many children today prefer phones to books. (5) They spend hours on social media. (6) Therefore, parents should read with their children every day.","The text consists of 1 paragraph and 3 SPUs. SPU 1 (sentences 1-3) is about the benefits of reading. SPU 2 (sentences 4-5) is about children preferring phones; it begins with \"On the other hand\". SPU 3 (sentence 6) is the conclusion; it begins with \"Therefore\". The sentences are linked by retrospective linkage (\"it\", \"they\") and logical linkage (\"moreover\", \"on the other hand\", \"therefore\"). SPU 1 is deductive. The paragraph is polysemantic."]];
+document.getElementById("spuex").innerHTML=SX.map(s=>`<details class="tpl"><summary>${E(s[0])}<small>Нажми, чтобы увидеть текст и ответ</small></summary><div class="bd"><div class="txt">${E(s[1]).replace(/ ¶ /g,"<br><br>")}</div><p class="how">Ответ:</p><blockquote>${E(s[2])}</blockquote></div></details>`).join("");
 
-/* contact: a signal you can answer */
-const ping=document.getElementById('ping');
-if(ping){if(/^https:\/\//.test(typeof BOOKING_URL!=='undefined'?BOOKING_URL:'')){ping.href=BOOKING_URL;ping.target='_blank';ping.rel='noopener';}
-  const s=S('svg',{class:'vs',height:72},ping);s.style.overflow='hidden';const rings=[0,1,2].map(()=>S('circle',{cy:36,r:0,fill:'none',stroke:'#97fce4'},s));const dot=S('circle',{cy:36,r:4,fill:'#97fce4'},s);
-  resize(s,w=>{[...rings,dot].forEach(c=>c.setAttribute('cx',36));});let fast=false;ping.addEventListener('pointerenter',()=>fast=true);ping.addEventListener('pointerleave',()=>fast=false);let ph=0,lt=0;
-  loop(ping,t=>{ph+=(t-lt||16)*(fast?.0012:.0005);lt=t;rings.forEach((c,i)=>{const u=(ph+i/3)%1;c.setAttribute('r',4+u*31);c.setAttribute('stroke-opacity',(1-u)*.5);});});
-  cap(ping,'tap the signal to request a call ↗');}
-
-/* open → build its figure once */
-const built=new Set();
-const build=li=>{const v=li.querySelector('.viz');if(v&&!built.has(v)){built.add(v);V[v.dataset.v]&&V[v.dataset.v](v);}};
-document.querySelectorAll('li > button').forEach(b=>b.addEventListener('click',()=>{const li=b.parentElement;if(li.classList.contains('open'))build(li);}));
-/* calibration: drag overconfidence, watch the curve bend away from the diagonal */
-V.calib=function(host){
-  const s=S('svg',{class:'vs',height:182},host);const row=H('label','vrow',host);H('span','',row,'overconfidence');const inp=H('input','',row);Object.assign(inp,{type:'range',min:0,max:100,value:60});inp.setAttribute('aria-label','overconfidence');const vv=H('span','vv',row,'');
-  const c=cap(host,'');const bt=H('div','vbtns',host);let W=0,pts=[];
-  const real=(p,o)=>.5+(p-.5)/(1+o*2.5);
-  function sim(){const o=inp.value/100;pts=[];for(let b=0;b<10;b++){const p=(b+.5)/10;let h=0;for(let i=0;i<40;i++)if(Math.random()<real(p,o))h++;pts.push([p,h/40]);}draw();}
-  function draw(){if(!W)return;s.innerHTML='';const o=inp.value/100;vv.textContent=Math.round(o*100)+'%';const sz=150,x0=28,X=p=>x0+p*sz,Y=q=>160-q*sz;
-    const t=(x,y,txt,col,a)=>{const e=S('text',{x,y,fill:col||'rgba(255,255,255,.5)','text-anchor':a||'start'},s);e.textContent=txt;};
-    S('rect',{x:X(0),y:Y(1),width:sz,height:sz,fill:'none',stroke:'rgba(255,255,255,.12)'},s);
-    S('line',{x1:X(0),y1:Y(0),x2:X(1),y2:Y(1),stroke:'rgba(255,255,255,.4)','stroke-dasharray':'3 3'},s);
-    const cv=[];for(let i=0;i<=20;i++){const p=i/20;cv.push(X(p)+','+Y(real(p,o)));}S('polyline',{points:cv.join(' '),fill:'none',stroke:'#97fce4','stroke-width':1.5},s);
-    pts.forEach(([p,f])=>S('circle',{cx:X(p),cy:Y(f),r:3,fill:'#fff'},s));
-    t(X(.5),176,'what they said →','','middle');t(0,Y(.5),'real');
-    const tx=X(1)+14;t(tx,30,'says 90%','#fff');t(tx,46,`happens ${Math.round(real(.9,o)*100)}%`,'#97fce4');t(tx,72,'dashed = perfect');t(tx,86,'dots = 400 simulated calls');
-    c.innerHTML='';if(o<.05)c.append('perfectly calibrated: 90% means 90%.');else{c.append('overconfident: ');H('b','',c,`says 90%, happens ${Math.round(real(.9,o)*100)}%`);c.append('. drag the slider left to fix it.');}}
-  inp.addEventListener('input',sim);B(bt,'simulate again ↻',sim);resize(s,w=>{W=w;draw();});sim();
-};
-/* ai forecasters: a model call travels the pipeline: call, hash, release, score */
-V.ai=function(host){
-  const s=S('svg',{class:'vs',height:96},host);const c=cap(host,'');const bt=H('div','vbtns',host);
-  const ev=['cpi come in at 3.0% or more','the fed hold rates','payrolls beat 100k','unemployment hit 4.5%','core cpi rise 0.3% or more'];
-  let W=0,stage=-1,cur=null,nm=0,sm=0,sa=0,busy=false;const labels=['model call','hash lock','release','score'];
-  function draw(){if(!W)return;s.innerHTML='';const X=i=>14+i*(W-28)/3,an=i=>i?i==3?'end':'middle':'start';S('line',{x1:X(0),x2:X(3),y1:24,y2:24,class:'ln'},s);
-    if(stage>=0)S('line',{x1:X(0),x2:X(Math.min(stage,3)),y1:24,y2:24,stroke:'#97fce4','stroke-width':1.5},s);
-    labels.forEach((l,i)=>{const on=i<=stage;S('circle',{cx:X(i),cy:24,r:7,fill:on?'#97fce4':'#04060c',stroke:'#97fce4'},s);const e=S('text',{x:X(i),y:50,'text-anchor':an(i)},s);e.textContent=l;});
-    if(cur){const L=[`model ${Math.round(cur.p*100)}%`,`#${cur.h}…`,cur.o?'it happened':'it did not',`${cur.bm.toFixed(2)} vs mkt ${cur.bk.toFixed(2)}`];
-      L.forEach((l,i)=>{if(i>stage)return;const e=S('text',{x:X(i),y:70,'text-anchor':an(i),fill:'#97fce4'},s);e.textContent=l;});}}
-  function go(){if(busy)return;busy=true;const e=ev[Math.random()*ev.length|0],mk=.2+Math.random()*.6,p=Math.min(.97,Math.max(.03,mk+(Math.random()-.5)*.35)),o=Math.random()<mk?1:0;
-    const h=Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,'0')).join('');
-    cur={p,o,h,bm:(p-o)**2,bk:(mk-o)**2};stage=0;c.textContent=`will ${e}? market says ${Math.round(mk*100)}%.`;draw();
-    const st=()=>{stage++;draw();if(stage<3)setTimeout(st,RM?0:750);else{nm++;sm+=cur.bm;sa+=cur.bk;c.innerHTML='';c.append(`will ${e}? · avg brier over ${nm} calls: `);H('b','',c,`model ${(sm/nm).toFixed(3)} vs market ${(sa/nm).toFixed(3)}`);
-      H('div','',c,'lower wins. the call was locked by its hash before the outcome, so nobody can fake it.').style.color='rgba(255,255,255,.92)';busy=false;}};
-    setTimeout(st,RM?0:750);}
-  B(bt,'run a live call →',go);c.textContent='a model makes a call, it gets hashed, the data comes out, it gets scored.';resize(s,w=>{W=w;draw();});
-};
-/* aggregation: seven forecasters, three ways to combine them */
-V.agg=function(host){
-  const s=S('svg',{class:'vs',height:108},host);const row=H('label','vrow',host);H('span','',row,'extremize');const inp=H('input','',row);Object.assign(inp,{type:'range',min:100,max:250,value:150});inp.setAttribute('aria-label','extremize');const vv=H('span','vv',row,'');
-  const g=H('div','grp',host);const b1=bar(g,'plain avg','g'),b2=bar(g,'weighted'),b3=bar(g,'extremized');const c=cap(host,'');const bt=H('div','vbtns',host);
-  const SK=[.05,.08,.12,.16,.2,.25,.3];let W=0,F=[],q=.5;
-  const lg=p=>Math.log(p/(1-p)),ex=(p,k)=>1/(1+Math.exp(-k*lg(p))),cl=p=>Math.min(.98,Math.max(.02,p));
-  const mk=qq=>SK.map(sd=>({sd,p:cl(qq+gauss()*sd)}));
-  function comb(F,k){const pa=F.reduce((a,f)=>a+f.p,0)/F.length;const w=F.map(f=>1/f.sd**2),ws=w.reduce((a,b)=>a+b,0),pw=F.reduce((a,f,i)=>a+f.p*w[i],0)/ws;return [pa,pw,ex(pw,k)];}
-  function q1(){q=.15+Math.random()*.7;F=mk(q);draw();}
-  function draw(){if(!W)return;s.innerHTML='';const X=p=>14+p*(W-28),k=inp.value/100;vv.textContent=k.toFixed(1)+'×';
-    S('line',{x1:X(0),x2:X(1),y1:72,y2:72,class:'ln'},s);[0,.5,1].forEach(p=>{const e=S('text',{x:X(p),y:88,'text-anchor':p?p==1?'end':'middle':'start'},s);e.textContent=(p*100)+'%';});
-    F.forEach(f=>S('circle',{cx:X(f.p),cy:72,r:2+(.3-f.sd)*14,fill:'rgba(255,255,255,.3)'},s));
-    const [pa,pw,pe]=comb(F,k);
-    [[pa,'plain avg','#fff',14],[pw,'weighted','#97fce4',32],[pe,'extremized','#97fce4',50]].forEach(([p,l,col,y],i)=>{S('line',{x1:X(p),x2:X(p),y1:y,y2:68,stroke:col,'stroke-dasharray':i==2?'3 2':'none'},s);const e=S('text',{x:X(p)+4,y:y+3,fill:col},s);e.textContent=l;});
-    S('line',{x1:X(q),x2:X(q),y1:64,y2:80,stroke:'#ed7088','stroke-width':2},s);const tt=S('text',{x:X(q),y:102,'text-anchor':'middle',fill:'#ed7088'},s);tt.textContent='true odds';}
-  function test(){const k=inp.value/100;let s0=0,s1=0,s2=0;const N=400;for(let i=0;i<N;i++){const qq=.05+Math.random()*.9,FF=mk(qq),o=Math.random()<qq?1:0,[a,w,e]=comb(FF,k);s0+=(a-o)**2;s1+=(w-o)**2;s2+=(e-o)**2;}
-    const r=[s0,s1,s2].map(v=>v/N),mx=Math.max(...r);[b1,b2,b3].forEach((b,i)=>{b.f.style.width=r[i]/mx*100+'%';b.v.textContent=r[i].toFixed(3);});
-    const best=['plain avg','weighted','extremized'][r.indexOf(Math.min(...r))];c.innerHTML='';c.append('400 questions scored (brier, lower wins). best: ');H('b','',c,best);
-    H('div','',c,'bigger dot = better track record. weighting by skill usually beats the plain average.').style.color='rgba(255,255,255,.92)';}
-  inp.addEventListener('input',draw);B(bt,'new question',q1);B(bt,'score 400 questions →',test);c.textContent='7 forecasters, one question. how should you combine them?';q1();resize(s,w=>{W=w;draw();});
-};
-const first=document.getElementById('r-cal');if(first){first.classList.add('open');first.querySelector('button').setAttribute('aria-expanded','true');build(first);}
-/* research cards: every figure is live from the start */
-document.querySelectorAll('.rg .viz[data-v], li.open > .more .viz[data-v]').forEach(v=>{if(!built.has(v)){built.add(v);V[v.dataset.v]&&V[v.dataset.v](v);}});
-}
-</script>
-<script>
-(()=>{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const NS='http://www.w3.org/2000/svg';
-const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e;};
-const H=(t,c,p,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e;};
-const B=(p,l,f)=>{const b=H('button','vb',p,l);b.type='button';b.addEventListener('click',f);return b;};
-
-/* one short line under every figure: what you are looking at */
-const LESSON={
-vio:'brier score = (p − o)², where o is 1 if it happened. lower is better. skill = 1 − yours ÷ market\'s.',
-cal:'a p-value is the chance luck alone does this well. below 0.05, it starts to look like skill.',
-book:'a market maker quotes a bid and an ask and earns the gap, unless the trader knows more.',
-bt:'overfitting: try enough settings on old data and one will look great by chance. the future does not care.',
-net:'correlation r runs from 0 (no link) to 1 (a perfect line).',
-nn:'logistic regression draws one straight boundary and learns it by gradient descent, step by step.',
-chain:'every block stores the hash of the block before it. change one past block and every later link fails.',
-bank:'contagion: banks lend to each other, so one failure becomes losses for its lenders.',
-mae:'mean absolute error: the average size of the miss, ignoring direction.',
-paint:'hue is the colour, saturation its intensity, lightness (value) how light or dark it is.',
-belts:'belt order runs white to black. each colour is a grade earned in testing.',
-ballet:'ballet positions are the base every step starts and ends in. there are five for the feet.',
-lang:'three independent reels, six words each: p(all match) = 6 × (1/6)³ = 1/36.'};
-const addLesson=v=>{const k=v.dataset.v;if(!LESSON[k]||v.querySelector('.lesson'))return;const d=document.createElement('div');d.className='lesson';d.textContent=LESSON[k];v.prepend(d);};
-document.querySelectorAll('.viz[data-v]').forEach(v=>{if(v.childElementCount)addLesson(v);new MutationObserver(()=>{if(v.childElementCount&&!v.querySelector('.lesson'))addLesson(v);}).observe(v,{childList:true});});
-
-})();
-</script>
-<script>
-/* under the name: call the next tick. it is a random walk, so nobody beats 50% */
-{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
-const host=document.getElementById('hero');
-if(host){
-  const S=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e;};
-  const H=(t,c,p,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e;};
-  const g=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
-  const s=S('svg',{class:'vs',height:70},host);const c=H('div','vcap',host);const bt=H('div','vbtns',host);
-  const N=60;let P=[0],marks=[],hit=0,tot=0;for(let i=1;i<N;i++)P.push(P[i-1]+g());
-  const B=(l,d)=>{const b=H('button','vb',bt,l);b.type='button';b.addEventListener('click',()=>call(d));return b;};
-  B('↑ up',1);B('↓ down',-1);
-  function draw(){const W=s.clientWidth;if(!W)return;s.innerHTML='';const lo=Math.min(...P),hi=Math.max(...P),x=i=>i/(N-1)*(W-8),y=v=>6+(hi-v)/(hi-lo||1)*58;
-    S('polyline',{points:P.map((v,i)=>x(i)+','+y(v)).join(' '),fill:'none',stroke:'#97fce4','stroke-width':1},s);
-    marks.forEach(m=>{const i=N-1-(tot-m.t);if(i>=0)S('circle',{cx:x(i),cy:y(P[i]),r:2.6,fill:m.ok?'#97fce4':'#04060c',stroke:m.ok?'#97fce4':'#ed7088'},s);});
-    const L=P[N-1];S('circle',{cx:x(N-1),cy:y(L),r:3.5,fill:'#04060c',stroke:'#97fce4'},s);}
-  function say(last){c.innerHTML='';if(!tot){c.append('up or down: call the next tick. can you beat the market?');return;}
-    c.append(last?'right. ':'wrong. ');const b=document.createElement('b');b.textContent=`${hit} / ${tot} · ${Math.round(hit/tot*100)}%`;c.append(b);
-    const d=H('div','',c,tot<10?'keep going.':'this is a random walk: every step is a coin flip, so over time everyone lands near 50%. real markets are close to this, which is why my startup asks who can actually beat them.');}
-  function call(d){const step=g();P.push(P[N-1]+step);P.shift();const ok=Math.sign(step)===d;tot++;if(ok)hit++;marks.push({t:tot,ok});marks=marks.slice(-N);draw();say(ok);}
-  new ResizeObserver(draw).observe(s);say();
-}
-}
-</script>
-<script>
-/* pointillist field behind the name, and numbers that count up */
-{
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cv=document.getElementById('dots');
-if(cv){const g=cv.getContext('2d');let W=0,H=0,d=1;
-  const size=()=>{d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);};
-  new ResizeObserver(size).observe(cv);size();
-  const draw=t=>{g.clearRect(0,0,W,H);g.fillStyle='#97fce4';const st=11;
-    for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st){const u=x/W,v=y/H;
-      const z=Math.sin(u*7+t*.00035)*Math.cos(v*5-t*.00025)+Math.sin((u+v)*9+t*.0002)*.6;
-      const r=Math.max(0,z)*1.7;if(r>.12){g.globalAlpha=.3+Math.min(.6,r*.35);g.beginPath();g.arc(x,y,r,0,6.283);g.fill();}}};
-  if(RM)draw(0);else{let last=0;const f=t=>{if(t-last>40&&!document.hidden&&window.scrollY<600){last=t;draw(t);}requestAnimationFrame(f);};requestAnimationFrame(f);}}
-const cta=document.getElementById('cta');if(cta&&typeof BOOKING_URL!=='undefined'&&/^https:/.test(BOOKING_URL)){cta.href=BOOKING_URL;cta.target='_blank';cta.rel='noopener';}
-const vs=[...document.querySelectorAll('.stats .v[data-n]')];
-if(vs.length&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,n=+el.dataset.n,sf=el.dataset.s||'',t0=performance.now();
-  const f=t=>{const u=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-(1-u)**3));el.textContent=v.toLocaleString('en-US')+sf;if(u<1)requestAnimationFrame(f);};requestAnimationFrame(f);}),{threshold:.6});vs.forEach(v=>io.observe(v));}
-}
-</script>
-<script>
-/* under the name: a dot sphere you can spin, and a transmission you decrypt */
-{
-const host=document.getElementById('orb');
-if(host){
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const H=(t,c,p,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e;};
-  const cv=H('canvas','orbc',host);cv.setAttribute('aria-label','live monte carlo simulation of price paths; move to change volatility, tap to rerun');
-  const line=H('div','dec',host);line.setAttribute('role','button');line.tabIndex=0;
-  const cap=H('div','vcap',host);const bt=H('div','vbtns',host);
-  const btn=H('button','vb',bt,'decrypt →');btn.type='button';
-  const g=cv.getContext('2d');let W=0,Ht=0;
-  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Ht=cv.clientHeight;cv.width=W*d;cv.height=Ht*d;g.setTransform(d,0,0,d,0,0);draw();};
-  /* monte carlo: geometric brownian motion paths, live histogram of where they land */
-  const NP=280,ST=120,MU=.06,SC=.6*3;let sig=.25,sigT=.25,paths=[],prog=0,hold=0,runs=0,chosen=0;
-  const gs=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
-  function sim(){sig=sigT;const dt=1/ST;paths=[];for(let p=0;p<NP;p++){const a=[0];let v=0;for(let s=0;s<ST;s++){v+=(MU-.5*sig*sig)*dt+sig*Math.sqrt(dt)*gs();a.push(v);}paths.push(a);}
-    const fin=paths.map((a,i)=>[a[ST],i]).sort((x,y)=>x[0]-y[0]);chosen=fin[Math.floor(NP*(.55+Math.random()*.4))][1];prog=RM?ST:0;hold=0;runs++;}
-  const pct=(arr,q)=>arr[Math.min(arr.length-1,Math.floor(q*arr.length))];
-  let ry=0,rx=-.35,vy=.004,vx=0,drag=null,moved=0,mx=-1,my=-1,pulse=0;
-  cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=0;});
-  window.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(mx<0||my<0||mx>W||my>Ht){mx=my=-1;}
-    if(drag){const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);vy=dx*.006;vx=dy*.006;drag=[e.clientX,e.clientY];}});
-  window.addEventListener('pointerup',()=>{if(drag&&moved<5)next();drag=null;});
-  function draw(){if(!W||!paths.length)return;g.clearRect(0,0,W,Ht);
-    const x0=6,x1=W*.76,hx=x1+14,hw=W-hx-4,mid=Ht*.5,ys=(Ht*.44)/SC,X=s=>x0+(x1-x0)*s/ST,Y=v=>mid-v*ys,n=Math.floor(prog);
-    g.font="10px 'JetBrains Mono',monospace";
-    /* grid */
-    g.strokeStyle='rgba(255,255,255,.05)';g.lineWidth=1;for(let k=1;k<6;k++){const x=Math.round(x0+(x1-x0)*k/6)+.5;g.beginPath();g.moveTo(x,14);g.lineTo(x,Ht-14);g.stroke();}
-    g.beginPath();g.moveTo(x0,Math.round(mid)+.5);g.lineTo(W,Math.round(mid)+.5);g.strokeStyle='rgba(255,255,255,.12)';g.setLineDash([2,4]);g.stroke();g.setLineDash([]);
-    /* paths, additive so dense regions glow */
-    g.globalCompositeOperation='lighter';g.lineWidth=1;
-    for(let p=0;p<NP;p++){if(p===chosen)continue;const a=paths[p];g.strokeStyle='rgba(151,252,228,.06)';g.beginPath();g.moveTo(X(0),Y(0));for(let s=1;s<=n;s++)g.lineTo(X(s),Y(a[s]));g.stroke();}
-    g.globalCompositeOperation='source-over';
-    /* percentile band once complete */
-    if(n>=ST){const q=[.05,.5,.95].map(z=>{const out=[];for(let s=0;s<=ST;s+=4){const col=paths.map(a=>a[s]).sort((u,v)=>u-v);out.push([s,pct(col,z)]);}return out;});
-      q.forEach((ln,i)=>{g.beginPath();ln.forEach(([s,v],j)=>j?g.lineTo(X(s),Y(v)):g.moveTo(X(s),Y(v)));g.strokeStyle=i===1?'rgba(255,255,255,.55)':'rgba(151,252,228,.45)';g.setLineDash(i===1?[]:[3,3]);g.stroke();});g.setLineDash([]);}
-    /* the one path we follow */
-    const c=paths[chosen];g.beginPath();g.moveTo(X(0),Y(0));for(let s=1;s<=n;s++)g.lineTo(X(s),Y(c[s]));g.strokeStyle='#fff';g.lineWidth=1.6;g.shadowColor='#97fce4';g.shadowBlur=12;g.stroke();g.shadowBlur=0;
-    g.fillStyle='#97fce4';g.beginPath();g.arc(X(n),Y(c[n]),3.2,0,6.283);g.fill();g.beginPath();g.arc(X(n),Y(c[n]),6+3*Math.sin(T*6),0,6.283);g.strokeStyle='rgba(151,252,228,.4)';g.lineWidth=1;g.stroke();
-    /* histogram of current values */
-    const B=36,bins=new Array(B).fill(0),lo=-SC,hi2=SC;let up=0;for(const a of paths){const v=a[n];if(v>0)up++;const b=Math.floor((v-lo)/(hi2-lo)*B);if(b>=0&&b<B)bins[b]++;}
-    const bm=Math.max(...bins,1),bh=(Ht*.88)/B;
-    for(let b=0;b<B;b++){const v=lo+(b+.5)/B*(hi2-lo),y=Y(v),w=bins[b]/bm*hw;g.fillStyle=v>0?'rgba(151,252,228,.75)':'rgba(237,112,136,.6)';g.fillRect(hx,y-bh*.38,w,Math.max(1,bh*.76));}
-    g.strokeStyle='rgba(255,255,255,.12)';g.beginPath();g.moveTo(hx-.5,14);g.lineTo(hx-.5,Ht-14);g.stroke();
-    /* readouts */
-    g.fillStyle='rgba(255,255,255,.45)';g.textAlign='left';g.fillText(`monte carlo · ${NP} paths · run #${runs}`,x0,12);
-    g.fillText(`σ ${Math.round(sig*100)}%${Math.abs(sigT-sig)>.02?` → ${Math.round(sigT*100)}% next run`:''}`,x0,Ht-4);
-    g.textAlign='right';g.fillStyle='#97fce4';g.fillText(`p(up) ${Math.round(up/NP*100)}%`,W-4,12);g.fillStyle='rgba(255,255,255,.45)';g.fillText(`t ${(n/ST).toFixed(2)}`,W-4,Ht-4);g.textAlign='left';}
-  const step=()=>{T+=.016;if(mx>=0)sigT=.1+Math.min(1,mx/W)*.5;if(prog<ST)prog=Math.min(ST,prog+ST/160);else if((hold+=.016)>3.2)sim();pulse*=.94;draw();};
-  sim();
-  new ResizeObserver(size).observe(cv);
-  if(RM)draw();else{const f=()=>{if(!document.hidden&&window.scrollY<900)step();requestAnimationFrame(f);};requestAnimationFrame(f);}
-
-  const HINTS=['something is being built in stealth.','it has to do with markets.','and with people who say they can predict them.','most of them cannot. a few can.','the hard part is proving which.','every game below is a piece of it.','more soon. request access at the bottom.'];
-  const CH='█▓▒░<>/#%01';let hi=-1,seen=0,tm=null;
-  const noise=n=>Array.from({length:n},()=>CH[Math.random()*CH.length|0]).join('');
-  function show(t){clearInterval(tm);if(RM){line.textContent=t;return;}let k=0;const L=t.length;
-    tm=setInterval(()=>{k+=Math.max(1,L/22);let s='';for(let i=0;i<L;i++)s+=(i<k||t[i]===' ')?t[i]:CH[Math.random()*CH.length|0];line.textContent=s;if(k>=L){clearInterval(tm);line.textContent=t;}},35);}
-  function next(){hi=(hi+1)%HINTS.length;seen=Math.max(seen,hi+1);pulse=1;sim();if(RM)draw();show(HINTS[hi]);
-    cap.textContent=seen>=HINTS.length?`transmission ${hi+1} / ${HINTS.length} · all decrypted. now play the games.`:`transmission ${hi+1} / ${HINTS.length} · tap to decrypt the next`;
-    btn.textContent=hi===HINTS.length-1?'replay ↻':'decrypt →';}
-  line.textContent=noise(30);if(!RM){const iv=setInterval(()=>{if(hi<0)line.textContent=noise(30);else clearInterval(iv);},90);}
-  cap.textContent='280 possible futures, simulated live · move left/right to change volatility · tap to rerun and decrypt';
-  btn.addEventListener('click',next);line.addEventListener('click',next);line.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}});
-}
-/* hint tiles open their game */
-document.querySelectorAll('[data-go]').forEach(t=>{t.setAttribute('role','button');t.tabIndex=0;const go=()=>{const li=document.getElementById(t.dataset.go);if(!li)return;if(!li.classList.contains('open'))li.querySelector('button').click();li.scrollIntoView({behavior:'smooth',block:'start'});};
-  t.addEventListener('click',go);t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});});
-}
-</script>
-<script>
-/* hero game: 240 possible futures. call where the white one lands */
-{
-const host=document.getElementById('game');
-if(host){
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const H=(t,c,p,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.append(e);return e;};
-  const cv=H('canvas','orbc',host);cv.setAttribute('aria-label','forecasting game: tap the chart where you think the price path will end');
-  const line=H('div','dec',host);const cap=H('div','vcap',host);const bt=H('div','vbtns',host);const btn=H('button','vb',bt,'');btn.type='button';
-  const g=cv.getContext('2d');let W=0,Ht=0;
-  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Ht=cv.clientHeight;cv.width=W*d;cv.height=Ht*d;g.setTransform(d,0,0,d,0,0);draw();};
-  const NP=240,ST=110,MU=.03,SC=1,R=5;
-  const gs=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
-  let phase='bet',paths=[],prog=0,sig=.3,chosen=0,bet=null,hy=-1,round=1,total=0,last=null,T=0,best=0,hi=-1;
-  try{best=+localStorage.getItem('aya_mc_best')||0;}catch(e){}
-  const geo=()=>{const x0=8,x1=W*.74;return {x0,x1,hx:x1+16,hw:W-x1-22,mid:Ht*.52,ys:(Ht*.4)/SC};};
-  const pc=v=>{const p=(Math.exp(v)-1)*100;return (p>=0?'+':'−')+Math.abs(p).toFixed(0)+'%';};
-  /* commit-reveal: your call is sha-256 hashed with a random nonce before the future is simulated */
-  const hex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
-  async function sha(s){try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');}
-    catch(e){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0;}return h.toString(16).padStart(8,'0').repeat(8);}}
-  let commitP=null,msg='';
-  const CH='0123456789abcdef';let tm=null;
-  const noise=n=>Array.from({length:n},()=>CH[Math.random()*CH.length|0]).join('');
-  function show(t){clearInterval(tm);if(RM){line.textContent=t;return;}let k=0;const L=t.length;
-    tm=setInterval(()=>{k+=Math.max(1,L/22);let s='';for(let i=0;i<L;i++)s+=(i<k||t[i]===' ')?t[i]:CH[Math.random()*CH.length|0];line.textContent=s;if(k>=L){clearInterval(tm);line.textContent=t;}},35);}
-  function ui(){
-    if(phase==='bet'){btn.style.display='none';cap.textContent=`round ${round} of ${R} · volatility ${Math.round(sig*100)}% · where will the white path end? your call is hashed and locked before the future runs, so nobody can change it after.`;}
-    else if(phase==='run'){btn.style.display='none';cap.textContent=`${NP} possible futures, simulated live…`;}
-    else if(phase==='done'){btn.style.display='';btn.textContent='next round →';cap.innerHTML='';cap.append(`landed ${pc(last.f)} · you called ${pc(bet)} · `);H('b','',cap,`+${last.pts} pts`);
-      H('div','',cap,last.pts>=70?'sharp call.':'tip: nobody can call one path. the middle of the cloud is the best bet you can make.').style.color='rgba(255,255,255,.92)';}
-    else{btn.style.display='';btn.textContent='play again ↻';cap.innerHTML='';cap.append('final score ');H('b','',cap,`${total} / ${R*100}`);cap.append(` · best ${best}`);
-      H('div','',cap,'that is forecasting: you never know the path, only the odds. the skill is in pricing them.').style.color='rgba(255,255,255,.92)';}}
-  function newRound(){sig=.15+Math.random()*.35;paths=[];prog=0;bet=null;phase='bet';ui();}
-  function run(v){bet=Math.max(-SC,Math.min(SC,v));const dt=1/ST;paths=[];
-    for(let p=0;p<NP;p++){const a=[0];let x=0;for(let s=0;s<ST;s++){x+=(MU-.5*sig*sig)*dt+sig*Math.sqrt(dt)*gs();a.push(x);}paths.push(a);}
-    chosen=Math.random()*NP|0;msg=`call ${pc(bet)} | nonce ${hex(8)}`;
-    commitP=sha(msg).then(h=>{show(`commit  sha256(call ‖ nonce) = ${h.slice(0,32)}…`);return h;});
-    prog=RM?ST:0;phase='run';ui();if(RM)finish();}
-  function finish(){const f=paths[chosen][ST],e=Math.abs(f-bet),pts=Math.round(100*Math.exp(-1.2*(e/sig)**2));total+=pts;last={f,pts};
-    hi++;const m=msg;commitP.then(c=>sha(m).then(h=>show(`reveal  ${m} → ${h.slice(0,16)}… ${h===c?'✓ hash matches. locked before the outcome.':'✗ mismatch'}`)));
-    if(round>=R){phase='over';if(total>best){best=total;try{localStorage.setItem('aya_mc_best',best);}catch(e){}}}else phase='done';ui();}
-  function act(y){if(phase==='bet'){if(y==null)return;const {mid,ys}=geo();run((mid-y)/ys);}
-    else if(phase==='done'){round++;newRound();}else if(phase==='over'){round=1;total=0;newRound();}if(RM)draw();}
-  cv.addEventListener('pointermove',e=>{hy=e.clientY-cv.getBoundingClientRect().top;if(RM)draw();});
-  cv.addEventListener('pointerleave',()=>{hy=-1;if(RM)draw();});
-  cv.addEventListener('click',e=>act(e.clientY-cv.getBoundingClientRect().top));
-  btn.addEventListener('click',()=>act(null));
-  function draw(){if(!W)return;g.clearRect(0,0,W,Ht);const {x0,x1,hx,hw,mid,ys}=geo(),X=s=>x0+(x1-x0)*s/ST,Y=v=>mid-v*ys,n=Math.floor(prog);
-    g.font="10px 'JetBrains Mono',monospace";g.lineWidth=1;
-    g.strokeStyle='rgba(255,255,255,.05)';for(let k=1;k<6;k++){const x=Math.round(x0+(x1-x0)*k/6)+.5;g.beginPath();g.moveTo(x,18);g.lineTo(x,Ht-16);g.stroke();}
-    g.setLineDash([2,4]);g.strokeStyle='rgba(255,255,255,.14)';g.beginPath();g.moveTo(x0,Y(0));g.lineTo(W,Y(0));g.stroke();g.setLineDash([]);
-    /* expected range cone: 1 and 2 sigma */
-    [2,1].forEach(k=>{g.beginPath();for(let s=0;s<=ST;s+=5){const t=s/ST;g.lineTo(X(s),Y((MU-.5*sig*sig)*t+k*sig*Math.sqrt(t)));}
-      for(let s=ST;s>=0;s-=5){const t=s/ST;g.lineTo(X(s),Y((MU-.5*sig*sig)*t-k*sig*Math.sqrt(t)));}g.closePath();g.fillStyle=k===1?'rgba(151,252,228,.07)':'rgba(151,252,228,.035)';g.fill();});
-    if(paths.length){
-      g.globalCompositeOperation='lighter';
-      for(let p=0;p<NP;p++){if(p===chosen)continue;const a=paths[p];g.strokeStyle='rgba(151,252,228,.07)';g.beginPath();g.moveTo(X(0),Y(0));for(let s=1;s<=n;s++)g.lineTo(X(s),Y(a[s]));g.stroke();}
-      g.globalCompositeOperation='source-over';
-      const c=paths[chosen];g.beginPath();g.moveTo(X(0),Y(0));for(let s=1;s<=n;s++)g.lineTo(X(s),Y(c[s]));g.strokeStyle='#fff';g.lineWidth=1.7;g.shadowColor='#97fce4';g.shadowBlur=14;g.stroke();g.shadowBlur=0;g.lineWidth=1;
-      g.fillStyle='#fff';g.beginPath();g.arc(X(n),Y(c[n]),3.4,0,6.283);g.fill();
-      if(phase==='run'){g.beginPath();g.arc(X(n),Y(c[n]),7+3*Math.sin(T*8),0,6.283);g.strokeStyle='rgba(151,252,228,.45)';g.stroke();}
-      const B=34,bins=new Array(B).fill(0);let up=0;for(const a of paths){const v=a[n];if(v>0)up++;const b=Math.floor((v+SC)/(2*SC)*B);if(b>=0&&b<B)bins[b]++;}
-      const bm=Math.max(...bins,1),bh=(2*SC*ys)/B;
-      for(let b=0;b<B;b++){const v=-SC+(b+.5)/B*2*SC,y=Y(v);g.fillStyle=v>0?'rgba(151,252,228,.8)':'rgba(237,112,136,.65)';g.fillRect(hx,y-bh*.36,bins[b]/bm*hw,Math.max(1,bh*.72));}
-      g.textAlign='right';g.fillStyle='#97fce4';g.fillText(`p(up) ${Math.round(up/NP*100)}%`,W-4,12);g.textAlign='left';}
-    else{const p=.5+.5*Math.sin(T*3);g.fillStyle='#97fce4';g.beginPath();g.arc(X(0),Y(0),3.5,0,6.283);g.fill();g.beginPath();g.arc(X(0),Y(0),6+p*6,0,6.283);g.strokeStyle=`rgba(151,252,228,${.5-.4*p})`;g.stroke();}
-    g.strokeStyle='rgba(255,255,255,.12)';g.beginPath();g.moveTo(hx-6.5,18);g.lineTo(hx-6.5,Ht-16);g.stroke();
-    const by=bet!=null?Y(bet):(phase==='bet'&&hy>=0?hy:null);
-    if(by!=null){g.strokeStyle='#97fce4';g.setLineDash([4,4]);g.beginPath();g.moveTo(x0,by);g.lineTo(W,by);g.stroke();g.setLineDash([]);
-      g.fillStyle='#97fce4';g.textAlign='right';g.fillText(`${bet!=null?'your call':'call'} ${pc(bet!=null?bet:(mid-by)/ys)}`,x1-4,by-6);g.textAlign='left';}
-    if((phase==='done'||phase==='over')&&last){const fy=Y(last.f),cy=Y(bet);g.strokeStyle='rgba(237,112,136,.9)';g.lineWidth=2;g.beginPath();g.moveTo(X(ST)+.5,fy);g.lineTo(X(ST)+.5,cy);g.stroke();g.lineWidth=1;
-      g.fillStyle='#fff';g.font="500 12px Inter,system-ui,sans-serif";g.textAlign='right';g.fillText(`+${last.pts}`,X(ST)-8,(fy+cy)/2+4);g.textAlign='left';g.font="10px 'JetBrains Mono',monospace";}
-    if(phase==='bet'&&hy<0){g.fillStyle='rgba(255,255,255,.8)';g.textAlign='center';g.font="13px Inter,system-ui,sans-serif";g.fillText('where will the white path land?',(x0+x1)/2,34);g.textAlign='left';g.font="10px 'JetBrains Mono',monospace";}
-    g.fillStyle='rgba(255,255,255,.5)';g.fillText(`round ${Math.min(round,R)}/${R} · score ${total}`,x0,12);
-    g.fillText(`σ ${Math.round(sig*100)}% · ${NP} paths · monte carlo`,x0,Ht-4);g.textAlign='right';g.fillText(`best ${best}`,W-4,Ht-4);g.textAlign='left';}
-  const step=()=>{T+=.016;if(phase==='run'){prog=Math.min(ST,prog+ST/150);if(prog>=ST)finish();}draw();};
-  const idle=()=>{line.textContent=`nonce 0x${hex(8)} · awaiting your call`;};idle();
-  if(!RM)setInterval(()=>{if(phase==='bet'&&!document.hidden)idle();},140);
-  newRound();new ResizeObserver(size).observe(cv);
-  if(!RM){const f=()=>{if(!document.hidden&&window.scrollY<1000)step();requestAnimationFrame(f);};requestAnimationFrame(f);}
-}
-}
-</script>
-<script>
-/* behind the header: a neural-net constellation. signals travel along its edges; it wires itself to the cursor */
-{
-const cv=document.getElementById('plex');
-if(cv){
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,g=cv.getContext('2d');let W=0,Ht=0,mx=-1,my=-1;const N=64,P=[],S=[],L=118;
-  const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;Ht=cv.clientHeight;cv.width=W*d;cv.height=Ht*d;g.setTransform(d,0,0,d,0,0);
-    if(!P.length)for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*Ht,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()<.18?2.1:1.1,lit:0});};
-  new ResizeObserver(size).observe(cv);size();
-  addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
-  let tick=0;
-  const draw=()=>{g.clearRect(0,0,W,Ht);tick++;
-    for(const p of P){if(!RM){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>Ht)p.vy*=-1;}p.lit*=.95;}
-    const E=[];for(let i=0;i<N;i++){const a=P[i];for(let j=i+1;j<N;j++){const b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<L){E.push([i,j]);g.strokeStyle=`rgba(151,252,228,${(1-d/L)*.3})`;g.lineWidth=.8;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();}}
-      if(mx>=0){const d=Math.hypot(a.x-mx,a.y-my);if(d<150){g.strokeStyle=`rgba(255,255,255,${(1-d/150)*.45})`;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(mx,my);g.stroke();}}}
-    if(!RM&&tick%9===0&&E.length&&S.length<14){const e=E[Math.random()*E.length|0];S.push({a:e[0],b:e[1],t:0});}
-    for(let k=S.length-1;k>=0;k--){const s=S[k],a=P[s.a],b=P[s.b];s.t+=.03;if(s.t>=1){b.lit=1;S.splice(k,1);continue;}
-      const x=a.x+(b.x-a.x)*s.t,y=a.y+(b.y-a.y)*s.t;g.fillStyle='#fff';g.shadowColor='#97fce4';g.shadowBlur=8;g.beginPath();g.arc(x,y,1.6,0,6.283);g.fill();g.shadowBlur=0;}
-    for(const p of P){g.fillStyle=p.lit>.1?'#fff':'#97fce4';g.globalAlpha=Math.min(1,(p.r>1.5?.9:.55)+p.lit);g.beginPath();g.arc(p.x,p.y,p.r+p.lit*1.5,0,6.283);g.fill();}g.globalAlpha=1;};
-  if(RM)draw();else{let last=0;const f=t=>{if(t-last>30&&!document.hidden&&scrollY<700){last=t;draw();}requestAnimationFrame(f);};requestAnimationFrame(f);}
-}
-}
-</script>
-<script>
-/* stealth card: live ciphertext. tap to try the key */
-{
-const el=document.getElementById('cipher');
-if(el){
-  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hx=n=>Array.from(crypto.getRandomValues(new Uint8Array(Math.ceil(n/2))),b=>b.toString(16).padStart(2,'0')).join('').slice(0,n);
-  const rows=[['sha-256',64],['nonce',16],['aes-gcm',48],['sig',40]];
-  const L=rows.map(([k])=>{const d=document.createElement('div');d.className='cr';const a=document.createElement('span');a.textContent=k;const b=document.createElement('code');d.append(a,b);el.append(d);return b;});
-  const st=document.createElement('div');st.className='cst';el.append(st);
-  const M=['■ encrypted · tap to try the key','✗ wrong key','✗ still wrong','✗ nice try. stealth means stealth','→ say hi at the bottom instead'];let m=0,fast=0;
-  const fill=()=>rows.forEach(([k,n],i)=>L[i].textContent=hx(n));fill();st.textContent=M[0];
-  if(!RM)setInterval(()=>{if(document.hidden)return;const i=Math.random()*rows.length|0;L[i].textContent=hx(rows[i][1]);if(fast>0){fill();fast--;}},110);
-  const tryKey=()=>{m=Math.min(m+1,M.length-1);fast=8;el.classList.remove('deny');void el.offsetWidth;el.classList.add('deny');st.textContent=M[m];setTimeout(()=>el.classList.remove('deny'),700);if(m===M.length-1)setTimeout(()=>{m=0;st.textContent=M[0];},4000);};
-  el.addEventListener('click',tryKey);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tryKey();}});
-}
+document.documentElement.classList.add("js");
+document.querySelectorAll(".ab div,.st div,.steps li,.kinds div,.hk").forEach(e=>e.classList.add("rv"));
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -40px 0px"}):null;
+document.querySelectorAll(".rv").forEach(e=>io?io.observe(e):e.classList.add("in"));
+document.querySelectorAll("button[data-t]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(`details[data-g="${b.dataset.t}"]`).forEach(d=>d.open=b.dataset.o==="1")}));
 }
 </script>
 </body>
